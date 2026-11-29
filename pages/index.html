@@ -18,7 +18,7 @@
   <link rel="icon" href="../favicon.ico" />
   <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon-180.png" />
   <link rel="preload" href="../assets/fonts/instrument-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../css/styles.css?v=1.0.0" />
+  <link rel="stylesheet" href="../css/styles.css?v=1.1.2" />
 </head>
 <body>
   <a class="skip-link" href="#/tramite" id="skip-asistente">Ir al asistente</a>
@@ -107,7 +107,7 @@
         <span class="top-title" id="top-title" aria-hidden="true">Inicio</span>
         <div class="header-tools">
           <a class="chip ok js-chip-conn" id="chip-conexion-top" href="#/conexion" aria-label="Conexión buena. Abrir Conexión"><svg class="i" width="18" height="18"><use href="#i-wifi"/></svg><span class="ct">Conexión buena</span></a>
-          <button class="btn btn-outline" id="btn-ajustes" type="button"><svg aria-hidden="true"><use href="#i-sliders"/></svg><span class="hide-sm">Ajustes de lectura</span><span class="sr-only">Ajustes</span></button>
+          <button class="btn btn-outline" id="btn-ajustes" type="button"><svg aria-hidden="true"><use href="#i-sliders"/></svg><span class="hide-sm">Ajustes</span></button>
         </div>
       </header>
 
@@ -164,12 +164,16 @@
               <!-- Centro: conversación -->
               <div class="card conv" id="conv" aria-labelledby="conv-title">
                 <div class="conv-head">
-                  <span class="where" id="conv-title">Elige tu trámite</span>
+                  <div class="head-l">
+                    <button class="btn btn-outline btn-atras" id="btn-atras" type="button" data-acc="atras" data-hu="HU-032" aria-label="Volver al paso anterior" hidden><svg aria-hidden="true"><use href="#i-arrow-l"/></svg>Atrás</button>
+                    <span class="where" id="conv-title">Elige tu trámite</span>
+                  </div>
                   <div class="head-r">
                     <label class="switch switch-min" for="sw-privado" data-hu="HU-016" title="Oculta tus datos en pantalla"><span>Privado</span><input type="checkbox" id="sw-privado" aria-describedby="priv-desc" /></label>
                     <span class="sr-only" id="priv-desc">Modo privado: oculta tus datos en pantalla.</span>
                     <span class="chip" id="chip-estado" role="status" aria-live="polite"><svg width="18" height="18"><use href="#i-mic"/></svg><span>Listo para escucharte</span></span>
                   </div>
+                  <div class="head-prog" id="barra-fina" role="progressbar" aria-label="Avance del trámite" aria-valuemin="1" aria-valuemax="6" aria-valuenow="1" aria-valuetext="Paso 1 de 6: Trámite"><i></i></div>
                 </div>
                 <div class="conv-body" id="conv-body" tabindex="-1" aria-live="polite"></div>
                 <details class="esencial" id="esencial" data-hu="HU-016">
@@ -180,13 +184,21 @@
                   </div>
                 </details>
                 <div class="conv-foot">
+                  <p class="estado-pie" id="estado-pie" aria-hidden="true"></p>
                   <button class="btn btn-primary btn-hablar grow" id="btn-hablar" aria-pressed="false" data-hu="HU-010"><svg><use href="#i-mic"/></svg><span id="btn-hablar-txt">Hablar</span></button>
                   <div class="tools" role="group" aria-label="Herramientas de la conversación">
-                    <button class="tool" id="t-repetir" data-hu="HU-006"><svg><use href="#i-speaker"/></svg><span class="t">Repetir</span></button>
                     <button class="tool" id="t-teclado" aria-pressed="false" data-hu="HU-039"><svg><use href="#i-keyboard"/></svg><span class="t">Teclado</span></button>
-                    <button class="tool" id="t-duda" data-hu="HU-030"><svg><use href="#i-message"/></svg><span class="t">Tengo una duda</span></button>
-                    <button class="tool" id="t-ayuda"><svg><use href="#i-help"/></svg><span class="t">Ayuda</span></button>
+                    <button class="tool-menu" id="t-menu" type="button" aria-expanded="false" aria-controls="menu-ayuda"><svg aria-hidden="true"><use href="#i-help"/></svg><span class="t">Ayuda</span></button>
+                    <div class="menu-fondo" id="menu-fondo" hidden></div>
+                    <div class="menu-ayuda" id="menu-ayuda" role="group" aria-labelledby="menu-ayuda-t">
+                      <p class="menu-tit" id="menu-ayuda-t">¿Con qué te ayudo?</p>
+                      <button class="tool" id="t-repetir" data-hu="HU-006" aria-label="Repetir: escuchar la instrucción de nuevo"><svg><use href="#i-speaker"/></svg><span class="t">Repetir</span></button>
+                      <button class="tool" id="t-duda" data-hu="HU-030"><svg><use href="#i-message"/></svg><span class="t">Tengo una duda</span></button>
+                      <button class="tool" id="t-ayuda" data-hu="HU-025" aria-pressed="false"><svg><use href="#i-help"/></svg><span class="t">¿Qué hago aquí?</span></button>
+                      <button class="menu-cerrar" id="menu-cerrar" type="button">Cerrar</button>
+                    </div>
                   </div>
+                  <div class="pie-acc" id="pie-acc" aria-label="Acción principal del paso" role="group" hidden></div>
                 </div>
               </div>
 
@@ -331,7 +343,7 @@
         <!-- =================================================== #/ajustes · D09 -->
         <section class="view" data-view="ajustes" id="vista-ajustes" aria-labelledby="h-ajustes" hidden>
           <div class="view-in w-ajustes">
-            <h1 id="h-ajustes">Ajustes de lectura</h1>
+            <h1 id="h-ajustes">Ajustes</h1>
             <p class="lead">Haz que la página se lea y se escuche como te resulte más cómodo.</p>
             <div class="card" id="panel-ajustes">
               <div id="ajuste-texto-lab" class="muted">Tamaño del texto</div>
@@ -347,6 +359,12 @@
               </div>
               <label class="switch" data-hu="HU-047"><span>Modo simple<small>Una sola columna y letra más grande</small></span><input type="checkbox" id="sw-simple" /></label>
               <label class="switch"><span>Voz del asistente<small>Lee en voz alta cada pregunta</small></span><input type="checkbox" id="sw-voz" checked /></label>
+              <label class="switch" data-hu="HU-002"><span>Hablo despacio<small>Espero más silencio (hasta 6 segundos) antes de cortar la escucha</small></span><input type="checkbox" id="sw-despacio" /></label>
+              <div id="ajuste-vel-lab" class="muted">Velocidad de lectura de la voz</div>
+              <div class="seg" role="group" aria-labelledby="ajuste-vel-lab" data-hu="HU-002">
+                <button data-vel="lenta" aria-pressed="false">Lenta</button>
+                <button data-vel="normal" aria-pressed="true">Normal</button>
+              </div>
             </div>
             <div class="card mt16" id="card-voz" data-hu="HU-010">
               <h2 class="h-card">Probar voz</h2>
@@ -361,6 +379,7 @@
                 <button class="btn btn-outline" id="btn-escuchar-voz" type="button"><svg aria-hidden="true"><use href="#i-speaker"/></svg>Escuchar esta voz</button>
                 <div id="voz-msg" role="status" aria-live="polite"></div>
               </div>
+              <div class="prueba-btns"><button class="btn btn-outline" id="btn-practica" type="button" data-hu="HU-001"><svg aria-hidden="true"><use href="#i-play"/></svg>Practicar mi voz</button></div>
               <div id="prueba-res" role="status" aria-live="polite"></div>
               <h3 class="h-mini">Compatibilidad de este navegador</h3>
               <ul class="compat" id="compat-voz"></ul>
@@ -540,7 +559,7 @@
                 <li>Equipo: Grupo 1</li>
                 <!-- TODO: agregar integrantes -->
               </ul>
-              <p class="muted mb6">Versión 1.0 · 22 de noviembre de 2026</p>
+              <p class="muted mb6">Versión 1.1.2 · 29 de noviembre de 2026</p>
               <p class="muted m0">Tipografía Instrument Sans (SIL OFL 1.1).</p>
             </div>
 
@@ -630,6 +649,28 @@
     </div>
   </dialog>
 
+  <dialog class="dlg" id="dlg-inicio" aria-labelledby="dlg-inicio-t" data-hu="HU-001">
+    <div class="dlg-in">
+      <h2 id="dlg-inicio-t">Antes de empezar</h2>
+      <ul class="side-list" data-hu="HU-016">
+        <li><svg aria-hidden="true"><use href="#i-mic"/></svg><span>Uso el micrófono solo cuando tocas <b>Hablar</b>. No guardo ningún audio.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-save"/></svg><span>Tu avance y tus respuestas se guardan solo en este equipo. Puedes borrarlos en Perfil.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-doc"/></svg><span>Yo preparo tu solicitud; tú decides dónde presentarla.</span></li>
+      </ul>
+      <section class="prac" aria-labelledby="prac-t">
+        <h3 id="prac-t">Practica cómo hablarme <small>(opcional · 15 segundos)</small></h3>
+        <p class="muted m0">Toca «Practicar ahora» y di tu nombre. Nada de lo que digas se guarda. Si no quieres, toca «Omitir la práctica».</p>
+        <div class="prac-ind" id="prac-ind" aria-hidden="true"><svg><use href="#i-mic"/></svg></div>
+        <div id="prac-res" role="status" aria-live="polite"></div>
+        <div class="acciones-fila">
+          <button class="btn btn-primary" id="prac-ir" type="button"><svg aria-hidden="true"><use href="#i-mic"/></svg><span>Practicar ahora</span></button>
+          <button class="btn btn-outline" id="prac-omitir" type="button">Omitir la práctica</button>
+        </div>
+      </section>
+      <div class="dlg-acc"><button class="btn btn-primary" id="dlg-inicio-ok" type="button">Entendido, empezar mi trámite</button></div>
+    </div>
+  </dialog>
+
   <dialog class="dlg" id="dlg-reiniciar" aria-labelledby="dlg-reiniciar-t" aria-describedby="dlg-reiniciar-d">
     <div class="dlg-in">
       <h2 id="dlg-reiniciar-t">¿Empezar otro trámite?</h2>
@@ -702,10 +743,6 @@
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
   <div class="sr-only" id="live" aria-live="polite" role="status"></div>
 
-  <script src="../js/data.js?v=1.0.0"></script>
-  <script src="../js/config.js?v=1.0.0"></script>
-  <script src="../js/assistant.js?v=1.0.0"></script>
-  <script src="../js/pruebas.js?v=1.0.0"></script>
-  <script src="../js/main.js?v=1.0.0"></script>
+  <script src="../js/main.js?v=1.1.2"></script>
 </body>
 </html>
