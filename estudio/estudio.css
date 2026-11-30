@@ -1,0 +1,42 @@
+/* Modo estudio VozTramite - no toca la app */
+:root{--est-cobalto:#1740D1;--est-bg:#0f1629;--est-bg2:#18223d;--est-tx:#e8ecf7;--est-mut:#9aa7c7;--est-acc:#ffd24a}
+.est-band{background:var(--est-cobalto);color:#fff;font:600 12px/24px system-ui,sans-serif;text-align:center;height:24px;position:relative;z-index:40;letter-spacing:.2px}
+.est-tip,.est-panel,.est-fab,.est-lbl,.est-ov{font-family:system-ui,"Segoe UI",sans-serif;box-sizing:border-box}
+.est-tip *,.est-panel *{box-sizing:border-box}
+.est-ov{position:fixed;z-index:2147483000;pointer-events:none;outline:3px solid var(--est-acc);outline-offset:2px;border-radius:4px;box-shadow:0 0 0 4px rgba(23,64,209,.45);display:none}
+.est-hl-panel{outline:3px solid var(--est-acc)!important;outline-offset:2px!important;box-shadow:0 0 0 5px rgba(23,64,209,.5)!important}
+.est-tip{position:fixed;z-index:2147483600;width:min(440px,calc(100vw - 16px));max-height:calc(100vh - 16px);overflow:auto;background:var(--est-bg);color:var(--est-tx);border:1px solid var(--est-cobalto);border-radius:10px;padding:10px 12px;font-size:12px;line-height:1.45;box-shadow:0 10px 30px rgba(0,0,0,.45);display:none}
+.est-tip.pin{outline:2px solid var(--est-acc)}
+.est-tip .hd{display:flex;gap:6px;align-items:flex-start;margin:0 0 4px}
+.est-tip .hd b{font-size:13px;flex:1}
+.est-tip .hu{display:inline-block;background:var(--est-cobalto);color:#fff;border-radius:5px;padding:0 6px;font-weight:700;margin-right:4px}
+.est-pin{border:0;background:var(--est-bg2);color:var(--est-tx);border-radius:6px;cursor:pointer;font-size:13px;padding:1px 6px}
+.est-sec{border-top:1px solid #2a3558;padding-top:6px;margin-top:6px}
+.est-sec:first-of-type{border-top:0;margin-top:0;padding-top:0}
+.est-k{color:var(--est-mut);font-size:10px;text-transform:uppercase;letter-spacing:.6px;margin-top:5px}
+.est code,.est-tip code,.est-panel code{font:11px/1.4 Consolas,"Courier New",monospace;color:#bfe0ff;background:#0a1020;border-radius:4px;padding:0 4px;word-break:break-all}
+.est-tip .row,.est-panel .row{margin:2px 0}
+.est-real{color:var(--est-acc)}
+.est-more{color:var(--est-mut);font-style:italic}
+.est-foot{color:var(--est-mut);font-size:10px;margin-top:6px}
+.est-fab{position:fixed;left:12px;bottom:84px;z-index:2147483300;background:var(--est-cobalto);color:#fff;border:2px solid #fff;border-radius:999px;padding:7px 12px;font:700 13px system-ui,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+@media(min-width:900px){.est-fab{left:calc(var(--rail-w,96px) + 12px)}}
+.est-panel{position:fixed;right:0;top:24px;bottom:0;width:min(420px,100vw);z-index:2147483400;background:var(--est-bg);color:var(--est-tx);border-left:2px solid var(--est-cobalto);display:none;flex-direction:column;font-size:12px;line-height:1.45}
+.est-panel.open{display:flex}
+.est-ph{padding:8px 10px;border-bottom:1px solid #2a3558;display:flex;gap:6px;align-items:center}
+.est-ph b{flex:1;font-size:14px}
+.est-ph button,.est-tabs button{background:var(--est-bg2);color:var(--est-tx);border:1px solid #2a3558;border-radius:6px;padding:4px 8px;cursor:pointer;font:600 12px system-ui}
+.est-tabs{display:flex;gap:6px;padding:6px 10px}
+.est-tabs button.on{background:var(--est-cobalto);border-color:#fff}
+.est-sw{display:flex;gap:6px;align-items:center;padding:0 10px 6px;color:var(--est-mut)}
+.est-q{margin:0 10px 6px;padding:6px 8px;border-radius:6px;border:1px solid #2a3558;background:#0a1020;color:var(--est-tx);font:13px system-ui}
+.est-body{flex:1;overflow:auto;padding:0 10px 12px}
+.est-list{max-height:34%;overflow:auto;border-bottom:1px solid #2a3558;margin:0 0 8px;padding:0 0 6px}
+.est-item{display:block;width:100%;text-align:left;background:transparent;color:var(--est-tx);border:0;border-radius:5px;padding:3px 6px;cursor:pointer;font:12px system-ui}
+.est-item:hover,.est-item.on{background:var(--est-bg2)}
+.est-item b{color:var(--est-acc)}
+.est-ficha h3{margin:4px 0;font-size:14px}
+.est-qa{background:var(--est-bg2);border-left:3px solid var(--est-acc);border-radius:6px;padding:6px 8px;margin-top:6px}
+.est-panel details{background:var(--est-bg2);border-radius:6px;margin:5px 0;padding:4px 8px}
+.est-panel summary{cursor:pointer;font-weight:700}
+.est-lbl{position:fixed;z-index:2147483200;pointer-events:none;background:var(--est-cobalto);color:#fff;font:700 10px/14px system-ui,sans-serif;padding:0 4px;border-radius:3px;border:1px solid #fff;white-space:nowrap}
