@@ -10,7 +10,7 @@
   var tip = mk("div", "est-tip"), ov = mk("div", "est-ov"), panel = mk("aside", "est-panel"), fab = mk("button", "est-fab", "📚 Modo estudio");
   tip.setAttribute("role", "tooltip"); fab.type = "button"; fab.setAttribute("aria-expanded", "false");
   document.body.appendChild(ov); document.body.appendChild(tip); document.body.appendChild(panel); document.body.appendChild(fab);
-  var inEst = function (t) { return t && t.closest && t.closest(".est-tip,.est-panel,.est-fab,.est-lbl,.est-band,.est-card,.est-mark,.est-xo,.est-blink"); };
+  var inEst = function (t) { return t && t.closest && t.closest(".est-tip,.est-panel,.est-fab,.est-lbl,.est-band,.est-card,.est-mark,.est-xo,.est-blink,.est-tray,.est-toast,.est-xr,.est-drag"); };
 
   /* ---------- tooltip ---------- */
   function elDesc(el) {
@@ -51,7 +51,7 @@
     }
     return s + "</div>";
   }
-  var exam = false, cur = null, pinned = false, frozen = false, hideT = null;
+  var exam = false, rel = false, cur = null, pinned = false, frozen = false, hideT = null;
   function build(el) {
     var ids = (el.getAttribute("data-hu") || "").split(/\s+/).filter(Boolean);
     var html = '<div class="hd"><span style="flex:1;color:#9aa7c7">Elemento: <code class="est-real">&lt;' + esc(elDesc(el)) + '&gt;</code></span><button class="est-pin" type="button" title="Fijar (Alt)">📌</button></div>';
@@ -79,7 +79,7 @@
     tip.style.display = "none"; ov.style.display = "none"; cur = null; pinned = false; frozen = false; tip.classList.remove("pin");
   }
   document.addEventListener("mouseover", function (ev) {
-    if (exam) return;
+    if (exam || rel) return;
     if (inEst(ev.target)) { if (ev.target.closest(".est-tip")) { clearTimeout(hideT); frozen = true; } return; }
     frozen = false;
     if (pinned) return;
@@ -90,7 +90,7 @@
     place(ev.clientX, ev.clientY);
   }, true);
   document.addEventListener("mousemove", function (ev) {
-    if (exam || pinned || frozen || !cur || inEst(ev.target)) return;
+    if (exam || rel || pinned || frozen || !cur || inEst(ev.target)) return;
     place(ev.clientX, ev.clientY);
   }, true);
   document.addEventListener("mouseout", function (ev) {
@@ -102,7 +102,7 @@
     else if (ev.key === "Escape" && (pinned || tip.style.display === "block")) { hideTip(true); }
   }, true);
   tip.addEventListener("click", function (ev) { if (ev.target.closest(".est-pin")) { ev.stopPropagation(); if (pinned) hideTip(true); else pin(); } });
-  document.addEventListener("click", function (ev) { if (!exam && ev.altKey && huEl(ev.target) && !inEst(ev.target)) { ev.preventDefault(); ev.stopPropagation(); cur = huEl(ev.target); build(cur); tip.style.display = "block"; showOv(cur); place(ev.clientX, ev.clientY); pin(); } }, true);
+  document.addEventListener("click", function (ev) { if (!exam && !rel && ev.altKey && huEl(ev.target) && !inEst(ev.target)) { ev.preventDefault(); ev.stopPropagation(); cur = huEl(ev.target); build(cur); tip.style.display = "block"; showOv(cur); place(ev.clientX, ev.clientY); pin(); } }, true);
   addEventListener("scroll", function () { if (cur && !pinned) { hideTip(); } }, true);
 
   /* ---------- panel ---------- */
@@ -183,7 +183,7 @@
   document.body.appendChild(lblLayer);
   function paintLabels() {
     raf = 0; lblLayer.innerHTML = "";
-    if (!allOn || exam) return;
+    if (!allOn || exam || rel) return;
     var n = 0;
     [].forEach.call(document.querySelectorAll("[data-hu]"), function (e) {
       var r = e.getBoundingClientRect();
@@ -193,14 +193,14 @@
       l.style.left = Math.max(0, r.left) + "px"; l.style.top = Math.max(24, r.top - 8) + "px"; lblLayer.appendChild(l); n++;
     });
   }
-  function sched() { if (allOn && !exam && !raf) raf = requestAnimationFrame(paintLabels); }
+  function sched() { if (allOn && !exam && !rel && !raf) raf = requestAnimationFrame(paintLabels); }
   panel.querySelector("#est-all").addEventListener("change", function (ev) { allOn = ev.target.checked; paintLabels(); });
   addEventListener("scroll", sched, true); addEventListener("resize", sched); addEventListener("hashchange", function () { setTimeout(sched, 150); });
   new MutationObserver(function (m) { if (allOn && m.some(function (x) { return !lblLayer.contains(x.target) && !tip.contains(x.target) && !panel.contains(x.target); })) sched(); })
     .observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden", "class", "open"] });
 
   /* ---------- MODO EXAMEN ---------- */
-  var KEYX = "estudio:examen:v1", KEYW = "estudio:bienvenida:v1";
+  var KEYX = "estudio:examen:v1", KEYW = "estudio:bienvenida:v2";
   var card = null, cardEl = null, store = { ok: [], ko: [], a: 0, t: 0, mh: 0 };
   try { var raw = JSON.parse(localStorage.getItem(KEYX) || "null"); if (raw && typeof raw === "object") store = { ok: raw.ok || [], ko: raw.ko || [], a: raw.a | 0, t: raw.t | 0, mh: raw.mh ? 1 : 0 }; } catch (e) {}
   function save() { try { localStorage.setItem(KEYX, JSON.stringify(store)); } catch (e) {} }
@@ -208,7 +208,7 @@
   xo.setAttribute("aria-hidden", "true");
   document.body.appendChild(xo); document.body.appendChild(mark);
   seg.setAttribute("role", "group"); seg.setAttribute("aria-label", "Modo");
-  seg.innerHTML = '<button type="button" data-m="estudio" class="on" aria-pressed="true">Estudio</button><button type="button" data-m="examen" aria-pressed="false">Examen <kbd>E</kbd></button>';
+  seg.innerHTML = '<button type="button" data-m="estudio" class="on" aria-pressed="true">Estudio</button><button type="button" data-m="examen" aria-pressed="false">Examen <kbd>E</kbd></button><button type="button" data-m="relacionar" aria-pressed="false">Relacionar <kbd>R</kbd></button>';
   var ph = panel.querySelector(".est-ph");
   ph.parentNode.insertBefore(seg, ph.nextSibling);
   seg.parentNode.insertBefore(welcome, seg.nextSibling);
@@ -223,8 +223,8 @@
     store.t++; if (good) store.a++; save(); paintMark(); paintXbox();
   }
   function paintMark() {
-    mark.style.display = exam && !store.mh ? "flex" : "none";
-    mark.innerHTML = '<span>Examen · ' + store.a + "/" + store.t + ' ✓</span><button type="button" aria-label="Ocultar marcador" data-x="hide">×</button>';
+    mark.style.display = (exam || rel) && !store.mh ? "flex" : "none";
+    mark.innerHTML = '<span>' + (rel ? "Relacionar" : "Examen") + ' · ' + store.a + "/" + store.t + ' ✓</span><button type="button" aria-label="Ocultar marcador" data-x="hide">×</button>';
   }
   function paintXbox() {
     var ko = store.ko.filter(function (id) { return HU[id]; });
@@ -233,18 +233,20 @@
     s += '<div class="est-k">Repasar</div>';
     s += ko.length ? ko.map(function (id) { return '<button type="button" class="est-item" data-hu-i="' + id + '"><b>' + id + "</b> " + esc(HU[id].titulo) + "</button>"; }).join("") : '<div class="est-more">Nada por repasar todavía.</div>';
     s += '<div class="est-xrow"><button type="button" class="est-ghost" data-q="reset">Reiniciar progreso</button><label class="est-ghost"><input type="checkbox" data-q="mh"' + (store.mh ? "" : " checked") + "> Marcador</label></div>";
-    s += '<p class="est-help">Alt + clic usa la app con normalidad. La tecla E alterna Estudio y Examen.</p>';
+    s += '<p class="est-help">Alt + clic usa la app con normalidad. Las teclas E y R alternan Examen y Relacionar.</p>';
     xbox.innerHTML = s;
   }
   function setMode(m) {
-    var on = m === "examen"; if (on === exam) return;
-    exam = on; closeCard(); hideTip(true); xo.style.display = "none";
+    var e = m === "examen", r = m === "relacionar"; if (e === exam && r === rel) return;
+    exam = e; rel = r; closeCard(); hideTip(true); xo.style.display = "none";
     document.documentElement.classList.toggle("est-exam", exam);
+    document.documentElement.classList.toggle("est-rel", rel);
     [].forEach.call(seg.querySelectorAll("button"), function (b) { var a = b.getAttribute("data-m") === m; b.classList.toggle("on", a); b.setAttribute("aria-pressed", a); });
-    if (bandEl) bandEl.textContent = exam ? "Modo examen · VozTrámite v1.1.2 · haz clic en una parte de la app" : bandTxt;
-    var cb = panel.querySelector("#est-all"); if (cb) cb.disabled = exam;
+    if (bandEl) bandEl.textContent = exam ? "Modo examen · VozTrámite v1.1.2 · haz clic en una parte de la app" : rel ? "Modo relacionar · VozTrámite v1.1.2 · arrastra cada tarjeta a su parte de la app" : bandTxt;
+    var cb = panel.querySelector("#est-all"); if (cb) cb.disabled = exam || rel;
     clearHl(); paintLabels(); paintMark(); paintXbox();
-    if (exam) ficha.innerHTML = ""; else setTab(tab);
+    if (exam || rel) ficha.innerHTML = ""; else setTab(tab);
+    relToggle(rel);
   }
   seg.addEventListener("click", function (ev) { var b = ev.target.closest("button"); if (b) setMode(b.getAttribute("data-m")); });
   mark.addEventListener("click", function (ev) { if (ev.target.closest('[data-x="hide"]')) { store.mh = 1; save(); paintMark(); paintXbox(); } });
@@ -261,6 +263,10 @@
       var t = ev.target, tn = t && t.tagName;
       if (tn === "INPUT" || tn === "TEXTAREA" || tn === "SELECT" || (t && t.isContentEditable)) return;
       setMode(exam ? "estudio" : "examen");
+    } else if ((ev.key === "r" || ev.key === "R") && !ev.ctrlKey && !ev.metaKey && !ev.altKey && !ev.repeat) {
+      var t2 = ev.target, tn2 = t2 && t2.tagName;
+      if (tn2 === "INPUT" || tn2 === "TEXTAREA" || tn2 === "SELECT" || (t2 && t2.isContentEditable)) return;
+      setMode(rel ? "estudio" : "relacionar");
     }
   }, true);
 
@@ -272,7 +278,7 @@
     xo.style.cssText = "display:block;left:" + (r.left - 2) + "px;top:" + (r.top - 2) + "px;width:" + (r.width + 4) + "px;height:" + (r.height + 4) + "px";
   }
   document.addEventListener("mouseover", function (ev) {
-    if (!exam || card || inEst(ev.target)) return;
+    if (!(exam || (rel && relSel)) || card || inEst(ev.target)) return;
     var el = huEl(ev.target);
     if (el) outline(el); else xo.style.display = "none";
   }, true);
@@ -380,9 +386,178 @@
     var seen = false; try { seen = localStorage.getItem(KEYW) === "1"; } catch (e) {}
     if (seen) { welcome.style.display = "none"; return; }
     welcome.style.display = "";
-    welcome.innerHTML = "<div><b>Cómo usar esto</b><br>Estudio: pasa el cursor por la app y lee qué HU es y dónde está en el código.<br>Examen: pulsa E, haz clic en una parte y adivina su HU antes de ver la respuesta.<br>Alt + clic usa la app con normalidad.</div>" + '<button type="button">Entendido</button>';
+    welcome.innerHTML = "<div><b>Estudio:</b> pasa el cursor por la app y lee qué HU es y dónde está en el código.<br><b>Examen (E):</b> haz clic en una parte y adivina su HU antes de ver la respuesta.<br><b>Relacionar (R):</b> arrastra cada tarjeta a la parte de la app que le corresponde.<br>Alt + clic usa la app con normalidad.</div>" + '<button type="button">Entendido</button>';
   }
   welcome.addEventListener("click", function (ev) { if (ev.target.closest("button")) { try { localStorage.setItem(KEYW, "1"); } catch (e) {} welcome.style.display = "none"; } });
   fab.addEventListener("click", function () { if (panel.classList.contains("open")) paintWelcome(); });
+  /* ---------- MODO RELACIONAR (arrastrar y soltar con Pointer Events) ---------- */
+  var RUT = { inicio: "Inicio", tramite: "Mi trámite", historial: "Historial", conexion: "Conexión", glosario: "Glosario", ajustes: "Ajustes", perfil: "Perfil", ayuda: "Ayuda" };
+  var tray = mk("aside", "est-tray"), xr = mk("div", "est-xo est-xr"), relSel = null, round = null, drag = null, toastT = 0, xrT = 0, updT = 0;
+  tray.setAttribute("role", "region"); tray.setAttribute("aria-label", "Relacionar: tarjetas para llevar a la app"); tray.style.display = "none";
+  tray.innerHTML = '<div class="est-th"><b>Relacionar</b><span class="est-tp"></span><button type="button" class="est-tb" data-r="end" title="Terminar la ronda">Terminar</button><button type="button" class="est-tb est-tcol" data-r="col" aria-label="Contraer bandeja" aria-expanded="true">&minus;</button></div>' +
+    '<div class="est-tbody"><p class="est-rhint" aria-live="polite"></p><div class="est-toast" role="status" aria-live="polite"></div><ul class="est-tl" role="list"></ul><div class="est-sum" hidden></div></div>';
+  document.body.appendChild(tray); document.body.appendChild(xr);
+  var tl = tray.querySelector(".est-tl"), sumEl = tray.querySelector(".est-sum"), hintEl = tray.querySelector(".est-rhint"), toastEl = tray.querySelector(".est-toast"), tpEl = tray.querySelector(".est-tp");
+
+  function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function vname(h) { var m = /#\/([a-z]+)/.exec(h.donde_en_la_app || ""); return m ? { k: m[1], n: RUT[m[1]] || m[1] } : null; }
+  function visEls(id) {
+    return [].slice.call(document.querySelectorAll('[data-hu~="' + id + '"]')).filter(function (e) {
+      if (inEst(e)) return false; var r = e.getBoundingClientRect();
+      return r.width > 4 && r.height > 4 && getComputedStyle(e).visibility !== "hidden" && !e.closest("[hidden]");
+    });
+  }
+  function pickRound() {
+    var ids = D.hu.map(function (h) { return h.hu; });
+    var ko = shuffle(ids.filter(function (i) { return store.ko.indexOf(i) >= 0; })),
+        pend = shuffle(ids.filter(function (i) { return !done(i) && store.ko.indexOf(i) < 0; })),
+        ok = shuffle(ids.filter(done));
+    var out = ko.splice(0, 3).concat(pend).concat(ko).concat(ok).slice(0, 5);
+    return shuffle(out);
+  }
+  function newRound() {
+    clearTimeout(toastT); toastEl.classList.remove("on");
+    round = { cards: pickRound().map(function (id) { return { id: id, res: null, gone: false }; }) };
+    sumEl.hidden = true; tl.hidden = false; setSel(null);
+    tl.innerHTML = round.cards.map(function (c) {
+      var h = HU[c.id];
+      return '<li class="est-ri" data-id="' + c.id + '"><div class="est-rc" role="button" tabindex="0" aria-pressed="false" aria-label="' + esc(c.id + ". " + h.titulo + ". " + h.que_hace_hu) + '"><span class="est-rt"><b class="hu">' + c.id + "</b> · " + esc(h.titulo) + '</span><span class="est-rq">' + esc(h.que_hace_hu) + '</span><span class="est-ck" aria-hidden="true">✓</span></div><div class="est-rl"></div></li>';
+    }).join("");
+    updateLinks(); paintHead();
+  }
+  function paintHead() {
+    var n = round ? round.cards.filter(function (c) { return c.gone; }).length : 0;
+    tpEl.textContent = n + "/" + (round ? round.cards.length : 5) + " · " + store.ok.length + "/" + D.hu.length + " dominadas";
+  }
+  function updateLinks() {
+    if (!round) return;
+    round.cards.forEach(function (c) {
+      var li = tl.querySelector('.est-ri[data-id="' + c.id + '"]'); if (!li) return;
+      var slot = li.querySelector(".est-rl"), v = vname(HU[c.id]), html = "";
+      if (!c.gone && v && !visEls(c.id).length) html = '<a class="est-rgo" href="#/' + v.k + '" data-go="' + v.k + '">Ir a: ' + esc(v.n) + "</a>";
+      if (slot.innerHTML !== html) slot.innerHTML = html;
+    });
+  }
+  function sched2() { clearTimeout(updT); updT = setTimeout(function () { if (rel) updateLinks(); }, 250); }
+  addEventListener("hashchange", sched2); addEventListener("resize", sched2);
+  new MutationObserver(function (m) {
+    if (!rel) return;
+    if (m.some(function (x) { var t = x.target.nodeType === 1 ? x.target : x.target.parentNode; return !inEst(t); })) sched2();
+  }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden", "class", "open"] });
+
+  function setSel(id) {
+    relSel = id;
+    [].forEach.call(tl.querySelectorAll(".est-rc"), function (c) { c.setAttribute("aria-pressed", c.parentNode.getAttribute("data-id") === id ? "true" : "false"); });
+    document.documentElement.classList.toggle("est-relsel", !!id);
+    hintEl.textContent = id ? "Seleccionada " + id + ". Haz clic en la parte de la app donde está." : "Arrastra cada tarjeta a su parte en la app, o toca una y haz clic en la parte.";
+    if (!id && !drag) xo.style.display = "none";
+  }
+  function toast(ids) {
+    var t = ids.slice(0, 2).map(function (i) { return HU[i] ? "<b>" + i + "</b> · " + esc(HU[i].titulo) : esc(i); }).join(" / ");
+    toastEl.innerHTML = "Esa parte es " + (t || "de otra HU") + "."; toastEl.classList.add("on");
+    clearTimeout(toastT); toastT = setTimeout(function () { toastEl.classList.remove("on"); }, 5000);
+  }
+  function flash(el) {
+    var r = el.getBoundingClientRect(); xo.style.display = "none";
+    xr.style.cssText = "display:block;left:" + (r.left - 2) + "px;top:" + (r.top - 2) + "px;width:" + (r.width + 4) + "px;height:" + (r.height + 4) + "px";
+    xr.classList.add("good"); clearTimeout(xrT); xrT = setTimeout(function () { xr.style.display = "none"; xr.classList.remove("good"); }, 1100);
+  }
+  function targetAt(x, y) {
+    var l = document.elementsFromPoint(x, y);
+    if (!l.length || inEst(l[0])) return null;   /* si encima hay panel, banda o botón del modo estudio, no es un objetivo */
+    var e = huEl(l[0]); return e && !inEst(e) ? e : null;
+  }
+  function resolve(id, el) {
+    var rd = round; if (!rd) return;
+    var c = rd.cards.filter(function (x) { return x.id === id; })[0]; if (!c || c.gone) return;
+    var li = tl.querySelector('.est-ri[data-id="' + id + '"]'), ids = (el.getAttribute("data-hu") || "").split(/\s+/).filter(Boolean);
+    setSel(null);
+    if (ids.indexOf(id) >= 0) {
+      if (!c.res) { c.res = "ok"; record([id], true); } c.gone = true;
+      flash(el); li.classList.add("ok"); li.querySelector(".est-rc").setAttribute("aria-label", id + " acertada");
+      mark.classList.remove("pulse"); void mark.offsetWidth; mark.classList.add("pulse");
+      setTimeout(function () { li.classList.add("out"); setTimeout(function () { if (li.parentNode) li.parentNode.removeChild(li); if (rd === round && rd.cards.every(function (x) { return x.gone; })) showSum(); }, 280); }, 450);
+    } else {
+      if (!c.res) { c.res = "ko"; record([id], false); }
+      li.classList.remove("shake"); void li.offsetWidth; li.classList.add("shake"); toast(ids);
+    }
+    paintHead();
+  }
+  function showSum() {
+    if (!round) return;
+    var cs = round.cards, sc = cs.filter(function (c) { return c.res === "ok"; }).length, ko = cs.filter(function (c) { return c.res === "ko"; });
+    tl.hidden = true; sumEl.hidden = false; setSel(null); toastEl.classList.remove("on"); hintEl.textContent = "Ronda terminada.";
+    sumEl.innerHTML = '<div class="est-big">' + sc + "/" + cs.length + " ✓</div>" +
+      '<div class="est-sm">' + (sc === cs.length ? "Todas a la primera." : ko.length ? ko.length + " por repasar." : "Quedaron tarjetas sin probar.") + "</div>" +
+      '<div class="est-sb"><button type="button" class="est-rand" data-r="again">Otra ronda</button><button type="button" class="est-ghost" data-r="ko">Ver falladas' + (ko.length ? " (" + ko.length + ")" : "") + "</button></div>" +
+      '<div class="est-kol" hidden>' + (ko.length ? ko.map(function (c) { return '<button type="button" class="est-item" data-hu-i="' + c.id + '"><b>' + c.id + "</b> " + esc(HU[c.id].titulo) + "</button>"; }).join("") : '<div class="est-more">No fallaste ninguna.</div>') + "</div>";
+    paintHead();
+  }
+  tray.addEventListener("click", function (ev) {
+    var a = ev.target.closest("a[data-go]");
+    if (a) { ev.preventDefault(); location.hash = "#/" + a.getAttribute("data-go"); sched2(); return; }
+    var b = ev.target.closest("button"); if (!b) return;
+    var r = b.getAttribute("data-r"), hi = b.getAttribute("data-hu-i");
+    if (hi) { toggle(true); go(hi); }
+    else if (r === "again") newRound();
+    else if (r === "end") showSum();
+    else if (r === "ko") { var k = sumEl.querySelector(".est-kol"); k.hidden = !k.hidden; }
+    else if (r === "col") { var c = tray.classList.toggle("col"); b.setAttribute("aria-expanded", !c); b.setAttribute("aria-label", c ? "Expandir bandeja" : "Contraer bandeja"); b.innerHTML = c ? "+" : "&minus;"; }
+  });
+  tray.addEventListener("keydown", function (ev) {
+    var c = ev.target.closest && ev.target.closest(".est-rc");
+    if (c && (ev.key === "Enter" || ev.key === " ")) { ev.preventDefault(); var id = c.parentNode.getAttribute("data-id"); setSel(relSel === id ? null : id); }
+  });
+
+  /* arrastre con Pointer Events */
+  function moveGhost(ev) { drag.ghost.style.left = (ev.clientX - drag.ox) + "px"; drag.ghost.style.top = (ev.clientY - drag.oy) + "px"; }
+  tray.addEventListener("pointerdown", function (ev) {
+    var c = ev.target.closest(".est-rc"); if (!c || ev.button > 0 || drag) return;
+    try { getSelection().removeAllRanges(); } catch (e) {}
+    var r = c.getBoundingClientRect();
+    drag = { id: c.parentNode.getAttribute("data-id"), el: c, pid: ev.pointerId, sx: ev.clientX, sy: ev.clientY, ox: ev.clientX - r.left, oy: ev.clientY - r.top, w: r.width, on: false, ghost: null };
+    try { c.setPointerCapture(ev.pointerId); } catch (e) {}
+  });
+  tray.addEventListener("pointermove", function (ev) {
+    if (!drag || ev.pointerId !== drag.pid) return;
+    if (!drag.on) {
+      if (Math.hypot(ev.clientX - drag.sx, ev.clientY - drag.sy) < 7) return;
+      drag.on = true; setSel(null); try { getSelection().removeAllRanges(); } catch (e) {}
+      var g = drag.el.cloneNode(true); g.className = "est-rc est-drag"; g.removeAttribute("tabindex"); g.setAttribute("aria-hidden", "true"); g.style.width = drag.w + "px";
+      document.body.appendChild(g); drag.ghost = g; drag.el.parentNode.classList.add("lift"); document.documentElement.classList.add("est-dragging");
+    }
+    moveGhost(ev);
+    var el = targetAt(ev.clientX, ev.clientY); if (el) outline(el); else xo.style.display = "none";
+  });
+  function endDrag(ev, cancel) {
+    var d = drag; if (!d) return; drag = null;
+    var el = !cancel && d.on ? targetAt(ev.clientX, ev.clientY) : null;   /* antes de quitar est-dragging: la bandeja aún es transparente al puntero */
+    try { d.el.releasePointerCapture(d.pid); } catch (e) {}
+    if (d.ghost && d.ghost.parentNode) d.ghost.parentNode.removeChild(d.ghost);
+    document.documentElement.classList.remove("est-dragging"); d.el.parentNode.classList.remove("lift"); xo.style.display = "none";
+    if (cancel) return;
+    if (!d.on) { setSel(relSel === d.id ? null : d.id); return; }
+    if (el) resolve(d.id, el);
+  }
+  tray.addEventListener("pointerup", function (ev) { if (drag && ev.pointerId === drag.pid) endDrag(ev, false); });
+  tray.addEventListener("pointercancel", function (ev) { if (drag && ev.pointerId === drag.pid) endDrag(ev, true); });
+
+  /* tocar y soltar: con una tarjeta seleccionada, el clic en una parte de la app la suelta ahí */
+  document.addEventListener("click", function (ev) {
+    if (!rel || !relSel || drag || ev.altKey || inEst(ev.target)) return;
+    var el = huEl(ev.target); if (!el) return;
+    ev.preventDefault(); ev.stopPropagation(); ev.stopImmediatePropagation();
+    resolve(relSel, el);
+  }, true);
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key !== "Escape" || !rel) return;
+    if (drag) { endDrag(ev, true); ev.stopPropagation(); } else if (relSel) { setSel(null); ev.stopPropagation(); }
+  }, true);
+  function relToggle(on) {
+    tray.style.display = on ? "" : "none";
+    if (on) newRound();
+    else { if (drag) endDrag({}, true); setSel(null); round = null; xo.style.display = "none"; xr.style.display = "none"; }
+  }
+
   paintWelcome(); paintMark(); paintXbox();
 })();
