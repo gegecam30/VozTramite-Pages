@@ -30,7 +30,8 @@
           "id": "dlg-inicio",
           "clase": "dlg",
           "atributos": "aria-labelledby=dlg-inicio-t; data-hu=HU-001",
-          "que_hace": "diálogo modal de primer uso (se abre con showModal)"
+          "que_hace": "diálogo modal de primer uso (se abre con showModal)",
+          "explica": "diálogo modal de primer uso (se abre con showModal)"
         },
         {
           "archivo": "pages/index.html",
@@ -40,7 +41,8 @@
           "id": "",
           "clase": "prac",
           "atributos": "aria-labelledby=prac-t",
-          "que_hace": "bloque de práctica opcional de 15 s"
+          "que_hace": "bloque de práctica opcional de 15 s",
+          "explica": "bloque de práctica opcional de 15 s"
         },
         {
           "archivo": "pages/index.html",
@@ -50,7 +52,8 @@
           "id": "prac-ind",
           "clase": "prac-ind",
           "atributos": "aria-hidden=true",
-          "que_hace": "indicador grande que se enciende mientras escucha"
+          "que_hace": "indicador grande que se enciende mientras escucha",
+          "explica": "indicador grande que se enciende mientras escucha"
         },
         {
           "archivo": "pages/index.html",
@@ -60,7 +63,8 @@
           "id": "prac-ir",
           "clase": "btn btn-primary",
           "atributos": "type=button",
-          "que_hace": "botón «Practicar ahora» / «Repetir la práctica»"
+          "que_hace": "botón «Practicar ahora» / «Repetir la práctica»",
+          "explica": "botón «Practicar ahora» / «Repetir la práctica»"
         },
         {
           "archivo": "pages/index.html",
@@ -70,7 +74,8 @@
           "id": "btn-practica",
           "clase": "btn btn-outline",
           "atributos": "data-hu=HU-001",
-          "que_hace": "abre el mismo diálogo desde Ajustes"
+          "que_hace": "abre el mismo diálogo desde Ajustes",
+          "explica": "abre el mismo diálogo desde Ajustes"
         }
       ],
       "js": [
@@ -80,7 +85,8 @@
           "fragmento": "function practicar() {",
           "funcion": "practicar",
           "api": "A.listen (SpeechRecognition) con maxMs 15000",
-          "que_hace": "cuenta 15 s, muestra lo que entiende y confirma que el micrófono funciona; no guarda el texto"
+          "que_hace": "cuenta 15 s, muestra lo que entiende y confirma que el micrófono funciona; no guarda el texto",
+          "explica": "cuenta 15 s y confirma que el micrófono funciona"
         },
         {
           "archivo": "js/main.js",
@@ -88,7 +94,8 @@
           "fragmento": "function abrirInicio() { pracRes(\"\"); pracFin(); $(\"#prac-ir span\").textContent = \"Practicar ahora\"; abrirDlg($(\"#dlg-inicio\")); }",
           "funcion": "abrirInicio",
           "api": "dialog.showModal (abrirDlg)",
-          "que_hace": "reinicia la práctica y abre el diálogo"
+          "que_hace": "reinicia la práctica y abre el diálogo",
+          "explica": "reinicia la práctica y abre el diálogo"
         },
         {
           "archivo": "js/main.js",
@@ -96,7 +103,8 @@
           "fragmento": "function ofrecerInicio() {",
           "funcion": "ofrecerInicio",
           "api": "localStorage (KEY_PRAC)",
-          "que_hace": "al entrar a #/tramite ofrece el diálogo solo si no hay avance y aún no se ofreció"
+          "que_hace": "al entrar a #/tramite ofrece el diálogo solo si no hay avance y aún no se ofreció",
+          "explica": "ofrece el diálogo solo la primera vez, sin avance"
         },
         {
           "archivo": "js/main.js",
@@ -104,7 +112,8 @@
           "fragmento": "var KEY_PRAC = \"voztramite:practica:v1\", PRAC = { cuenta: null };",
           "funcion": "KEY_PRAC = voztramite:practica:v1",
           "api": "localStorage",
-          "que_hace": "clave que guarda solo {visto:true}; lo dicho no se guarda"
+          "que_hace": "clave que guarda solo {visto:true}; lo dicho no se guarda",
+          "explica": "clave que guarda solo {visto:true}; lo dicho no se guarda"
         },
         {
           "archivo": "js/main.js",
@@ -112,7 +121,8 @@
           "fragmento": "function listen(opts) {",
           "funcion": "listen",
           "api": "SpeechRecognition",
-          "que_hace": "reconocimiento de voz compartido por la práctica y por el botón Hablar"
+          "que_hace": "reconocimiento de voz compartido por la práctica y por el botón Hablar",
+          "explica": "reconocimiento de voz compartido por práctica y Hablar"
         }
       ],
       "css": [
@@ -121,7 +131,8 @@
           "linea": 700,
           "fragmento": ".prac-ind { width: 88px; height: 88px; margin: 14px auto; border-radius: 50%; display: grid; place-items: center; background: var(--tinte); color: var(--cobalto); border:",
           "selector": ".prac-ind",
-          "que_hace": "círculo de 88 px; en .on cambia a ámbar y pulsa (se apaga con reduced-motion y con modo ligero)"
+          "que_hace": "círculo de 88 px; en .on cambia a ámbar y pulsa (se apaga con reduced-motion y con modo ligero)",
+          "explica": "círculo grande que pulsa en ámbar al escuchar"
         }
       ],
       "pruebas": [
@@ -129,37 +140,43 @@
           "id": "PA-01",
           "criterio": "CA-01 · Al primer uso se ofrece una práctica opcional de 15 s (por ejemplo, «Di tu nombre») con un indicador grande de que el asistente escucha.",
           "accion": "Primer uso: abrir «Mi trámite» sin haber practicado y tocar «Practicar ahora»",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Primer uso ofrece práctica de voz de 15 s"
         },
         {
           "id": "PA-02",
           "criterio": "CA-02 · La práctica se puede omitir o repetir; nada de lo dicho en ella se guarda.",
           "accion": "Practicar una vez, repetir, y en otro equipo omitir; luego buscar lo dicho en localStorage y recargar",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Práctica se puede omitir; no guarda lo dicho"
         },
         {
           "id": "PA-03",
           "criterio": "CA-03 · Al terminar, el asistente confirma en voz alta que el micrófono funciona o explica cómo activarlo, y ofrece el teclado.",
           "accion": "Practicar con micrófono que funciona y con permiso bloqueado",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Confirma el micrófono o explica cómo activarlo"
         },
         {
           "id": "PA-04",
           "criterio": "ES-01 · Práctica aceptada: Dado la persona abre VozTrámite por primera vez cuando acepta la práctica y dice su nombre entonces el asistente muestra lo que entendió y confirma que puede empezar.",
           "accion": "Primer uso: aceptar la práctica y decir «Lucía»",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Práctica aceptada: muestra lo que entendió"
         },
         {
           "id": "PA-05",
           "criterio": "ES-02 · Sin permiso de micrófono: Dado el navegador no tiene permiso de micrófono cuando la persona intenta la práctica entonces el asistente explica cómo activarlo y ofrece continuar con el teclado.",
           "accion": "Primer uso sin permiso de micrófono: tocar «Practicar ahora»",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Sin permiso de micrófono: explica cómo activarlo"
         },
         {
           "id": "PA-06",
           "criterio": "CA-01 · Al primer uso se ofrece una práctica opcional de 15 s (por ejemplo, «Di tu nombre») con un indicador grande de que el asistente escucha.",
           "accion": "Complementaria · M6 «Antes de empezar»: aviso de datos y micrófono al inicio, descartable (HE-14)",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Aviso inicial de datos y micrófono, descartable"
         }
       ],
       "pruebas_heuristicas": [
@@ -170,7 +187,8 @@
         }
       ],
       "pregunta_probable": "¿Qué pasa con lo que dices durante la práctica del micrófono? ¿La app lo guarda?",
-      "respuesta_corta": "No lo guarda. La práctica usa el reconocimiento de voz solo durante los 15 segundos del conteo y muestra en pantalla lo que entendió. Al cerrar el diálogo, la app anota en este equipo únicamente que ya se ofreció (voztramite:practica:v1 con visto=true), sin el texto."
+      "respuesta_corta": "No lo guarda. La práctica usa el reconocimiento de voz solo durante los 15 segundos del conteo y muestra en pantalla lo que entendió. Al cerrar el diálogo, la app anota en este equipo únicamente que ya se ofreció (voztramite:practica:v1 con visto=true), sin el texto.",
+      "que_hace_hu": "Te deja practicar la voz 15 segundos al empezar, para saber si el micrófono funciona."
     },
     {
       "hu": "HU-002",
@@ -192,7 +210,8 @@
           "id": "sw-despacio",
           "clase": "(dentro de label.switch)",
           "atributos": "data-hu=HU-002 en el label",
-          "que_hace": "activa «Hablo despacio» (6 s de silencio antes de cortar)"
+          "que_hace": "activa «Hablo despacio» (6 s de silencio antes de cortar)",
+          "explica": "activa «Hablo despacio» (6 s de silencio antes de cortar)"
         },
         {
           "archivo": "js/main.js",
@@ -202,7 +221,8 @@
           "id": "sel-fecha",
           "clase": "alerta",
           "atributos": "data-hu=HU-002",
-          "que_hace": "selector de fecha con listas Día, Mes y Año"
+          "que_hace": "selector de fecha con listas Día, Mes y Año",
+          "explica": "selector de fecha con listas Día, Mes y Año"
         },
         {
           "archivo": "js/main.js",
@@ -212,7 +232,8 @@
           "id": "",
           "clase": "btn btn-outline",
           "atributos": "data-acc=fp-toggle; aria-pressed",
-          "que_hace": "activa el dictado de la fecha por partes"
+          "que_hace": "activa el dictado de la fecha por partes",
+          "explica": "activa el dictado de la fecha por partes"
         }
       ],
       "js": [
@@ -222,7 +243,8 @@
           "fragmento": "function manejaParte(q, texto) {",
           "funcion": "manejaParte",
           "api": "A.diagnosticarFecha, A.esSi",
-          "que_hace": "recibe cada parte (día, mes, año), pide confirmación «¿Es correcto?» y avanza de fase"
+          "que_hace": "recibe cada parte (día, mes, año), pide confirmación «¿Es correcto?» y avanza de fase",
+          "explica": "recibe día, mes y año; confirma cada parte"
         },
         {
           "archivo": "js/main.js",
@@ -230,7 +252,8 @@
           "fragmento": "function parseParteFecha(parte, texto) {",
           "funcion": "parseParteFecha (módulo de voz, A)",
           "api": "texto normalizado",
-          "que_hace": "convierte lo dicho («quince», «marzo») en un número válido"
+          "que_hace": "convierte lo dicho («quince», «marzo») en un número válido",
+          "explica": "convierte lo dicho («quince», «marzo») en un número válido"
         },
         {
           "archivo": "js/main.js",
@@ -238,7 +261,8 @@
           "fragmento": "function bloqueSelectorFecha() {",
           "funcion": "bloqueSelectorFecha",
           "api": "select (listas grandes)",
-          "que_hace": "arma el selector de fecha de respaldo"
+          "que_hace": "arma el selector de fecha de respaldo",
+          "explica": "arma el selector de fecha de respaldo"
         },
         {
           "archivo": "js/main.js",
@@ -246,7 +270,8 @@
           "fragmento": "lento: !!S.despacio,",
           "funcion": "alternarEscucha (pasa el modo)",
           "api": "A.listen({lento})",
-          "que_hace": "pasa la preferencia «Hablo despacio» al reconocimiento"
+          "que_hace": "pasa la preferencia «Hablo despacio» al reconocimiento",
+          "explica": "pasa la preferencia «Hablo despacio» al reconocimiento"
         },
         {
           "archivo": "js/main.js",
@@ -254,7 +279,8 @@
           "fragmento": "var lento = !!opts.lento, maxMs = opts.maxMs || (lento ? 40000 : 10000), ts = null;",
           "funcion": "listen (modo lento)",
           "api": "SpeechRecognition.continuous + temporizador",
-          "que_hace": "reconocimiento continuo: corta tras 6 s de silencio y espera hasta 15 s al empezar"
+          "que_hace": "reconocimiento continuo: corta tras 6 s de silencio y espera hasta 15 s al empezar",
+          "explica": "escucha continuo: corta tras 6 s de silencio"
         }
       ],
       "css": [
@@ -263,14 +289,16 @@
           "linea": 694,
           "fragmento": ".sel-fila { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }",
           "selector": ".sel-fila",
-          "que_hace": "rejilla de tres columnas para día, mes y año (una columna en 480 px)"
+          "que_hace": "rejilla de tres columnas para día, mes y año (una columna en 480 px)",
+          "explica": "tres columnas para día, mes y año"
         },
         {
           "archivo": "css/styles.css",
           "linea": 696,
           "fragmento": ".sel-grande { min-height: 56px; font: inherit; font-size: var(--fs-lg, 19px); padding: 0 10px; border: 2px solid var(--borde-campo); border-radius: var(--r-md); backgroun",
           "selector": ".sel-grande",
-          "que_hace": "selects de 56 px de alto para tocarlos con facilidad"
+          "que_hace": "selects de 56 px de alto para tocarlos con facilidad",
+          "explica": "selects de 56 px de alto para tocarlos con facilidad"
         }
       ],
       "pruebas": [
@@ -278,37 +306,43 @@
           "id": "PA-07",
           "criterio": "CA-01 · Existe un modo «Hablo despacio» que amplía el silencio permitido antes de cortar la escucha.",
           "accion": "En Ajustes activar «Hablo despacio» y dictar; luego apagarlo y dictar",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "«Hablo despacio» amplía el silencio permitido"
         },
         {
           "id": "PA-08",
           "criterio": "CA-02 · La fecha se puede dictar en tres partes (día, mes y año) y cada parte se confirma.",
           "accion": "Pregunta de fecha: «Decir la fecha por partes» y decir «quince», «sí», «mayo», «sí», «mil novecientos sesenta», «sí»",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Fecha dictada por partes, cada una confirmada"
         },
         {
           "id": "PA-09",
           "criterio": "CA-03 · Si la fecha no se entiende dos veces, se ofrece elegirla con controles grandes.",
           "accion": "Decir dos veces algo que no es una fecha y usar el selector",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Tras dos fallos, ofrece selector de fecha grande"
         },
         {
           "id": "PA-10",
           "criterio": "ES-01 · Pausa larga tolerada: Dado el modo «Hablo despacio» activo cuando la persona hace una pausa de 3 s al dictar entonces el asistente sigue escuchando.",
           "accion": "Con «Hablo despacio», dictar «quince» y hacer una pausa de 3 s antes de «de mayo de mil novecientos sesenta»",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Con «Hablo despacio» tolera pausas de 3 s"
         },
         {
           "id": "PA-11",
           "criterio": "ES-02 · Fecha dictada por partes: Dado la persona dicta solo el día cuando el asistente lo confirma entonces pregunta el mes y luego el año.",
           "accion": "Dictar por partes solo el día, confirmarlo y luego el mes",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Tras el día pregunta mes y luego año"
         },
         {
           "id": "PA-12",
           "criterio": "CA-02 · La fecha se puede dictar en tres partes (día, mes y año) y cada parte se confirma.",
           "accion": "Complementaria · HE-11: fechas imposibles por partes (30 de febrero)",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Fechas imposibles: avisa y pide de nuevo"
         }
       ],
       "pruebas_heuristicas": [
@@ -319,7 +353,8 @@
         }
       ],
       "pregunta_probable": "¿Cómo ayudas a alguien que habla despacio o hace pausas al dictar la fecha?",
-      "respuesta_corta": "Con dos opciones. «Hablo despacio» hace que la escucha espere mucho más silencio: 6 segundos después de hablar y hasta 15 al empezar. «Decir la fecha por partes» pide primero el día, luego el mes y luego el año, confirmando cada parte. Si no se entiende dos veces, aparece el selector con listas grandes."
+      "respuesta_corta": "Con dos opciones. «Hablo despacio» hace que la escucha espere mucho más silencio: 6 segundos después de hablar y hasta 15 al empezar. «Decir la fecha por partes» pide primero el día, luego el mes y luego el año, confirmando cada parte. Si no se entiende dos veces, aparece el selector con listas grandes.",
+      "que_hace_hu": "Espera tus pausas y te deja decir la fecha por partes: día, mes y año."
     },
     {
       "hu": "HU-003",
@@ -341,7 +376,8 @@
           "id": "aviso-simulado",
           "clase": "alerta warn",
           "atributos": "data-hu=HU-003",
-          "que_hace": "aviso fijo de demostración con los datos ficticios y las reglas de intentos"
+          "que_hace": "aviso fijo de demostración con los datos ficticios y las reglas de intentos",
+          "explica": "aviso fijo: es simulación, datos ficticios y 2 intentos"
         },
         {
           "archivo": "js/main.js",
@@ -351,7 +387,8 @@
           "id": "",
           "clase": "ayuda",
           "atributos": "data-hu=HU-003",
-          "que_hace": "muestra el ejemplo ficticio de respuesta"
+          "que_hace": "muestra el ejemplo ficticio de respuesta",
+          "explica": "muestra el ejemplo ficticio de respuesta"
         },
         {
           "archivo": "js/main.js",
@@ -361,7 +398,8 @@
           "id": "",
           "clase": "pista",
           "atributos": "data-hu=HU-003",
-          "que_hace": "pista 1 de la pregunta"
+          "que_hace": "pista 1 de la pregunta",
+          "explica": "pista 1 de la pregunta"
         }
       ],
       "js": [
@@ -371,7 +409,8 @@
           "fragmento": "function bloqueSimulacion() {",
           "funcion": "bloqueSimulacion",
           "api": "plantilla HTML (cadena)",
-          "que_hace": "arma el aviso «la verificación es simulada» y las reglas de intentos"
+          "que_hace": "arma el aviso «la verificación es simulada» y las reglas de intentos",
+          "explica": "arma el aviso de verificación simulada"
         },
         {
           "archivo": "js/main.js",
@@ -379,7 +418,8 @@
           "fragmento": "function vistaIdentidadInfo(t, idc) {",
           "funcion": "vistaIdentidadInfo",
           "api": "plantilla HTML (cadena)",
-          "que_hace": "explicación previa de la identidad y pantalla de resultado"
+          "que_hace": "explicación previa de la identidad y pantalla de resultado",
+          "explica": "explicación previa de la identidad y pantalla de resultado"
         },
         {
           "archivo": "js/main.js",
@@ -387,7 +427,8 @@
           "fragmento": "VISTAS.identidad = function () {",
           "funcion": "VISTAS.identidad",
           "api": "plantilla HTML (cadena)",
-          "que_hace": "decide qué pantalla de identidad mostrar (intro, pregunta, ok)"
+          "que_hace": "decide qué pantalla de identidad mostrar (intro, pregunta, ok)",
+          "explica": "decide qué pantalla de identidad mostrar (intro, pregunta, ok)"
         }
       ],
       "css": [
@@ -396,7 +437,8 @@
           "linea": 385,
           "fragmento": ".alerta.warn { border-color: var(--ambar); background: var(--ambar-bg); } .alerta.warn svg { color: var(--ambar); }",
           "selector": ".alerta.warn",
-          "que_hace": "color ámbar del aviso de demostración"
+          "que_hace": "color ámbar del aviso de demostración",
+          "explica": "color ámbar del aviso de demostración"
         }
       ],
       "pruebas": [
@@ -404,31 +446,36 @@
           "id": "PA-13",
           "criterio": "CA-01 · Antes de la primera pregunta se informa que es una verificación simulada, que hay 2 intentos y que no se bloquea ninguna cuenta real.",
           "accion": "Entrar a Identidad (antes de la primera pregunta)",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Aviso permanente: verificación simulada, datos ficticios"
         },
         {
           "id": "PA-14",
           "criterio": "CA-02 · Cada pregunta muestra un ejemplo de respuesta y la opción visible de responder escribiendo.",
           "accion": "Entrar a la primera pregunta sin tocar «Teclado»",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Cada pregunta muestra ejemplo y campo para escribir"
         },
         {
           "id": "PA-15",
           "criterio": "CA-03 · Tras un error se da una pista progresiva antes de ofrecer la alternativa.",
           "accion": "Responder mal una vez; mal otra vez; tocar «Ver la pista»",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Tras errores da pista antes de alternativas"
         },
         {
           "id": "PA-16",
           "criterio": "ES-01 · Aviso antes de la primera pregunta: Dado la persona entra al paso de identidad cuando se muestra la primera pregunta entonces ya vio el aviso de simulación y de intentos.",
           "accion": "Entrar a Identidad, leer el aviso y tocar «Entendido, empezar»",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Primera pregunta aparece solo después del aviso"
         },
         {
           "id": "PA-17",
           "criterio": "ES-02 · Pista tras el primer error: Dado un primer error cuando la persona vuelve a intentarlo entonces recibe una pista antes de la alternativa.",
           "accion": "Primer error y volver a intentar",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Primer error da «Pista 1» antes de alternativa"
         }
       ],
       "pruebas_heuristicas": [
@@ -439,7 +486,8 @@
         }
       ],
       "pregunta_probable": "¿Por qué le decimos a la persona que la verificación es simulada?",
-      "respuesta_corta": "Porque la app no está conectada a RENIEC ni a ninguna entidad. Si no lo dijera, la persona creería que sus datos se comprobaron de verdad. El aviso aparece antes de empezar y aclara que los intentos no bloquean ninguna cuenta real."
+      "respuesta_corta": "Porque la app no está conectada a RENIEC ni a ninguna entidad. Si no lo dijera, la persona creería que sus datos se comprobaron de verdad. El aviso aparece antes de empezar y aclara que los intentos no bloquean ninguna cuenta real.",
+      "que_hace_hu": "Antes de preguntar avisa que la verificación es de práctica y no bloquea nada."
     },
     {
       "hu": "HU-006",
@@ -461,7 +509,8 @@
           "id": "t-repetir",
           "clase": "tool",
           "atributos": "data-hu=HU-006; aria-label=Repetir: escuchar la instrucción de nuevo",
-          "que_hace": "repite la instrucción del paso actual; cambia a «Detener» mientras suena"
+          "que_hace": "repite la instrucción del paso actual; cambia a «Detener» mientras suena",
+          "explica": "repite la instrucción; cambia a «Detener» al sonar"
         }
       ],
       "js": [
@@ -471,7 +520,8 @@
           "fragmento": "$(\"#t-repetir\").addEventListener(\"click\", function () {",
           "funcion": "listener de #t-repetir",
           "api": "speechSynthesis (A.speak / A.cancelSpeech)",
-          "que_hace": "si ya habla, lo detiene; si no, lee la instrucción con forzar=true"
+          "que_hace": "si ya habla, lo detiene; si no, lee la instrucción con forzar=true",
+          "explica": "si ya habla lo detiene; si no, lee la instrucción"
         },
         {
           "archivo": "js/main.js",
@@ -479,7 +529,8 @@
           "fragmento": "A.alHablar(function (h) {",
           "funcion": "alHablar (cambia el texto del botón)",
           "api": "evento propio del módulo de voz",
-          "que_hace": "muestra «Detener» o «Repetir» según se esté hablando"
+          "que_hace": "muestra «Detener» o «Repetir» según se esté hablando",
+          "explica": "muestra «Detener» o «Repetir» según se esté hablando"
         },
         {
           "archivo": "js/main.js",
@@ -487,7 +538,8 @@
           "fragmento": "function speak(texto, o) {",
           "funcion": "speak",
           "api": "speechSynthesis.speak + SpeechSynthesisUtterance",
-          "que_hace": "lee un texto con la voz elegida; un temporizador evita que quede colgado"
+          "que_hace": "lee un texto con la voz elegida; un temporizador evita que quede colgado",
+          "explica": "lee un texto con la voz elegida"
         }
       ],
       "css": [
@@ -496,7 +548,8 @@
           "linea": 345,
           "fragmento": ".tool { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-width: 76px; min-height: var(--touch); padding: 6px 10px",
           "selector": ".tool",
-          "que_hace": "botones de herramienta de al menos 48 px de alto"
+          "que_hace": "botones de herramienta de al menos 48 px de alto",
+          "explica": "botones de herramienta de al menos 48 px de alto"
         }
       ],
       "pruebas": [
@@ -504,24 +557,28 @@
           "id": "PA-18",
           "criterio": "CA-01 · Cada pantalla o pregunta debe contar con un botón de reproducción de audio (\"Escuchar instrucción\").",
           "accion": "Recorrer los 6 pasos y tocar «Repetir» en cada uno",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Cada paso tiene botón de audio «Repetir»"
         },
         {
           "id": "PA-19",
           "criterio": "CA-02 · La locución debe ser clara, en un tono pausado y utilizando un lenguaje cotidiano sin tecnicismos complejos.",
           "accion": "Medir la velocidad de la voz y las frases que se leen en el recorrido",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Voz pausada, frases cortas, sin tecnicismos"
         },
         {
           "id": "PA-20",
           "criterio": "CA-03 · El usuario debe poder pausar, repetir o detener el audio en cualquier momento mediante controles accesibles.",
           "accion": "Tocar «Repetir» con un audio largo, luego tocar «Detener»",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "«Repetir» cambia a «Detener» y corta el audio"
         }
       ],
       "pruebas_heuristicas": [],
       "pregunta_probable": "¿Cómo escucha la persona la instrucción si le cuesta leer?",
-      "respuesta_corta": "Con el botón Repetir del menú de herramientas. Usa speechSynthesis y lee la instrucción del paso actual. Si ya está sonando, el mismo botón la detiene. La instrucción también se lee al abrir cada paso, cuando la voz del asistente está encendida."
+      "respuesta_corta": "Con el botón Repetir del menú de herramientas. Usa speechSynthesis y lee la instrucción del paso actual. Si ya está sonando, el mismo botón la detiene. La instrucción también se lee al abrir cada paso, cuando la voz del asistente está encendida.",
+      "que_hace_hu": "Lee en voz alta la instrucción de cada paso y la puedes repetir o detener."
     },
     {
       "hu": "HU-008",
@@ -543,7 +600,8 @@
           "id": "chip-conexion",
           "clase": "chip ok js-chip-conn",
           "atributos": "role=status; data-hu=HU-008",
-          "que_hace": "chip de estado de la señal en la barra lateral"
+          "que_hace": "chip de estado de la señal en la barra lateral",
+          "explica": "chip de estado de la señal en la barra lateral"
         },
         {
           "archivo": "pages/index.html",
@@ -553,7 +611,8 @@
           "id": "btn-diag",
           "clase": "btn btn-primary",
           "atributos": "(sin type)",
-          "que_hace": "lanza la medición de la señal"
+          "que_hace": "lanza la medición de la señal",
+          "explica": "lanza la medición de la señal"
         },
         {
           "archivo": "pages/index.html",
@@ -563,7 +622,8 @@
           "id": "diag-result",
           "clase": "diag-result",
           "atributos": "role=status; aria-live=polite",
-          "que_hace": "muestra el resultado de la medición"
+          "que_hace": "muestra el resultado de la medición",
+          "explica": "muestra el resultado de la medición"
         }
       ],
       "js": [
@@ -573,7 +633,8 @@
           "fragmento": "function medirConexion(auto) {",
           "funcion": "medirConexion",
           "api": "fetch (cache no-store), performance.now, Blob",
-          "que_hace": "descarga una imagen pequeña (M15.jpg), calcula ms y kbps y clasifica la señal"
+          "que_hace": "descarga una imagen pequeña (M15.jpg), calcula ms y kbps y clasifica la señal",
+          "explica": "descarga una imagen pequeña y clasifica la señal"
         },
         {
           "archivo": "js/main.js",
@@ -581,7 +642,8 @@
           "fragmento": "$(\"#btn-diag\").addEventListener(\"click\", function () { medirConexion(false); });",
           "funcion": "listener de #btn-diag",
           "api": "click",
-          "que_hace": "lanza medirConexion(false)"
+          "que_hace": "lanza medirConexion(false)",
+          "explica": "al tocar «Medir», ejecuta la medición de señal"
         },
         {
           "archivo": "js/main.js",
@@ -589,7 +651,8 @@
           "fragmento": "function nivelAuto() {",
           "funcion": "nivelAuto",
           "api": "navigator.onLine, navigator.connection (effectiveType, saveData)",
-          "que_hace": "estimación inicial de la señal sin medir"
+          "que_hace": "estimación inicial de la señal sin medir",
+          "explica": "estimación inicial de la señal sin medir"
         },
         {
           "archivo": "js/main.js",
@@ -597,7 +660,8 @@
           "fragmento": "setTimeout(function () { if (CONN.origen === \"auto\" && navigator.onLine !== false) medirConexion(true); }, 300);   // HU-008: prueba rápida en segundo plano",
           "funcion": "arranque de la app",
           "api": "setTimeout",
-          "que_hace": "mide en segundo plano 300 ms después de abrir"
+          "que_hace": "mide en segundo plano 300 ms después de abrir",
+          "explica": "mide en segundo plano 300 ms después de abrir"
         }
       ],
       "css": [
@@ -606,7 +670,8 @@
           "linea": 234,
           "fragmento": "@media (max-width: 1099px) { #chip-conexion { display: none; } }",
           "selector": "#chip-conexion",
-          "que_hace": "oculta el chip de la barra lateral por debajo de 1100 px"
+          "que_hace": "oculta el chip de la barra lateral por debajo de 1100 px",
+          "explica": "oculta el chip de señal en pantallas angostas"
         }
       ],
       "pruebas": [
@@ -614,30 +679,35 @@
           "id": "PA-21",
           "criterio": "CA-01 · Al abrir la aplicación, el sistema debe realizar una prueba rápida de latencia y velocidad de red en segundo plano.",
           "accion": "Abrir la app y esperar sin tocar nada; ver la petición de prueba y #/conexion",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Mide la señal en segundo plano al abrir"
         },
         {
           "id": "PA-22",
           "criterio": "CA-02 · Se debe mostrar un indicador gráfico simple (semáforo: verde, amarillo, rojo) sobre el estado de la conexión actual.",
           "accion": "Simular señal buena, regular y débil",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Semáforo de señal: verde, amarillo y rojo"
         },
         {
           "id": "PA-23",
           "criterio": "CA-03 · Si la conexión es deficiente, la plataforma debe sugerir automáticamente el uso del modo de voz o bajo consumo.",
           "accion": "Simular señal débil y abrir «Mi trámite»",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Señal débil: sugiere modo ligero y teclado"
         },
         {
           "id": "PA-24",
           "criterio": "CA-01 · Al abrir la aplicación, el sistema debe realizar una prueba rápida de latencia y velocidad de red en segundo plano.",
           "accion": "Complementaria · botón «Medir mi conexión»",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Botón «Medir mi conexión» muestra nivel y consejo"
         }
       ],
       "pruebas_heuristicas": [],
       "pregunta_probable": "¿Cómo sabe la app si tu conexión es buena antes de empezar?",
-      "respuesta_corta": "Mide cuánto tarda en descargar una imagen pequeña de la propia página y lo convierte en kilobits por segundo. Menos de 700 ms o más de 1500 kbps es buena; más de 400 kbps es regular; lo demás, débil. Si el navegador da información de red, la usa como primera estimación. Se mide sola al abrir la app."
+      "respuesta_corta": "Mide cuánto tarda en descargar una imagen pequeña de la propia página y lo convierte en kilobits por segundo. Menos de 700 ms o más de 1500 kbps es buena; más de 400 kbps es regular; lo demás, débil. Si el navegador da información de red, la usa como primera estimación. Se mide sola al abrir la app.",
+      "que_hace_hu": "Mide tu señal de internet y la muestra como semáforo con una recomendación."
     },
     {
       "hu": "HU-009",
@@ -659,7 +729,8 @@
           "id": "sw-ligero",
           "clase": "(dentro de label.switch)",
           "atributos": "(tarjeta con data-hu=HU-009)",
-          "que_hace": "enciende o apaga el modo ligero"
+          "que_hace": "enciende o apaga el modo ligero",
+          "explica": "enciende o apaga el modo ligero"
         },
         {
           "archivo": "pages/index.html",
@@ -669,7 +740,8 @@
           "id": "",
           "clase": "btn btn-outline",
           "atributos": "data-conn=debil; aria-pressed",
-          "que_hace": "simula una señal débil para probar la app"
+          "que_hace": "simula una señal débil para probar la app",
+          "explica": "simula una señal débil para probar la app"
         },
         {
           "archivo": "js/main.js",
@@ -679,7 +751,8 @@
           "id": "",
           "clase": "alerta warn",
           "atributos": "data-hu=HU-009",
-          "que_hace": "aviso con «Activar modo ligero» / «Ahora no»"
+          "que_hace": "aviso con «Activar modo ligero» / «Ahora no»",
+          "explica": "aviso con «Activar modo ligero» / «Ahora no»"
         }
       ],
       "js": [
@@ -689,7 +762,8 @@
           "fragmento": "function setLigero(v) { S.ligero = !!v; aplicarPrefs(); guardar(); }",
           "funcion": "setLigero",
           "api": "localStorage (vía guardar)",
-          "que_hace": "guarda S.ligero y aplica las preferencias"
+          "que_hace": "guarda S.ligero y aplica las preferencias",
+          "explica": "guarda S.ligero y aplica las preferencias"
         },
         {
           "archivo": "js/main.js",
@@ -697,7 +771,8 @@
           "fragmento": "function aplicarPrefs() {",
           "funcion": "aplicarPrefs",
           "api": "document.documentElement.setAttribute",
-          "que_hace": "pone data-ligero=1 o 0 en <html>"
+          "que_hace": "pone data-ligero=1 o 0 en <html>",
+          "explica": "pone data-ligero=1 o 0 en <html>"
         },
         {
           "archivo": "js/main.js",
@@ -705,7 +780,8 @@
           "fragmento": "$(\"#sw-ligero\").addEventListener(\"change\", function (e) { setLigero(e.target.checked); render(true, true); });",
           "funcion": "listener de #sw-ligero",
           "api": "change",
-          "que_hace": "activa o desactiva el modo ligero y vuelve a pintar"
+          "que_hace": "activa o desactiva el modo ligero y vuelve a pintar",
+          "explica": "activa o desactiva el modo ligero y vuelve a pintar"
         },
         {
           "archivo": "js/main.js",
@@ -713,7 +789,8 @@
           "fragmento": "function setConn(nivel, origen) {",
           "funcion": "setConn",
           "api": "DOM (chips, aria-pressed)",
-          "que_hace": "actualiza el nivel de señal en todas las vistas"
+          "que_hace": "actualiza el nivel de señal en todas las vistas",
+          "explica": "actualiza el nivel de señal en todas las vistas"
         }
       ],
       "css": [
@@ -722,14 +799,16 @@
           "linea": 533,
           "fragmento": "html[data-ligero=\"1\"] * { transition: none !important; }",
           "selector": "html[data-ligero=\"1\"] *",
-          "que_hace": "quita las transiciones de todos los elementos"
+          "que_hace": "quita las transiciones de todos los elementos",
+          "explica": "quita las transiciones de todos los elementos"
         },
         {
           "archivo": "css/styles.css",
           "linea": 236,
           "fragmento": "html[data-ligero=\"1\"] .view:not([hidden]) { animation: none; }",
           "selector": "html[data-ligero=\"1\"] .view",
-          "que_hace": "quita la animación de entrada de cada vista"
+          "que_hace": "quita la animación de entrada de cada vista",
+          "explica": "quita la animación de entrada de cada vista"
         }
       ],
       "pruebas": [
@@ -737,24 +816,28 @@
           "id": "PA-25",
           "criterio": "CA-01",
           "accion": "Simular señal regular en «Mi trámite»",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Señal regular ofrece activar el modo ligero"
         },
         {
           "id": "PA-26",
           "criterio": "CA-02",
           "accion": "Activar el modo ligero y medir logos, animaciones y sombras",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Modo ligero: sin imágenes, animaciones ni sombras"
         },
         {
           "id": "PA-27",
           "criterio": "CA-03",
           "accion": "Con señal regular y modo ligero, abrir «Mi trámite»",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Modo ligero avisa limitaciones y mantiene lo esencial"
         }
       ],
       "pruebas_heuristicas": [],
       "pregunta_probable": "¿Qué hace exactamente el modo ligero?",
-      "respuesta_corta": "Pone el atributo data-ligero=1 en la página. Eso apaga animaciones y transiciones, y oculta el logo y otras imágenes. Se enciende con el interruptor de Conexión o con el aviso que aparece cuando la señal es regular o débil. La preferencia queda guardada en este equipo."
+      "respuesta_corta": "Pone el atributo data-ligero=1 en la página. Eso apaga animaciones y transiciones, y oculta el logo y otras imágenes. Se enciende con el interruptor de Conexión o con el aviso que aparece cuando la señal es regular o débil. La preferencia queda guardada en este equipo.",
+      "que_hace_hu": "Activa una versión ligera, sin imágenes ni animaciones, cuando la señal es mala."
     },
     {
       "hu": "HU-010",
@@ -776,7 +859,8 @@
           "id": "btn-hablar",
           "clase": "btn btn-primary btn-hablar grow",
           "atributos": "aria-pressed=false; data-hu=HU-010",
-          "que_hace": "inicia y termina la escucha (64 px de alto)"
+          "que_hace": "inicia y termina la escucha (64 px de alto)",
+          "explica": "inicia y termina la escucha (64 px de alto)"
         },
         {
           "archivo": "pages/index.html",
@@ -786,7 +870,8 @@
           "id": "voz-sel-wrap",
           "clase": "campo",
           "atributos": "data-hu=HU-010",
-          "que_hace": "contenedor del selector de voz en Ajustes"
+          "que_hace": "contenedor del selector de voz en Ajustes",
+          "explica": "contenedor del selector de voz en Ajustes"
         },
         {
           "archivo": "pages/index.html",
@@ -796,7 +881,8 @@
           "id": "sel-voz",
           "clase": "",
           "atributos": "(opciones llenadas por JS)",
-          "que_hace": "elige la voz del asistente"
+          "que_hace": "elige la voz del asistente",
+          "explica": "elige la voz del asistente"
         },
         {
           "archivo": "js/main.js",
@@ -806,7 +892,8 @@
           "id": "eco",
           "clase": "eco",
           "atributos": "data-hu=HU-010",
-          "que_hace": "«Lo que escuché»: muestra el texto mientras se dicta"
+          "que_hace": "«Lo que escuché»: muestra el texto mientras se dicta",
+          "explica": "«Lo que escuché»: muestra el texto mientras se dicta"
         }
       ],
       "js": [
@@ -816,7 +903,8 @@
           "fragmento": "function alternarEscucha() {",
           "funcion": "alternarEscucha",
           "api": "A.listen, aria-pressed",
-          "que_hace": "al tocar Hablar empieza o termina la escucha y llama a procesar()"
+          "que_hace": "al tocar Hablar empieza o termina la escucha y llama a procesar()",
+          "explica": "al tocar Hablar empieza o termina de escuchar"
         },
         {
           "archivo": "js/main.js",
@@ -824,7 +912,8 @@
           "fragmento": "$(\"#btn-hablar\").addEventListener(\"click\", alternarEscucha);",
           "funcion": "listener de #btn-hablar",
           "api": "click",
-          "que_hace": "conecta el botón Hablar con alternarEscucha"
+          "que_hace": "conecta el botón Hablar con alternarEscucha",
+          "explica": "conecta el botón Hablar con alternarEscucha"
         },
         {
           "archivo": "js/main.js",
@@ -832,7 +921,8 @@
           "fragmento": "function setEco(t) { var e = $(\"#eco-txt\"); if (e) { e.textContent = t; if (t && e.parentNode) e.parentNode.classList.remove(\"eco-vacio\"); } var r = $(\"#resp\"); if (r && ",
           "funcion": "setEco",
           "api": "DOM (textContent)",
-          "que_hace": "escribe el texto parcial que va entendiendo"
+          "que_hace": "escribe el texto parcial que va entendiendo",
+          "explica": "escribe el texto parcial que va entendiendo"
         },
         {
           "archivo": "js/main.js",
@@ -840,7 +930,8 @@
           "fragmento": "var SR = global.SpeechRecognition || global.webkitSpeechRecognition;",
           "funcion": "SR (detección del reconocimiento)",
           "api": "SpeechRecognition o webkitSpeechRecognition",
-          "que_hace": "detecta si el navegador tiene reconocimiento de voz"
+          "que_hace": "detecta si el navegador tiene reconocimiento de voz",
+          "explica": "detecta si el navegador tiene reconocimiento de voz"
         }
       ],
       "css": [
@@ -849,14 +940,16 @@
           "linea": 109,
           "fragmento": ".btn-hablar { white-space: nowrap; min-height: 64px; border-radius: var(--r-pill); font-size: var(--fs-lg); padding: 0 32px; box-shadow: 0 8px 20px rgba(23,64,209,.25); }",
           "selector": ".btn-hablar",
-          "que_hace": "botón de 64 px de alto con forma de píldora"
+          "que_hace": "botón de 64 px de alto con forma de píldora",
+          "explica": "botón de 64 px de alto con forma de píldora"
         },
         {
           "archivo": "css/styles.css",
           "linea": 350,
           "fragmento": ".eco { background: var(--tinte); border-radius: var(--r-md); padding: 14px 16px; margin: 20px 0; min-height: 84px; }",
           "selector": ".eco",
-          "que_hace": "recuadro de «Lo que escuché» con texto grande"
+          "que_hace": "recuadro de «Lo que escuché» con texto grande",
+          "explica": "recuadro de «Lo que escuché» con texto grande"
         }
       ],
       "pruebas": [
@@ -864,30 +957,35 @@
           "id": "PA-28",
           "criterio": "CA-01",
           "accion": "Tocar Hablar (con el micrófono falso escuchando) y tocar otra vez para terminar",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Botón Hablar cambia a «Terminar de hablar»"
         },
         {
           "id": "PA-29",
           "criterio": "CA-02",
           "accion": "Dictar una fecha y mirar la pantalla a medio dictado, antes de que se guarde",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Muestra la transcripción parcial mientras hablas"
         },
         {
           "id": "PA-30",
           "criterio": "CA-03",
           "accion": "Llegar a Confirmación y escuchar cada dato",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Lee cada dato y pregunta «¿Es correcto?»"
         },
         {
           "id": "PA-31",
           "criterio": "CA-02",
           "accion": "Complementaria · selector «Voz del asistente» en Ajustes (voces simuladas)",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Selector de voz del asistente guarda la elección"
         }
       ],
       "pruebas_heuristicas": [],
       "pregunta_probable": "¿Cómo responde alguien sin escribir nada?",
-      "respuesta_corta": "Con el botón grande Hablar. La app usa el reconocimiento de voz del navegador, muestra en «Lo que escuché» lo que va entendiendo y, al terminar, interpreta la respuesta. Si no hay micrófono, red o reconocimiento, aparece un aviso con la causa y se puede usar el teclado."
+      "respuesta_corta": "Con el botón grande Hablar. La app usa el reconocimiento de voz del navegador, muestra en «Lo que escuché» lo que va entendiendo y, al terminar, interpreta la respuesta. Si no hay micrófono, red o reconocimiento, aparece un aviso con la causa y se puede usar el teclado.",
+      "que_hace_hu": "Te deja contestar hablando con el botón Hablar, sin escribir."
     },
     {
       "hu": "HU-011",
@@ -909,7 +1007,8 @@
           "id": "",
           "clase": "card",
           "atributos": "data-hu=HU-011",
-          "que_hace": "tarjeta «Tu conexión» en #/tramite"
+          "que_hace": "tarjeta «Tu conexión» en #/tramite",
+          "explica": "tarjeta «Tu conexión» en #/tramite"
         },
         {
           "archivo": "pages/index.html",
@@ -919,7 +1018,8 @@
           "id": "conn-guardado-card",
           "clase": "card mt24",
           "atributos": "data-hu=HU-011",
-          "que_hace": "tarjeta de avance guardado en #/conexion"
+          "que_hace": "tarjeta de avance guardado en #/conexion",
+          "explica": "tarjeta de avance guardado en #/conexion"
         },
         {
           "archivo": "pages/index.html",
@@ -929,7 +1029,8 @@
           "id": "conn-guardado",
           "clase": "",
           "atributos": "(lo llena pintarGuardado)",
-          "que_hace": "lista de avance guardado y respuestas en espera"
+          "que_hace": "lista de avance guardado y respuestas en espera",
+          "explica": "lista de avance guardado y respuestas en espera"
         }
       ],
       "js": [
@@ -939,7 +1040,8 @@
           "fragmento": "function guardar() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* almacenamiento lleno o bloqueado */ } }",
           "funcion": "guardar (estado del asistente)",
           "api": "localStorage (voztramite:landing:v1)",
-          "que_hace": "guarda el estado tras cada cambio; en try/catch"
+          "que_hace": "guarda el estado tras cada cambio; en try/catch",
+          "explica": "guarda el estado tras cada cambio; en try/catch"
         },
         {
           "archivo": "js/main.js",
@@ -947,7 +1049,8 @@
           "fragmento": "try { S = Object.assign(inicial(), JSON.parse(localStorage.getItem(KEY) || \"{}\")); } catch (e) { S = inicial(); }",
           "funcion": "carga inicial del estado",
           "api": "localStorage.getItem + JSON.parse",
-          "que_hace": "al abrir, recupera el avance guardado"
+          "que_hace": "al abrir, recupera el avance guardado",
+          "explica": "al abrir, recupera el avance guardado"
         },
         {
           "archivo": "js/main.js",
@@ -955,7 +1058,8 @@
           "fragmento": "function pintarGuardado() {",
           "funcion": "pintarGuardado",
           "api": "DOM",
-          "que_hace": "muestra el paso guardado y cuántas respuestas esperan señal"
+          "que_hace": "muestra el paso guardado y cuántas respuestas esperan señal",
+          "explica": "muestra el paso guardado y cuántas respuestas esperan señal"
         },
         {
           "archivo": "js/main.js",
@@ -963,7 +1067,8 @@
           "fragmento": "function pintarContinuar() {",
           "funcion": "pintarContinuar",
           "api": "DOM (hidden)",
-          "que_hace": "muestra u oculta «Continúa donde quedaste» en #/inicio"
+          "que_hace": "muestra u oculta «Continúa donde quedaste» en #/inicio",
+          "explica": "muestra u oculta «Continúa donde quedaste» en #/inicio"
         }
       ],
       "css": [
@@ -972,7 +1077,8 @@
           "linea": 240,
           "fragmento": ".continuar[hidden] { display: none; }",
           "selector": ".continuar",
-          "que_hace": "tarjeta de continuar; se oculta cuando no hay avance"
+          "que_hace": "tarjeta de continuar; se oculta cuando no hay avance",
+          "explica": "tarjeta de continuar; se oculta cuando no hay avance"
         }
       ],
       "pruebas": [
@@ -980,30 +1086,35 @@
           "id": "PA-32",
           "criterio": "CA-01",
           "accion": "Confirmar un dato y mirar localStorage; recargar",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Respuesta confirmada queda guardada y sobrevive a recarga"
         },
         {
           "id": "PA-33",
           "criterio": "CA-02",
           "accion": "Responder sin señal y volver la señal",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Sin señal: lo guardado sigue en el equipo"
         },
         {
           "id": "PA-34",
           "criterio": "CA-03",
           "accion": "En Conexión: antes de empezar, sin señal con una respuesta, y con señal de nuevo",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Conexión cuenta las respuestas guardadas en el equipo"
         },
         {
           "id": "PA-35",
           "criterio": "CA-01",
           "accion": "Complementaria · HE-02: la palabra «sincronizar» ya no aparece",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "No se usa la palabra «sincronizar»"
         }
       ],
       "pruebas_heuristicas": [],
       "pregunta_probable": "¿Qué pasa si se corta el internet mientras contestas?",
-      "respuesta_corta": "No se pierde nada. Cada cambio se guarda en el almacenamiento local del navegador (voztramite:landing:v1). Al recargar o volver, la app retoma el paso donde estabas. Mientras no haya señal, las respuestas quedan en espera y se avisa cuando vuelve."
+      "respuesta_corta": "No se pierde nada. Cada cambio se guarda en el almacenamiento local del navegador (voztramite:landing:v1). Al recargar o volver, la app retoma el paso donde estabas. Mientras no haya señal, las respuestas quedan en espera y se avisa cuando vuelve.",
+      "que_hace_hu": "Guarda tus respuestas en el equipo para que no se pierdan si se corta internet."
     },
     {
       "hu": "HU-012",
@@ -1025,7 +1136,8 @@
           "id": "",
           "clase": "pregunta",
           "atributos": "data-hu=HU-012",
-          "que_hace": "muestra la pregunta biográfica actual"
+          "que_hace": "muestra la pregunta biográfica actual",
+          "explica": "muestra la pregunta biográfica actual"
         }
       ],
       "js": [
@@ -1035,7 +1147,8 @@
           "fragmento": "VT.PREGUNTAS_ID = [",
           "funcion": "VT.PREGUNTAS_ID (datos)",
           "api": "arreglo de datos",
-          "que_hace": "las dos preguntas, sus ejemplos y sus respuestas aceptadas"
+          "que_hace": "las dos preguntas, sus ejemplos y sus respuestas aceptadas",
+          "explica": "las dos preguntas, sus ejemplos y sus respuestas aceptadas"
         },
         {
           "archivo": "js/main.js",
@@ -1043,7 +1156,8 @@
           "fragmento": "function ordenId() { return Math.random() < 0.5 ? [0, 1] : [1, 0]; }   // las preguntas se sortean (HU-012)",
           "funcion": "ordenId",
           "api": "Math.random",
-          "que_hace": "sortea el orden de las dos preguntas"
+          "que_hace": "sortea el orden de las dos preguntas",
+          "explica": "sortea el orden de las dos preguntas"
         },
         {
           "archivo": "js/main.js",
@@ -1051,7 +1165,8 @@
           "fragmento": "function parsePregunta(q, texto) {",
           "funcion": "parsePregunta",
           "api": "normalización de texto",
-          "que_hace": "compara la respuesta dicha con las aceptadas"
+          "que_hace": "compara la respuesta dicha con las aceptadas",
+          "explica": "compara la respuesta dicha con las aceptadas"
         },
         {
           "archivo": "js/main.js",
@@ -1059,7 +1174,8 @@
           "fragmento": "VISTAS.identidad = function () {",
           "funcion": "VISTAS.identidad",
           "api": "plantilla HTML (cadena)",
-          "que_hace": "muestra la pregunta actual según el índice sorteado"
+          "que_hace": "muestra la pregunta actual según el índice sorteado",
+          "explica": "muestra la pregunta actual según el índice sorteado"
         }
       ],
       "css": [
@@ -1068,7 +1184,8 @@
           "linea": 340,
           "fragmento": ".conv-body .pregunta { font-size: var(--fs-h2); font-weight: 700; letter-spacing: -.02em; margin-bottom: 6px; }",
           "selector": ".conv-body .pregunta",
-          "que_hace": "tamaño grande para la pregunta del asistente"
+          "que_hace": "tamaño grande para la pregunta del asistente",
+          "explica": "tamaño grande para la pregunta del asistente"
         }
       ],
       "pruebas": [
@@ -1076,24 +1193,28 @@
           "id": "PA-36",
           "criterio": "CA-01",
           "accion": "Cambiar de trámite 6 veces y mirar el orden de las preguntas; responder una por voz",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Orden de preguntas aleatorio; respondes por voz"
         },
         {
           "id": "PA-37",
           "criterio": "CA-02",
           "accion": "Responder con mayúsculas, puntos y la variante «Cuzco»; fallar dos veces",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Tolera variaciones; tras 2 fallos da alternativas"
         },
         {
           "id": "PA-38",
           "criterio": "CA-03",
           "accion": "Responder bien las dos preguntas y tocar «Continuar»",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Respuestas correctas llevan a «Identidad verificada»"
         }
       ],
       "pruebas_heuristicas": [],
       "pregunta_probable": "¿Cómo se comprueba la identidad sin lector de DNI electrónico?",
-      "respuesta_corta": "Con dos preguntas biográficas de demostración: el nombre de la madre y el distrito de nacimiento. El orden se sortea cada vez. Los datos son ficticios y la app no consulta a ninguna entidad; es una simulación."
+      "respuesta_corta": "Con dos preguntas biográficas de demostración: el nombre de la madre y el distrito de nacimiento. El orden se sortea cada vez. Los datos son ficticios y la app no consulta a ninguna entidad; es una simulación.",
+      "que_hace_hu": "Verifica quién eres con dos preguntas personales que respondes por voz."
     },
     {
       "hu": "HU-013",
@@ -1115,7 +1236,8 @@
           "id": "",
           "clase": "eyebrow",
           "atributos": "data-hu=HU-013",
-          "que_hace": "«Pregunta N de 2 · demostración»"
+          "que_hace": "«Pregunta N de 2 · demostración»",
+          "explica": "«Pregunta N de 2 · demostración»"
         }
       ],
       "js": [
@@ -1125,7 +1247,8 @@
           "fragmento": "VISTAS.identidad = function () {",
           "funcion": "VISTAS.identidad",
           "api": "plantilla HTML (cadena)",
-          "que_hace": "arma las fases intro, preguntas y ok de la identidad"
+          "que_hace": "arma las fases intro, preguntas y ok de la identidad",
+          "explica": "arma las fases intro, preguntas y ok de la identidad"
         },
         {
           "archivo": "js/main.js",
@@ -1133,7 +1256,8 @@
           "fragmento": "function vistaIdentidadInfo(t, idc) {",
           "funcion": "vistaIdentidadInfo",
           "api": "plantilla HTML (cadena)",
-          "que_hace": "explicación previa que indica qué se va a hacer"
+          "que_hace": "explicación previa que indica qué se va a hacer",
+          "explica": "explicación previa que indica qué se va a hacer"
         },
         {
           "archivo": "js/main.js",
@@ -1141,7 +1265,8 @@
           "fragmento": "VISTAS.identidad.hablar = function () {",
           "funcion": "VISTAS.identidad.hablar",
           "api": "speechSynthesis (vía hablar)",
-          "que_hace": "lee la pregunta actual en voz alta"
+          "que_hace": "lee la pregunta actual en voz alta",
+          "explica": "lee la pregunta actual en voz alta"
         }
       ],
       "css": [
@@ -1150,7 +1275,8 @@
           "linea": 340,
           "fragmento": ".conv-body .pregunta { font-size: var(--fs-h2); font-weight: 700; letter-spacing: -.02em; margin-bottom: 6px; }",
           "selector": ".conv-body .pregunta",
-          "que_hace": "pregunta en tamaño grande, una por pantalla"
+          "que_hace": "pregunta en tamaño grande, una por pantalla",
+          "explica": "pregunta en tamaño grande, una por pantalla"
         }
       ],
       "pruebas": [
@@ -1158,24 +1284,28 @@
           "id": "PA-39",
           "criterio": "CA-01",
           "accion": "Iniciar la verificación y contar preguntas por pantalla",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Una sola pregunta por pantalla («Pregunta 1 de 2»)"
         },
         {
           "id": "PA-40",
           "criterio": "CA-02",
           "accion": "Tocar Hablar por primera vez con permiso lento y contestar la 1.ª pregunta",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Explica el uso del micrófono antes del permiso"
         },
         {
           "id": "PA-41",
           "criterio": "CA-03",
           "accion": "Pedir repetir la pregunta con el botón y diciendo «repite»",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Repite la pregunta con botón y con «repite»"
         }
       ],
       "pruebas_heuristicas": [],
       "pregunta_probable": "¿Cómo sabe la persona en qué parte de la identificación va?",
-      "respuesta_corta": "El encabezado dice «Pregunta 1 de 2» y la barra de progreso avanza. Antes de la primera pregunta hay una explicación de lo que se va a hacer. Solo se ve una pregunta por pantalla, y el asistente la lee en voz alta."
+      "respuesta_corta": "El encabezado dice «Pregunta 1 de 2» y la barra de progreso avanza. Antes de la primera pregunta hay una explicación de lo que se va a hacer. Solo se ve una pregunta por pantalla, y el asistente la lee en voz alta.",
+      "que_hace_hu": "Te guía en la verificación con una sola pregunta, ejemplo y pistas."
     },
     {
       "hu": "HU-014",
@@ -1197,7 +1327,8 @@
           "id": "",
           "clase": "alerta err",
           "atributos": "role=status; data-hu=HU-014",
-          "que_hace": "aviso de respuesta incorrecta con intentos restantes"
+          "que_hace": "aviso de respuesta incorrecta con intentos restantes",
+          "explica": "aviso de respuesta incorrecta con intentos restantes"
         },
         {
           "archivo": "js/main.js",
@@ -1207,7 +1338,8 @@
           "id": "",
           "clase": "alerta warn",
           "atributos": "role=alert; data-hu=HU-014",
-          "que_hace": "aviso tras agotar intentos, con alternativas"
+          "que_hace": "aviso tras agotar intentos, con alternativas",
+          "explica": "aviso tras agotar intentos, con alternativas"
         }
       ],
       "js": [
@@ -1217,7 +1349,8 @@
           "fragmento": "h += '<div class=\"alerta err\" role=\"status\" data-nuevo data-hu=\"HU-014\">' + ic(\"x-circle\") + \"<div><b class=t>Esa respuesta no coincide</b>Revisa la pregunta \" + (S.idIdx",
           "funcion": "bloque de error de identidad (plantilla)",
           "api": "plantilla HTML (cadena)",
-          "que_hace": "cuenta los intentos restantes y ofrece alternativas"
+          "que_hace": "cuenta los intentos restantes y ofrece alternativas",
+          "explica": "cuenta los intentos restantes y ofrece alternativas"
         },
         {
           "archivo": "js/main.js",
@@ -1225,7 +1358,8 @@
           "fragmento": "function parsePregunta(q, texto) {",
           "funcion": "parsePregunta",
           "api": "normalización de texto",
-          "que_hace": "decide si la respuesta coincide"
+          "que_hace": "decide si la respuesta coincide",
+          "explica": "decide si la respuesta coincide"
         }
       ],
       "css": [
@@ -1234,7 +1368,8 @@
           "linea": 689,
           "fragmento": ".pista { margin: 8px 0 0; padding: 8px 10px; border-left: 4px solid var(--cobalto); background: #fff; border-radius: var(--r-sm, 6px); }",
           "selector": ".pista",
-          "que_hace": "recuadro de pista con borde azul a la izquierda"
+          "que_hace": "recuadro de pista con borde azul a la izquierda",
+          "explica": "recuadro de pista con borde azul a la izquierda"
         }
       ],
       "pruebas": [
@@ -1242,24 +1377,28 @@
           "id": "PA-42",
           "criterio": "CA-01",
           "accion": "Responder mal la pregunta 1",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Error simple y específico: qué pregunta falló"
         },
         {
           "id": "PA-43",
           "criterio": "CA-02",
           "accion": "Acertar la pregunta 1, fallar dos veces la 2 y tocar «Intentar otra vez»",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Repite solo la pregunta fallada"
         },
         {
           "id": "PA-44",
           "criterio": "CA-03",
           "accion": "Fallar dos veces",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Tras dos fallos ofrece ayuda y camino alterno"
         }
       ],
       "pruebas_heuristicas": [],
       "pregunta_probable": "Si alguien se equivoca en la identificación, ¿tiene que empezar de nuevo?",
-      "respuesta_corta": "No. Si la respuesta no coincide, solo se repite esa pregunta y se muestran los intentos que quedan. Hay una pista y botones para repetir la pregunta o escribirla. Al agotar los intentos, se ofrecen otras formas de seguir, sin bloquear nada real."
+      "respuesta_corta": "No. Si la respuesta no coincide, solo se repite esa pregunta y se muestran los intentos que quedan. Hay una pista y botones para repetir la pregunta o escribirla. Al agotar los intentos, se ofrecen otras formas de seguir, sin bloquear nada real.",
+      "que_hace_hu": "Si fallas, repites solo la pregunta mala y lo ya validado se queda."
     },
     {
       "hu": "HU-015",
@@ -1283,7 +1422,8 @@
           "id": "lista-tramites",
           "clase": "tramites",
           "atributos": "(tarjetas llenadas por pintarTramites)",
-          "que_hace": "lista de trámites disponibles en #/inicio"
+          "que_hace": "lista de trámites disponibles en #/inicio",
+          "explica": "lista de trámites disponibles en #/inicio"
         },
         {
           "archivo": "js/main.js",
@@ -1293,7 +1433,8 @@
           "id": "lista-opciones",
           "clase": "opciones",
           "atributos": "data-hu=HU-015",
-          "que_hace": "opciones de trámite cuando la frase no es clara"
+          "que_hace": "opciones de trámite cuando la frase no es clara",
+          "explica": "opciones de trámite cuando la frase no es clara"
         },
         {
           "archivo": "js/main.js",
@@ -1303,7 +1444,8 @@
           "id": "",
           "clase": "tramite",
           "atributos": "data-hu=HU-015",
-          "que_hace": "tarjeta de un trámite con «Empezar»"
+          "que_hace": "tarjeta de un trámite con «Empezar»",
+          "explica": "tarjeta de un trámite con «Empezar»"
         }
       ],
       "js": [
@@ -1313,7 +1455,8 @@
           "fragmento": "function interpretarTramite(texto) {",
           "funcion": "interpretarTramite",
           "api": "análisis local por palabras clave",
-          "que_hace": "elige el trámite comparando la frase con las palabras clave"
+          "que_hace": "elige el trámite comparando la frase con las palabras clave",
+          "explica": "elige el trámite comparando la frase con las palabras clave"
         },
         {
           "archivo": "js/main.js",
@@ -1321,7 +1464,8 @@
           "fragmento": "function ask(texto, contexto) {",
           "funcion": "ask",
           "api": "fetch vía llamarIA; respaldo local",
-          "que_hace": "usa la IA si está activa y, si falla, usa el análisis local"
+          "que_hace": "usa la IA si está activa y, si falla, usa el análisis local",
+          "explica": "usa la IA y, si falla, el análisis local"
         },
         {
           "archivo": "js/main.js",
@@ -1329,7 +1473,8 @@
           "fragmento": "function elegirTramite(t, dicho, o) {",
           "funcion": "elegirTramite",
           "api": "speechSynthesis (hablar)",
-          "que_hace": "confirma en pantalla y en voz el trámite entendido"
+          "que_hace": "confirma en pantalla y en voz el trámite entendido",
+          "explica": "confirma en pantalla y en voz el trámite entendido"
         },
         {
           "archivo": "js/main.js",
@@ -1337,7 +1482,8 @@
           "fragmento": "function pintarTramites() {",
           "funcion": "pintarTramites",
           "api": "DOM (innerHTML)",
-          "que_hace": "pinta las tarjetas de trámites activos y próximos"
+          "que_hace": "pinta las tarjetas de trámites activos y próximos",
+          "explica": "pinta las tarjetas de trámites activos y próximos"
         }
       ],
       "css": [
@@ -1346,7 +1492,8 @@
           "linea": 442,
           "fragmento": ".tramite { border: 1px solid var(--linea); border-radius: var(--r-lg); padding: 16px; background: #fff; display: flex; flex-direction: column; align-items: flex-start; ga",
           "selector": ".tramite",
-          "que_hace": "tarjeta de trámite con borde y botón de Empezar"
+          "que_hace": "tarjeta de trámite con borde y botón de Empezar",
+          "explica": "tarjeta de trámite con borde y botón de Empezar"
         }
       ],
       "pruebas": [
@@ -1354,30 +1501,35 @@
           "id": "PA-45",
           "criterio": "CA-01",
           "accion": "Decir «quiero sacar mi documento nuevo» y «antecedentes para un trabajo»",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Traduce frases cotidianas al trámite oficial"
         },
         {
           "id": "PA-46",
           "criterio": "CA-02",
           "accion": "Entrar a Datos y leer cada pregunta",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Pide un dato por vez y explica por qué"
         },
         {
           "id": "PA-47",
           "criterio": "CA-03",
           "accion": "En una pregunta de Datos tocar «Tengo una duda», preguntar «¿qué es la vigencia?» y volver",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "«Tengo una duda» responde sin salir"
         },
         {
           "id": "PA-48",
           "criterio": "CA-01",
           "accion": "Complementaria · HE-01: tocar una tarjeta y decir «quiero renovar mi dni» en 1366×768 y 360×640",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Continuar y confirmación visibles sin desplazarse"
         }
       ],
       "pruebas_heuristicas": [],
       "pregunta_probable": "¿Cómo entiende la app que «quiero sacar mi DNI nuevo» significa renovar el DNI?",
-      "respuesta_corta": "Compara la frase, sin tildes, con palabras clave de cada trámite y elige el de mayor puntaje. Si hay IA activa y conexión, la consulta primero; si falla o no está, usa el análisis local. La respuesta dice «porque dijiste…» o «(según la IA)», para que la persona sepa de dónde viene."
+      "respuesta_corta": "Compara la frase, sin tildes, con palabras clave de cada trámite y elige el de mayor puntaje. Si hay IA activa y conexión, la consulta primero; si falla o no está, usa el análisis local. La respuesta dice «porque dijiste…» o «(según la IA)», para que la persona sepa de dónde viene.",
+      "que_hace_hu": "Entiende frases como «quiero sacar mi DNI nuevo» y las convierte en el trámite correcto."
     },
     {
       "hu": "HU-016",
@@ -1400,7 +1552,8 @@
           "id": "sw-privado",
           "clase": "(dentro de label.switch-min)",
           "atributos": "aria-describedby=priv-desc; label data-hu=HU-016",
-          "que_hace": "oculta los datos personales en pantalla (modo Privado)"
+          "que_hace": "oculta los datos personales en pantalla (modo Privado)",
+          "explica": "oculta los datos personales en pantalla (modo Privado)"
         },
         {
           "archivo": "pages/index.html",
@@ -1410,7 +1563,8 @@
           "id": "esencial",
           "clase": "esencial",
           "atributos": "data-hu=HU-016",
-          "que_hace": "bloque «Privacidad y conexión» con el resumen de qué se guarda"
+          "que_hace": "bloque «Privacidad y conexión» con el resumen de qué se guarda",
+          "explica": "resumen de qué datos se guardan y dónde"
         },
         {
           "archivo": "pages/index.html",
@@ -1420,7 +1574,8 @@
           "id": "dlg-resumen",
           "clase": "dlg",
           "atributos": "data-hu=HU-016",
-          "que_hace": "resumen de la solicitud que se puede escuchar"
+          "que_hace": "resumen de la solicitud que se puede escuchar",
+          "explica": "resumen de la solicitud que se puede escuchar"
         }
       ],
       "js": [
@@ -1430,7 +1585,8 @@
           "fragmento": "function enmascarar(v) { return S.privado ? '<span class=\"privado-mask\" aria-label=\"dato oculto\">••••••</span>' : esc(v); }",
           "funcion": "enmascarar",
           "api": "DOM (span privado-mask)",
-          "que_hace": "oculta el dato si el modo Privado está activo"
+          "que_hace": "oculta el dato si el modo Privado está activo",
+          "explica": "oculta el dato si el modo Privado está activo"
         },
         {
           "archivo": "js/main.js",
@@ -1438,7 +1594,8 @@
           "fragmento": "$(\"#sw-privado\").addEventListener(\"change\", function (e) { S.privado = e.target.checked; guardar(); render(true, true); });",
           "funcion": "listener de #sw-privado",
           "api": "change",
-          "que_hace": "guarda S.privado y vuelve a pintar"
+          "que_hace": "guarda S.privado y vuelve a pintar",
+          "explica": "guarda S.privado y vuelve a pintar"
         },
         {
           "archivo": "js/main.js",
@@ -1446,7 +1603,8 @@
           "fragmento": "var personal = /\\d{6,}|@/.test(String(texto || \"\").replace(/\\s+/g, \"\"));",
           "funcion": "preguntar (filtro de datos personales)",
           "api": "regex",
-          "que_hace": "no envía a la IA preguntas con 6 o más dígitos o con @"
+          "que_hace": "no envía a la IA preguntas con 6 o más dígitos o con @",
+          "explica": "no manda a la IA preguntas con datos sensibles"
         },
         {
           "archivo": "js/main.js",
@@ -1454,7 +1612,8 @@
           "fragmento": "function codigo() {",
           "funcion": "codigo",
           "api": "localStorage (vía guardar)",
-          "que_hace": "crea el código VT-AAAA-NNNNNN de la constancia una sola vez"
+          "que_hace": "crea el código VT-AAAA-NNNNNN de la constancia una sola vez",
+          "explica": "crea el código VT-AAAA-NNNNNN de la constancia una sola vez"
         }
       ],
       "css": [
@@ -1463,14 +1622,16 @@
           "linea": 415,
           "fragmento": ".privado-mask { letter-spacing: .15em; }",
           "selector": ".privado-mask",
-          "que_hace": "muestra el dato oculto con espaciado de puntos"
+          "que_hace": "muestra el dato oculto con espaciado de puntos",
+          "explica": "muestra el dato oculto con espaciado de puntos"
         },
         {
           "archivo": "css/styles.css",
           "linea": 292,
           "fragmento": ".switch.switch-min { border: 0; padding: 0; min-height: var(--touch); gap: 10px; justify-content: flex-start; font-weight: 600; font-size: var(--fs-cap); cursor: pointer;",
           "selector": ".switch.switch-min",
-          "que_hace": "interruptor compacto de Privado en la cabecera"
+          "que_hace": "interruptor compacto de Privado en la cabecera",
+          "explica": "interruptor compacto de Privado en la cabecera"
         }
       ],
       "pruebas": [
@@ -1478,36 +1639,42 @@
           "id": "PA-49",
           "criterio": "CA-01",
           "accion": "En Datos, antes de responder, leer el aviso del dato",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Dice qué dato pide, para qué y ante quién"
         },
         {
           "id": "PA-50",
           "criterio": "CA-02",
           "accion": "Activar «Privado» en Confirmación y oír/leer los datos",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Modo «Privado» oculta y no lee datos sensibles"
         },
         {
           "id": "PA-51",
           "criterio": "CA-03",
           "accion": "Generar la constancia",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Constancia con código, entidad, trámite, fecha y estado"
         },
         {
           "id": "PA-52",
           "criterio": "CA-02",
           "accion": "Complementaria · Modo privado antes de la constancia",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Modo privado oculta fecha y celular en constancia"
         },
         {
           "id": "PA-53",
           "criterio": "CA-01",
           "accion": "Complementaria · Perfil: guardar nombre, recargar y «Borrar mis datos»",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Perfil guarda nombre; «Borrar mis datos» limpia"
         }
       ],
       "pruebas_heuristicas": [],
       "pregunta_probable": "¿Qué se guarda y dónde? ¿Algún dato sale del equipo?",
-      "respuesta_corta": "Todo queda en este equipo: el avance, el perfil y el historial viven en el almacenamiento local del navegador; no hay cuentas ni servidor propio. El modo Privado oculta los datos en pantalla. Lo único que puede salir es una pregunta libre a la IA, y la app no envía preguntas que parezcan traer datos personales."
+      "respuesta_corta": "Todo queda en este equipo: el avance, el perfil y el historial viven en el almacenamiento local del navegador; no hay cuentas ni servidor propio. El modo Privado oculta los datos en pantalla. Lo único que puede salir es una pregunta libre a la IA, y la app no envía preguntas que parezcan traer datos personales.",
+      "que_hace_hu": "Explica qué datos se guardan y te da una constancia con código."
     },
     {
       "hu": "HU-017",
@@ -1530,7 +1697,8 @@
           "id": "",
           "clase": "pregunta",
           "atributos": "data-hu=HU-017",
-          "que_hace": "título de la explicación de identidad"
+          "que_hace": "título de la explicación de identidad",
+          "explica": "título de la explicación de identidad"
         },
         {
           "archivo": "js/main.js",
@@ -1540,7 +1708,8 @@
           "id": "",
           "clase": "ayuda",
           "atributos": "data-hu=HU-017",
-          "que_hace": "explica cuántas preguntas hay y que no se necesita lector"
+          "que_hace": "explica cuántas preguntas hay y que no se necesita lector",
+          "explica": "explica cuántas preguntas hay y que no se necesita lector"
         }
       ],
       "js": [
@@ -1550,7 +1719,8 @@
           "fragmento": "function vistaIdentidadInfo(t, idc) {",
           "funcion": "vistaIdentidadInfo",
           "api": "plantilla HTML (cadena)",
-          "que_hace": "explicación previa de la identidad"
+          "que_hace": "explicación previa de la identidad",
+          "explica": "explicación previa de la identidad"
         },
         {
           "archivo": "js/main.js",
@@ -1558,7 +1728,8 @@
           "fragmento": "VISTAS.identidad = function () {",
           "funcion": "VISTAS.identidad",
           "api": "plantilla HTML (cadena)",
-          "que_hace": "elige la explicación o la pregunta según la fase"
+          "que_hace": "elige la explicación o la pregunta según la fase",
+          "explica": "elige la explicación o la pregunta según la fase"
         }
       ],
       "css": [
@@ -1567,7 +1738,8 @@
           "linea": 341,
           "fragmento": ".conv-body .ayuda { color: var(--gris); }",
           "selector": ".conv-body .ayuda",
-          "que_hace": "texto de ayuda en gris, debajo del título"
+          "que_hace": "texto de ayuda en gris, debajo del título",
+          "explica": "texto de ayuda en gris, debajo del título"
         }
       ],
       "pruebas": [
@@ -1575,24 +1747,28 @@
           "id": "PA-54",
           "criterio": "CA-01",
           "accion": "Entrar a Identidad",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Explica antes la verificación: 2 preguntas, sin lector"
         },
         {
           "id": "PA-55",
           "criterio": "CA-02",
           "accion": "Recorrer las etapas de Identidad con la voz del asistente",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Cada etapa de Identidad se dice en voz"
         },
         {
           "id": "PA-56",
           "criterio": "CA-03",
           "accion": "Responder bien y responder mal",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Dice claramente si fue verificada o qué corregir"
         }
       ],
       "pruebas_heuristicas": [],
       "pregunta_probable": "¿Por qué se explica antes de preguntar la identidad?",
-      "respuesta_corta": "Para que la persona sepa qué le van a preguntar y para qué, y no se asuste. La pantalla de explicación dice cuántas preguntas hay, que no hace falta un lector de tarjeta ni claves, y que si se equivoca puede intentar de nuevo."
+      "respuesta_corta": "Para que la persona sepa qué le van a preguntar y para qué, y no se asuste. La pantalla de explicación dice cuántas preguntas hay, que no hace falta un lector de tarjeta ni claves, y que si se equivoca puede intentar de nuevo.",
+      "que_hace_hu": "Te explica cada etapa de la verificación para hacerla sin ayuda de otra persona."
     },
     {
       "hu": "HU-018",
@@ -1614,7 +1790,8 @@
           "id": "",
           "clase": "alerta",
           "atributos": "data-hu=HU-018",
-          "que_hace": "bloque que explica el chip del DNIe y que aquí no hace falta"
+          "que_hace": "bloque que explica el chip del DNIe y que aquí no hace falta",
+          "explica": "explica el chip del DNIe y que no hace falta"
         },
         {
           "archivo": "js/main.js",
@@ -1624,7 +1801,8 @@
           "id": "",
           "clase": "term",
           "atributos": "data-term=DNI electrónico (DNIe)",
-          "que_hace": "abre la definición del término"
+          "que_hace": "abre la definición del término",
+          "explica": "abre la definición del término"
         }
       ],
       "js": [
@@ -1634,7 +1812,8 @@
           "fragmento": "function terminoInfo(t) {",
           "funcion": "terminoInfo",
           "api": "VT.GLOSARIO (datos)",
-          "que_hace": "busca el término en el glosario y arma la tarjeta «Entendido»"
+          "que_hace": "busca el término en el glosario y arma la tarjeta «Entendido»",
+          "explica": "busca el término en el glosario y arma la tarjeta"
         },
         {
           "archivo": "js/main.js",
@@ -1642,7 +1821,8 @@
           "fragmento": "function conTerminos(html) {",
           "funcion": "conTerminos",
           "api": "regex [[término]] → botón .term",
-          "que_hace": "convierte los términos marcados en botones"
+          "que_hace": "convierte los términos marcados en botones",
+          "explica": "convierte los términos marcados en botones"
         },
         {
           "archivo": "js/main.js",
@@ -1650,7 +1830,8 @@
           "fragmento": "VT.GLOSARIO = [",
           "funcion": "VT.GLOSARIO (datos)",
           "api": "arreglo de datos",
-          "que_hace": "definiciones con ejemplos (incluye DNI electrónico)"
+          "que_hace": "definiciones con ejemplos (incluye DNI electrónico)",
+          "explica": "definiciones con ejemplos (incluye DNI electrónico)"
         }
       ],
       "css": [
@@ -1659,7 +1840,8 @@
           "linea": 437,
           "fragmento": ".term { background: none; border: 0; padding: 0; font: inherit; color: var(--cobalto); text-decoration: underline dotted; text-underline-offset: 4px; cursor: pointer; }",
           "selector": ".term",
-          "que_hace": "término subrayado con puntos que se puede tocar"
+          "que_hace": "término subrayado con puntos que se puede tocar",
+          "explica": "término subrayado con puntos que se puede tocar"
         }
       ],
       "pruebas": [
@@ -1667,24 +1849,28 @@
           "id": "PA-57",
           "criterio": "CA-01",
           "accion": "Entrar a Identidad y leer «¿Tengo DNI electrónico?»",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Explica en simple qué es el DNI electrónico"
         },
         {
           "id": "PA-58",
           "criterio": "CA-02",
           "accion": "Abrir «Si algún día lo necesitas: paso a paso»",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Da el paso a paso del DNIe en 3 pasos"
         },
         {
           "id": "PA-59",
           "criterio": "CA-03",
           "accion": "Tocar el término «DNI electrónico»",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Término «DNI electrónico» explica con «Qué hacer»"
         }
       ],
       "pruebas_heuristicas": [],
       "pregunta_probable": "¿Por qué no necesitan el DNI electrónico para hacer la demostración?",
-      "respuesta_corta": "Porque la demostración solo anota las respuestas; no lee el chip ni se conecta a nada. El bloque lo explica para que la persona sepa para qué sirve el DNI electrónico (identificarse en internet) y que aquí basta con responder las preguntas."
+      "respuesta_corta": "Porque la demostración solo anota las respuestas; no lee el chip ni se conecta a nada. El bloque lo explica para que la persona sepa para qué sirve el DNI electrónico (identificarse en internet) y que aquí basta con responder las preguntas.",
+      "que_hace_hu": "Explica en simple qué es el DNI electrónico y que aquí no hace falta."
     },
     {
       "hu": "HU-021",
@@ -1706,7 +1892,8 @@
           "id": "",
           "clase": "alerta ok",
           "atributos": "role=status; data-nuevo; data-hu=HU-021",
-          "que_hace": "aviso verde de identidad verificada"
+          "que_hace": "aviso verde de identidad verificada",
+          "explica": "aviso verde de identidad verificada"
         },
         {
           "archivo": "js/main.js",
@@ -1716,7 +1903,8 @@
           "id": "",
           "clase": "alerta ok",
           "atributos": "role=status; data-hu=HU-021",
-          "que_hace": "aviso verde que confirma la respuesta de la pregunta sobre Clave SOL"
+          "que_hace": "aviso verde que confirma la respuesta de la pregunta sobre Clave SOL",
+          "explica": "aviso verde que confirma la respuesta sobre Clave SOL"
         }
       ],
       "js": [
@@ -1726,7 +1914,8 @@
           "fragmento": "VISTAS.identidad = function () {",
           "funcion": "VISTAS.identidad",
           "api": "plantilla HTML (cadena)",
-          "que_hace": "muestra el aviso verde cuando la fase es ok"
+          "que_hace": "muestra el aviso verde cuando la fase es ok",
+          "explica": "muestra el aviso verde cuando la fase es ok"
         },
         {
           "archivo": "js/main.js",
@@ -1734,7 +1923,8 @@
           "fragmento": "VISTAS.identidad.hablar = function () {",
           "funcion": "VISTAS.identidad.hablar",
           "api": "speechSynthesis (vía hablar)",
-          "que_hace": "lee la pregunta o la confirmación del paso"
+          "que_hace": "lee la pregunta o la confirmación del paso",
+          "explica": "lee la pregunta o la confirmación del paso"
         }
       ],
       "css": [
@@ -1743,7 +1933,8 @@
           "linea": 384,
           "fragmento": ".alerta.ok { border-color: var(--verde); background: var(--verde-bg); } .alerta.ok svg { color: var(--verde); }",
           "selector": ".alerta.ok",
-          "que_hace": "color verde de aviso de éxito"
+          "que_hace": "color verde de aviso de éxito",
+          "explica": "color verde de aviso de éxito"
         }
       ],
       "pruebas": [
@@ -1751,24 +1942,28 @@
           "id": "PA-60",
           "criterio": "CA-01",
           "accion": "Completar la verificación",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Confirmación verde visual y también por voz"
         },
         {
           "id": "PA-61",
           "criterio": "CA-02",
           "accion": "Verificar y mirar el paso antes de tocar «Continuar»",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Muestra la confirmación y espera a «Continuar»"
         },
         {
           "id": "PA-62",
           "criterio": "CA-03",
           "accion": "Responder mal y leer el mensaje",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Errores en lenguaje cotidiano, sin términos técnicos"
         }
       ],
       "pruebas_heuristicas": [],
       "pregunta_probable": "¿Cómo sabe la persona que ya está verificada?",
-      "respuesta_corta": "Con un aviso verde que dice «Identidad verificada» y explica que ya se sabe quién es. Después aparece «Después: responder tus datos» con cuántas preguntas faltan. El color y el texto dan la misma información, para que no dependa solo del color."
+      "respuesta_corta": "Con un aviso verde que dice «Identidad verificada» y explica que ya se sabe quién es. Después aparece «Después: responder tus datos» con cuántas preguntas faltan. El color y el texto dan la misma información, para que no dependa solo del color.",
+      "que_hace_hu": "Te avisa con un mensaje verde y en voz alta que tu identidad quedó verificada."
     },
     {
       "hu": "HU-023",
@@ -1790,7 +1985,8 @@
           "id": "glos-q",
           "clase": "",
           "atributos": "placeholder=Por ejemplo: captcha, constancia...",
-          "que_hace": "busca términos en el glosario"
+          "que_hace": "busca términos en el glosario",
+          "explica": "busca términos en el glosario"
         },
         {
           "archivo": "js/main.js",
@@ -1800,7 +1996,8 @@
           "id": "info-termino",
           "clase": "alerta",
           "atributos": "data-hu=HU-023",
-          "que_hace": "tarjeta con la definición, ejemplo y «Qué hacer»"
+          "que_hace": "tarjeta con la definición, ejemplo y «Qué hacer»",
+          "explica": "tarjeta con la definición, ejemplo y «Qué hacer»"
         }
       ],
       "js": [
@@ -1810,7 +2007,8 @@
           "fragmento": "function pintarGlosario(q) {",
           "funcion": "pintarGlosario",
           "api": "DOM (innerHTML)",
-          "que_hace": "lista los términos filtrados por la búsqueda"
+          "que_hace": "lista los términos filtrados por la búsqueda",
+          "explica": "lista los términos filtrados por la búsqueda"
         },
         {
           "archivo": "js/main.js",
@@ -1818,7 +2016,8 @@
           "fragmento": "function terminoInfo(t) {",
           "funcion": "terminoInfo",
           "api": "VT.GLOSARIO (datos)",
-          "que_hace": "arma la tarjeta del término tocado"
+          "que_hace": "arma la tarjeta del término tocado",
+          "explica": "arma la tarjeta del término tocado"
         },
         {
           "archivo": "js/main.js",
@@ -1826,7 +2025,8 @@
           "fragmento": "$(\"#glos-q\").addEventListener(\"input\", function (e) { pintarGlosario(e.target.value); });",
           "funcion": "listener de #glos-q",
           "api": "input",
-          "que_hace": "vuelve a pintar el glosario al escribir"
+          "que_hace": "vuelve a pintar el glosario al escribir",
+          "explica": "vuelve a pintar el glosario al escribir"
         }
       ],
       "css": [
@@ -1835,7 +2035,8 @@
           "linea": 431,
           "fragmento": ".glos-list details { border: 1px solid var(--linea); border-radius: var(--r-md); background: #fff; }",
           "selector": ".glos-list details",
-          "que_hace": "cada término como desplegable con borde"
+          "que_hace": "cada término como desplegable con borde",
+          "explica": "cada término como desplegable con borde"
         }
       ],
       "pruebas": [
@@ -1843,24 +2044,28 @@
           "id": "PA-63",
           "criterio": "CA-01",
           "accion": "Tocar un término subrayado y buscar «captcha» en el glosario",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Término subrayado explica con ejemplo; glosario filtra"
         },
         {
           "id": "PA-64",
           "criterio": "CA-02",
           "accion": "Tocar «Tengo una duda» y decir «qué es la vigencia»",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Pedir un término por voz lo explica"
         },
         {
           "id": "PA-65",
           "criterio": "CA-03",
           "accion": "En Requisitos tocar el término «apoderado» (antecedentes penales)",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "La explicación dice qué hacer, no solo definición"
         }
       ],
       "pruebas_heuristicas": [],
       "pregunta_probable": "¿Cómo se explican los términos difíciles, como «captcha» o «DNI electrónico»?",
-      "respuesta_corta": "Con un glosario de datos (VT.GLOSARIO), con definición, ejemplo y qué hacer. Se puede buscar en la vista Glosario, y en el trámite las palabras subrayadas abren la explicación sin salir de la conversación."
+      "respuesta_corta": "Con un glosario de datos (VT.GLOSARIO), con definición, ejemplo y qué hacer. Se puede buscar en la vista Glosario, y en el trámite las palabras subrayadas abren la explicación sin salir de la conversación.",
+      "que_hace_hu": "Explica los términos difíciles con palabras sencillas y te dice qué hacer."
     },
     {
       "hu": "HU-025",
@@ -1882,7 +2087,8 @@
           "id": "",
           "clase": "left",
           "atributos": "aria-label=Tu avance; card data-hu=HU-025",
-          "que_hace": "panel de progreso (6 pasos)"
+          "que_hace": "panel de progreso (6 pasos)",
+          "explica": "panel de progreso (6 pasos)"
         },
         {
           "archivo": "pages/index.html",
@@ -1892,7 +2098,8 @@
           "id": "progreso",
           "clase": "progreso",
           "atributos": "(lo llena pintarProgreso)",
-          "que_hace": "lista de pasos; el actual tiene aria-current=step"
+          "que_hace": "lista de pasos; el actual tiene aria-current=step",
+          "explica": "lista de pasos; el actual tiene aria-current=step"
         },
         {
           "archivo": "pages/index.html",
@@ -1902,7 +2109,8 @@
           "id": "barra-fina",
           "clase": "head-prog",
           "atributos": "role=progressbar; aria-valuenow; aria-valuetext",
-          "que_hace": "barra de avance del trámite en la cabecera (móvil)"
+          "que_hace": "barra de avance del trámite en la cabecera (móvil)",
+          "explica": "barra de avance del trámite en la cabecera (móvil)"
         },
         {
           "archivo": "pages/index.html",
@@ -1912,7 +2120,8 @@
           "id": "t-ayuda",
           "clase": "tool",
           "atributos": "aria-pressed; data-hu=HU-025",
-          "que_hace": "¿Qué hago aquí? (ayuda del paso)"
+          "que_hace": "¿Qué hago aquí? (ayuda del paso)",
+          "explica": "¿Qué hago aquí? (ayuda del paso)"
         }
       ],
       "js": [
@@ -1922,7 +2131,8 @@
           "fragmento": "function pintarProgreso() {",
           "funcion": "pintarProgreso",
           "api": "DOM (aria-current, aria-valuenow)",
-          "que_hace": "marca el paso actual y el porcentaje de la barra"
+          "que_hace": "marca el paso actual y el porcentaje de la barra",
+          "explica": "marca el paso actual y el porcentaje de la barra"
         },
         {
           "archivo": "js/main.js",
@@ -1930,7 +2140,8 @@
           "fragmento": "function textoAyudaPaso() {",
           "funcion": "textoAyudaPaso",
           "api": "datos del paso",
-          "que_hace": "texto de ayuda según el paso actual"
+          "que_hace": "texto de ayuda según el paso actual",
+          "explica": "texto de ayuda según el paso actual"
         },
         {
           "archivo": "js/main.js",
@@ -1938,7 +2149,8 @@
           "fragmento": "function abrirAyudaPaso() {",
           "funcion": "abrirAyudaPaso",
           "api": "DOM",
-          "que_hace": "abre la ayuda del paso como alerta"
+          "que_hace": "abre la ayuda del paso como alerta",
+          "explica": "abre la ayuda del paso como alerta"
         },
         {
           "archivo": "js/main.js",
@@ -1946,7 +2158,8 @@
           "fragmento": "$(\"#t-ayuda\").addEventListener(\"click\", abrirAyudaPaso);",
           "funcion": "listener de #t-ayuda",
           "api": "click",
-          "que_hace": "conecta el botón con abrirAyudaPaso"
+          "que_hace": "conecta el botón con abrirAyudaPaso",
+          "explica": "conecta el botón con abrirAyudaPaso"
         }
       ],
       "css": [
@@ -1955,14 +2168,16 @@
           "linea": 373,
           "fragmento": ".progreso li.act { color: var(--tinta); }",
           "selector": ".progreso li.act",
-          "que_hace": "resalta el paso actual"
+          "que_hace": "resalta el paso actual",
+          "explica": "resalta el paso actual"
         },
         {
           "archivo": "css/styles.css",
           "linea": 752,
           "fragmento": ".head-prog { display: block; grid-column: 1 / -1; height: 4px; margin: 4px -12px 0; background: var(--pista); }",
           "selector": ".head-prog",
-          "que_hace": "barra de avance fina visible solo en móvil"
+          "que_hace": "barra de avance fina visible solo en móvil",
+          "explica": "barra de avance fina visible solo en móvil"
         }
       ],
       "pruebas": [
@@ -1970,25 +2185,29 @@
           "id": "PA-66",
           "criterio": "CA-01",
           "accion": "Recorrer los pasos y leer la instrucción de cada uno",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Cada paso muestra pregunta e instrucción clara"
         },
         {
           "id": "PA-67",
           "criterio": "CA-02",
           "accion": "Completar Requisitos y tocar Continuar",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Avisa «Paso completado» al terminar Requisitos"
         },
         {
           "id": "PA-68",
           "criterio": "CA-03",
           "accion": "En cada paso tocar «¿Qué hago aquí?»",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "«¿Qué hago aquí?» explica el paso actual"
         },
         {
           "id": "PA-69",
           "criterio": "CA-01",
           "accion": "Complementaria · panel «Tu avance»",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Panel «Tu avance» marca el paso con aria-current"
         }
       ],
       "pruebas_heuristicas": [
@@ -1999,7 +2218,8 @@
         }
       ],
       "pregunta_probable": "¿Cómo sabe la persona en qué paso está y qué sigue?",
-      "respuesta_corta": "Con el panel «Tu avance», que muestra los seis pasos y marca el actual con aria-current, y con el encabezado «Paso X de 6». Si necesita más ayuda, «¿Qué hago aquí?» explica el paso en palabras sencillas."
+      "respuesta_corta": "Con el panel «Tu avance», que muestra los seis pasos y marca el actual con aria-current, y con el encabezado «Paso X de 6». Si necesita más ayuda, «¿Qué hago aquí?» explica el paso en palabras sencillas.",
+      "que_hace_hu": "Te muestra en qué paso vas (de 6) y te explica qué hacer en cada uno."
     },
     {
       "hu": "HU-026",
@@ -2021,7 +2241,8 @@
           "id": "burbuja",
           "clase": "burbuja",
           "atributos": "data-hu=HU-026",
-          "que_hace": "respuesta del asistente en letra grande"
+          "que_hace": "respuesta del asistente en letra grande",
+          "explica": "respuesta del asistente en letra grande"
         },
         {
           "archivo": "js/main.js",
@@ -2031,7 +2252,8 @@
           "id": "",
           "clase": "feedback",
           "atributos": "role=group; data-hu=HU-026",
-          "que_hace": "botones «Sí» y «No» para valorar la respuesta"
+          "que_hace": "botones «Sí» y «No» para valorar la respuesta",
+          "explica": "botones «Sí» y «No» para valorar la respuesta"
         }
       ],
       "js": [
@@ -2041,7 +2263,8 @@
           "fragmento": "function bloqueRespuesta() {",
           "funcion": "bloqueRespuesta",
           "api": "plantilla HTML (cadena)",
-          "que_hace": "arma la burbuja y la valoración"
+          "que_hace": "arma la burbuja y la valoración",
+          "explica": "arma la burbuja y la valoración"
         },
         {
           "archivo": "js/main.js",
@@ -2049,7 +2272,8 @@
           "fragmento": "function votarIA(v) {",
           "funcion": "votarIA",
           "api": "localStorage (voztramite:ia-votos:v1)",
-          "que_hace": "guarda si la respuesta fue útil"
+          "que_hace": "guarda si la respuesta fue útil",
+          "explica": "guarda si la respuesta fue útil"
         },
         {
           "archivo": "js/main.js",
@@ -2057,7 +2281,8 @@
           "fragmento": "simple: \"«Renovar el DNI» es pedir un DNI nuevo porque el que tienes ya venció.\",",
           "funcion": "VT.TRAMITES (datos, campo simple)",
           "api": "arreglo de datos",
-          "que_hace": "frase sencilla que explica cada trámite"
+          "que_hace": "frase sencilla que explica cada trámite",
+          "explica": "frase sencilla que explica cada trámite"
         }
       ],
       "css": [
@@ -2066,14 +2291,16 @@
           "linea": 598,
           "fragmento": ".burbuja { display: flex; gap: 12px; align-items: flex-start; margin: 16px 0 0; padding: 14px 16px; border: 1px solid var(--linea); border-radius: var(--r-lg) var(--r-lg)",
           "selector": ".burbuja",
-          "que_hace": "burbuja de respuesta con borde y texto grande"
+          "que_hace": "burbuja de respuesta con borde y texto grande",
+          "explica": "burbuja de respuesta con borde y texto grande"
         },
         {
           "archivo": "css/styles.css",
           "linea": 318,
           "fragmento": ".feedback { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 10px 0 0; }",
           "selector": ".feedback",
-          "que_hace": "fila de botones de valoración"
+          "que_hace": "fila de botones de valoración",
+          "explica": "fila de botones de valoración"
         }
       ],
       "pruebas": [
@@ -2081,19 +2308,22 @@
           "id": "PA-70",
           "criterio": "CA-01",
           "accion": "Medir las frases del asistente en trámite, requisitos, identidad y datos",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Frases del asistente cortas: menos de 18 palabras"
         },
         {
           "id": "PA-71",
           "criterio": "CA-02",
           "accion": "Buscar tecnicismos en el texto del asistente en cada paso",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Sin jerga técnica en los textos del asistente"
         },
         {
           "id": "PA-72",
           "criterio": "CA-03",
           "accion": "Pedir explicación adicional: tocar un término y usar «Tengo una duda»",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Término o «Tengo una duda» explican sin salir"
         }
       ],
       "pruebas_heuristicas": [
@@ -2104,7 +2334,8 @@
         }
       ],
       "pregunta_probable": "¿Cómo se escribe la información para que sea sencilla?",
-      "respuesta_corta": "Cada trámite tiene una explicación corta en datos (campo simple), con frases breves. Las respuestas se muestran en una burbuja de letra grande, y «¿Te sirvió?» deja registrar si fue útil. Todo el texto evita la jerga y se confirma en gob.pe cuando hay costos o plazos."
+      "respuesta_corta": "Cada trámite tiene una explicación corta en datos (campo simple), con frases breves. Las respuestas se muestran en una burbuja de letra grande, y «¿Te sirvió?» deja registrar si fue útil. Todo el texto evita la jerga y se confirma en gob.pe cuando hay costos o plazos.",
+      "que_hace_hu": "Escribe todo con frases cortas y sin jerga técnica."
     },
     {
       "hu": "HU-027",
@@ -2126,7 +2357,8 @@
           "id": "ejemplo-card",
           "clase": "card",
           "atributos": "data-hu=HU-027",
-          "que_hace": "tarjeta «Ejemplo para decir»"
+          "que_hace": "tarjeta «Ejemplo para decir»",
+          "explica": "tarjeta «Ejemplo para decir»"
         },
         {
           "archivo": "pages/index.html",
@@ -2136,7 +2368,8 @@
           "id": "ejemplo",
           "clase": "muted m0",
           "atributos": "(lo llena ejemplo())",
-          "que_hace": "texto del ejemplo para decir"
+          "que_hace": "texto del ejemplo para decir",
+          "explica": "texto del ejemplo para decir"
         },
         {
           "archivo": "pages/index.html",
@@ -2146,7 +2379,8 @@
           "id": "sw-voz",
           "clase": "",
           "atributos": "checked",
-          "que_hace": "activa o silencia la voz del asistente"
+          "que_hace": "activa o silencia la voz del asistente",
+          "explica": "activa o silencia la voz del asistente"
         }
       ],
       "js": [
@@ -2156,7 +2390,8 @@
           "fragmento": "if (!sinVoz && !modoDuda) { var h = v.hablar; hablar(typeof h === \"function\" ? h() : h); }",
           "funcion": "render (lee el paso al abrirlo)",
           "api": "speechSynthesis (vía hablar)",
-          "que_hace": "lee la instrucción del paso al pintarlo"
+          "que_hace": "lee la instrucción del paso al pintarlo",
+          "explica": "lee la instrucción del paso al pintarlo"
         },
         {
           "archivo": "js/main.js",
@@ -2164,7 +2399,8 @@
           "fragmento": "function hablar(texto) { if (interactuo && S.voz) return A.speak(texto); return Promise.resolve(); }",
           "funcion": "hablar",
           "api": "A.speak (speechSynthesis)",
-          "que_hace": "respeta el interruptor de voz y el de «interactuó»"
+          "que_hace": "respeta el interruptor de voz y el de «interactuó»",
+          "explica": "respeta el interruptor de voz y el de «interactuó»"
         },
         {
           "archivo": "js/main.js",
@@ -2172,7 +2408,8 @@
           "fragmento": "function ejemplo(txt, titulo) { $(\"#ejemplo\").innerHTML = txt; var h = $(\"#ejemplo-card .h-card\"); if (h) h.textContent = titulo || \"Ejemplo para decir\"; }",
           "funcion": "ejemplo",
           "api": "DOM",
-          "que_hace": "pone el ejemplo para decir"
+          "que_hace": "pone el ejemplo para decir",
+          "explica": "pone el ejemplo para decir"
         },
         {
           "archivo": "js/main.js",
@@ -2180,7 +2417,8 @@
           "fragmento": "$(\"#sw-voz\").addEventListener(\"change\", function (e) { S.voz = e.target.checked; A.silenciar(!S.voz); guardar(); });",
           "funcion": "listener de #sw-voz",
           "api": "change",
-          "que_hace": "guarda S.voz y silencia la lectura"
+          "que_hace": "guarda S.voz y silencia la lectura",
+          "explica": "guarda S.voz y silencia la lectura"
         }
       ],
       "css": [
@@ -2189,7 +2427,8 @@
           "linea": 341,
           "fragmento": ".conv-body .ayuda { color: var(--gris); }",
           "selector": ".conv-body .ayuda",
-          "que_hace": "texto de ayuda legible debajo de cada pregunta"
+          "que_hace": "texto de ayuda legible debajo de cada pregunta",
+          "explica": "texto de ayuda legible debajo de cada pregunta"
         }
       ],
       "pruebas": [
@@ -2197,30 +2436,35 @@
           "id": "PA-73",
           "criterio": "CA-01",
           "accion": "Avanzar por Requisitos, Identidad y Datos tras interactuar",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "El asistente dice las instrucciones de cada paso"
         },
         {
           "id": "PA-74",
           "criterio": "CA-02",
           "accion": "Pedir repetir con el botón y con «repetir»",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Repetir con botón y con la palabra «repetir»"
         },
         {
           "id": "PA-75",
           "criterio": "CA-03",
           "accion": "Verificar la identidad y generar la constancia",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "El asistente confirma por voz cada logro"
         },
         {
           "id": "PA-76",
           "criterio": "CA-01",
           "accion": "Complementaria · pregunta de Datos con ejemplo",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Cada pregunta de Datos trae ejemplo para decir"
         }
       ],
       "pruebas_heuristicas": [],
       "pregunta_probable": "¿Cómo guía la app por voz en cada pregunta?",
-      "respuesta_corta": "Cada paso tiene una instrucción que se lee al abrirse (la función hablar). Al lado está la tarjeta «Ejemplo para decir», con un ejemplo de respuesta. Si la persona prefiere silencio, puede apagar la voz en Ajustes."
+      "respuesta_corta": "Cada paso tiene una instrucción que se lee al abrirse (la función hablar). Al lado está la tarjeta «Ejemplo para decir», con un ejemplo de respuesta. Si la persona prefiere silencio, puede apagar la voz en Ajustes.",
+      "que_hace_hu": "El asistente te dice por voz las instrucciones y confirma lo que logras."
     },
     {
       "hu": "HU-028",
@@ -2242,7 +2486,8 @@
           "id": "",
           "clase": "resumen",
           "atributos": "data-hu=HU-028",
-          "que_hace": "lista de datos a confirmar"
+          "que_hace": "lista de datos a confirmar",
+          "explica": "lista de datos a confirmar"
         },
         {
           "archivo": "js/main.js",
@@ -2252,7 +2497,8 @@
           "id": "",
           "clase": "btn btn-outline / btn-primary",
           "atributos": "data-conf=<id del dato>",
-          "que_hace": "marca el dato como confirmado"
+          "que_hace": "marca el dato como confirmado",
+          "explica": "marca el dato como confirmado"
         },
         {
           "archivo": "js/main.js",
@@ -2262,7 +2508,8 @@
           "id": "",
           "clase": "btn btn-outline",
           "atributos": "data-corr=<índice>",
-          "que_hace": "vuelve a preguntar ese dato"
+          "que_hace": "vuelve a preguntar ese dato",
+          "explica": "vuelve a preguntar ese dato"
         }
       ],
       "js": [
@@ -2272,7 +2519,8 @@
           "fragmento": "VISTAS.confirmacion = function () {",
           "funcion": "VISTAS.confirmacion",
           "api": "plantilla HTML (cadena)",
-          "que_hace": "arma la lista de confirmación"
+          "que_hace": "arma la lista de confirmación",
+          "explica": "arma la lista de confirmación"
         },
         {
           "archivo": "js/main.js",
@@ -2280,7 +2528,8 @@
           "fragmento": "function confirmarDato(id) { S.conf[id] = true; guardar(); render(false); }",
           "funcion": "confirmarDato",
           "api": "localStorage (vía guardar)",
-          "que_hace": "marca S.conf[id] y guarda"
+          "que_hace": "marca S.conf[id] y guarda",
+          "explica": "marca S.conf[id] y guarda"
         },
         {
           "archivo": "js/main.js",
@@ -2288,7 +2537,8 @@
           "fragmento": "function corregir(i) { S.corrigiendo = i; S.datoIdx = i; S.ultimoDicho = \"\"; S.msgDato = \"\"; irA(\"datos\"); }",
           "funcion": "corregir",
           "api": "DOM / estado",
-          "que_hace": "lleva al paso de datos en el dato elegido"
+          "que_hace": "lleva al paso de datos en el dato elegido",
+          "explica": "lleva al paso de datos en el dato elegido"
         }
       ],
       "css": [
@@ -2297,14 +2547,16 @@
           "linea": 401,
           "fragmento": ".resumen li.ok { background: var(--verde-bg); border-color: var(--verde); }",
           "selector": ".resumen li.ok",
-          "que_hace": "fila confirmada en verde"
+          "que_hace": "fila confirmada en verde",
+          "explica": "fila confirmada en verde"
         },
         {
           "archivo": "css/styles.css",
           "linea": 399,
           "fragmento": ".resumen { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 10px; }",
           "selector": ".resumen",
-          "que_hace": "lista de confirmación en tarjetas"
+          "que_hace": "lista de confirmación en tarjetas",
+          "explica": "lista de confirmación en tarjetas"
         }
       ],
       "pruebas": [
@@ -2312,24 +2564,28 @@
           "id": "PA-77",
           "criterio": "CA-01",
           "accion": "Entrar a Confirmación y tocar Repetir",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Confirmación repite el dato antes de continuar"
         },
         {
           "id": "PA-78",
           "criterio": "CA-02",
           "accion": "Corregir el celular desde Confirmación",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Cada dato se confirma o corrige desde Confirmación"
         },
         {
           "id": "PA-79",
           "criterio": "CA-03",
           "accion": "Con datos sin confirmar, escribir «generar» y tocar el botón; luego confirmar todo",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Generar sigue bloqueado hasta confirmar los 3 datos"
         }
       ],
       "pruebas_heuristicas": [],
       "pregunta_probable": "¿Cómo se confirma lo que se ingresó antes de crear la constancia?",
-      "respuesta_corta": "En el paso Confirmación cada dato aparece en una fila con dos botones: «Confirmar» o «Corregir». Solo cuando están todos confirmados se genera la constancia. Si algo está mal, se vuelve a preguntar ese dato solo."
+      "respuesta_corta": "En el paso Confirmación cada dato aparece en una fila con dos botones: «Confirmar» o «Corregir». Solo cuando están todos confirmados se genera la constancia. Si algo está mal, se vuelve a preguntar ese dato solo.",
+      "que_hace_hu": "Repite cada dato en voz alta y te pide confirmarlo o corregirlo."
     },
     {
       "hu": "HU-029",
@@ -2351,7 +2607,8 @@
           "id": "",
           "clase": "btn btn-primary",
           "atributos": "href=#/tramite; data-empezar=<id>; data-hu=HU-029",
-          "que_hace": "empieza el trámite y lleva a Requisitos"
+          "que_hace": "empieza el trámite y lleva a Requisitos",
+          "explica": "empieza el trámite y lleva a Requisitos"
         },
         {
           "archivo": "pages/index.html",
@@ -2361,7 +2618,8 @@
           "id": "lista-tramites",
           "clase": "tramites",
           "atributos": "(tarjetas de trámite)",
-          "que_hace": "contenedor de las tarjetas de trámite"
+          "que_hace": "contenedor de las tarjetas de trámite",
+          "explica": "contenedor de las tarjetas de trámite"
         }
       ],
       "js": [
@@ -2371,7 +2629,8 @@
           "fragmento": "function pintarTramites() {",
           "funcion": "pintarTramites",
           "api": "DOM (innerHTML)",
-          "que_hace": "pinta las tarjetas con el botón Empezar"
+          "que_hace": "pinta las tarjetas con el botón Empezar",
+          "explica": "pinta las tarjetas con el botón Empezar"
         },
         {
           "archivo": "js/main.js",
@@ -2379,7 +2638,8 @@
           "fragmento": "function elegirDirecto(t, o) {",
           "funcion": "elegirDirecto",
           "api": "estado + render",
-          "que_hace": "elige el trámite por toque y va a Requisitos"
+          "que_hace": "elige el trámite por toque y va a Requisitos",
+          "explica": "elige el trámite por toque y va a Requisitos"
         },
         {
           "archivo": "js/main.js",
@@ -2387,7 +2647,8 @@
           "fragmento": "function emitir() {",
           "funcion": "emitir",
           "api": "codigo + registrarHistorial + irA",
-          "que_hace": "pasa a la constancia al confirmar los datos"
+          "que_hace": "pasa a la constancia al confirmar los datos",
+          "explica": "pasa a la constancia al confirmar los datos"
         },
         {
           "archivo": "js/main.js",
@@ -2395,7 +2656,8 @@
           "fragmento": "VISTAS.constancia = function () {",
           "funcion": "VISTAS.constancia",
           "api": "plantilla HTML (cadena)",
-          "que_hace": "pinta la constancia del paso 6"
+          "que_hace": "pinta la constancia del paso 6",
+          "explica": "pinta la constancia del paso 6"
         }
       ],
       "css": [
@@ -2404,7 +2666,8 @@
           "linea": 449,
           "fragmento": ".tramite .btn { margin-top: 10px; }",
           "selector": ".tramite .btn",
-          "que_hace": "botón Empezar dentro de la tarjeta"
+          "que_hace": "botón Empezar dentro de la tarjeta",
+          "explica": "botón Empezar dentro de la tarjeta"
         }
       ],
       "pruebas": [
@@ -2412,19 +2675,22 @@
           "id": "PA-80",
           "criterio": "CA-01",
           "accion": "Observar el panel «Tu avance» y la barra durante el recorrido",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Panel y barra guían por las 6 etapas"
         },
         {
           "id": "PA-81",
           "criterio": "CA-02",
           "accion": "Hacer todo el flujo del DNI sin salir de la página",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Flujo del DNI completo sin salir de página"
         },
         {
           "id": "PA-82",
           "criterio": "CA-03",
           "accion": "Fallar dos veces una fecha",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Tras dos fallos de fecha ofrece ayuda y teclado"
         }
       ],
       "pruebas_heuristicas": [
@@ -2435,7 +2701,8 @@
         }
       ],
       "pregunta_probable": "¿Cómo termina alguien un trámite sin ayuda de un familiar?",
-      "respuesta_corta": "Elige el trámite en la pantalla de inicio con «Empezar». Después la app le lleva por los seis pasos: requisitos, identidad, datos, confirmación y constancia. Cada paso se explica en voz alta y en pantalla, y la constancia le da un código para recordar lo que preparó."
+      "respuesta_corta": "Elige el trámite en la pantalla de inicio con «Empezar». Después la app le lleva por los seis pasos: requisitos, identidad, datos, confirmación y constancia. Cada paso se explica en voz alta y en pantalla, y la constancia le da un código para recordar lo que preparó.",
+      "que_hace_hu": "Te permite hacer todo el trámite hasta la constancia sin ayuda de familiares."
     },
     {
       "hu": "HU-030",
@@ -2457,7 +2724,8 @@
           "id": "t-duda",
           "clase": "tool",
           "atributos": "data-hu=HU-030",
-          "que_hace": "abre el modo «Tengo una duda»"
+          "que_hace": "abre el modo «Tengo una duda»",
+          "explica": "abre el modo «Tengo una duda»"
         },
         {
           "archivo": "pages/index.html",
@@ -2467,7 +2735,8 @@
           "id": "card-preguntame",
           "clase": "card",
           "atributos": "data-hu=HU-030",
-          "que_hace": "tarjeta «Tengo una duda» en la columna derecha"
+          "que_hace": "tarjeta «Tengo una duda» en la columna derecha",
+          "explica": "tarjeta «Tengo una duda» en la columna derecha"
         },
         {
           "archivo": "pages/index.html",
@@ -2477,7 +2746,8 @@
           "id": "card-ia",
           "clase": "card",
           "atributos": "data-hu=HU-030",
-          "que_hace": "ajuste «Usar IA» con explicación de qué hace"
+          "que_hace": "ajuste «Usar IA» con explicación de qué hace",
+          "explica": "ajuste «Usar IA» con explicación de qué hace"
         },
         {
           "archivo": "js/main.js",
@@ -2487,7 +2757,8 @@
           "id": "",
           "clase": "alerta err",
           "atributos": "role=alert; data-hu=HU-030; data-voz=1",
-          "que_hace": "aviso de error de voz con sus causas"
+          "que_hace": "aviso de error de voz con sus causas",
+          "explica": "aviso de error de voz con sus causas"
         }
       ],
       "js": [
@@ -2497,7 +2768,8 @@
           "fragmento": "function abrirDuda() {",
           "funcion": "abrirDuda",
           "api": "A.cancelSpeech + render",
-          "que_hace": "pasa al modo de pregunta libre"
+          "que_hace": "pasa al modo de pregunta libre",
+          "explica": "pasa al modo de pregunta libre"
         },
         {
           "archivo": "js/main.js",
@@ -2505,7 +2777,8 @@
           "fragmento": "function preguntarLibre(texto) {",
           "funcion": "preguntarLibre",
           "api": "A.preguntar (fetch a la IA o respaldo local)",
-          "que_hace": "envía la pregunta y muestra «Pensando…» y la respuesta"
+          "que_hace": "envía la pregunta y muestra «Pensando…» y la respuesta",
+          "explica": "envía la pregunta y muestra «Pensando…» y la respuesta"
         },
         {
           "archivo": "js/main.js",
@@ -2513,7 +2786,8 @@
           "fragmento": "function respuestaLocal(texto, cfg) {",
           "funcion": "respuestaLocal",
           "api": "búsqueda local en requisitos y glosario",
-          "que_hace": "respuesta sin IA a partir de los datos del trámite"
+          "que_hace": "respuesta sin IA a partir de los datos del trámite",
+          "explica": "respuesta sin IA a partir de los datos del trámite"
         },
         {
           "archivo": "js/main.js",
@@ -2521,7 +2795,8 @@
           "fragmento": "function rechazarPropuesta(porIA) {",
           "funcion": "rechazarPropuesta",
           "api": "estado",
-          "que_hace": "«No es lo que quise decir» descarta la propuesta"
+          "que_hace": "«No es lo que quise decir» descarta la propuesta",
+          "explica": "«No es lo que quise decir» descarta la propuesta"
         },
         {
           "archivo": "js/main.js",
@@ -2529,7 +2804,8 @@
           "fragmento": "function feedbackIA() {",
           "funcion": "feedbackIA",
           "api": "plantilla HTML (cadena)",
-          "que_hace": "botones «¿Te sirvió?» y «No es lo que quise decir»"
+          "que_hace": "botones «¿Te sirvió?» y «No es lo que quise decir»",
+          "explica": "botones «¿Te sirvió?» y «No es lo que quise decir»"
         }
       ],
       "css": [
@@ -2538,7 +2814,8 @@
           "linea": 321,
           "fragmento": ".feedback .btn[aria-pressed=\"true\"] { background: var(--tinte); border-color: var(--cobalto); color: var(--cobalto); box-shadow: inset 0 0 0 1px var(--cobalto); }",
           "selector": ".feedback .btn[aria-pressed=true]",
-          "que_hace": "marca el voto elegido"
+          "que_hace": "marca el voto elegido",
+          "explica": "marca el voto elegido"
         }
       ],
       "pruebas": [
@@ -2546,49 +2823,57 @@
           "id": "PA-83",
           "criterio": "CA-01",
           "accion": "Escribir una frase sin sentido y una fecha inválida",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Frase sin sentido da «No te entendí» y alternativa"
         },
         {
           "id": "PA-84",
           "criterio": "CA-02",
           "accion": "Dar una fecha inexistente, futura y con año imposible (HE-11)",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Fecha inexistente, futura o imposible explica la causa"
         },
         {
           "id": "PA-85",
           "criterio": "CA-03",
           "accion": "Corregir un dato en Confirmación",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Corregir un dato no reinicia el trámite"
         },
         {
           "id": "PA-86",
           "criterio": "CA-01",
           "accion": "Complementaria · sin reconocimiento de voz (navegador sin SpeechRecognition)",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Sin reconocimiento de voz avisa y deja teclado"
         },
         {
           "id": "PA-87",
           "criterio": "CA-01",
           "accion": "Complementaria · IA simulada con page.route (200 y 500) y recorrido de Datos",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Si la IA falla, usa análisis local"
         },
         {
           "id": "PA-88",
           "criterio": "CA-01",
           "accion": "Complementaria · apagar «Usar IA» y probar «quiero sacar mi RUC» y «Tengo una duda»",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Con IA apagada no hay llamadas al endpoint"
         },
         {
           "id": "PA-89",
           "criterio": "CA-03",
           "accion": "Complementaria · «¿Te sirvió?», «No es lo que quise decir» y aviso «¿Qué hace la IA?»",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Votar «¿Te sirvió?» y corregir lo entendido"
         },
         {
           "id": "PA-90",
           "criterio": "CA-01",
           "accion": "Complementaria · «Envíanos tu opinión» vacío y válido",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Opinión vacía da error; válida se guarda"
         }
       ],
       "pruebas_heuristicas": [
@@ -2599,7 +2884,8 @@
         }
       ],
       "pregunta_probable": "¿Qué hace la app cuando la persona se equivoca o tiene una duda?",
-      "respuesta_corta": "Si no entiende lo que dijo, muestra «No te entendí» con ejemplos y permite repetir o escribir. Para una duda, la pregunta puede ir a la IA si está activa; si no, la app busca la respuesta en los requisitos y el glosario. Cada respuesta de IA se puede valorar o rechazar."
+      "respuesta_corta": "Si no entiende lo que dijo, muestra «No te entendí» con ejemplos y permite repetir o escribir. Para una duda, la pregunta puede ir a la IA si está activa; si no, la app busca la respuesta en los requisitos y el glosario. Cada respuesta de IA se puede valorar o rechazar.",
+      "que_hace_hu": "Si te equivocas, te dice por qué y te da ayuda o un camino alterno."
     },
     {
       "hu": "HU-031",
@@ -2621,7 +2907,8 @@
           "id": "",
           "clase": "checklist",
           "atributos": "data-hu=HU-031",
-          "que_hace": "lista de requisitos con casillas"
+          "que_hace": "lista de requisitos con casillas",
+          "explica": "lista de requisitos con casillas"
         },
         {
           "archivo": "js/main.js",
@@ -2631,7 +2918,8 @@
           "id": "",
           "clase": "",
           "atributos": "data-req=<índice>",
-          "que_hace": "marca un requisito como listo"
+          "que_hace": "marca un requisito como listo",
+          "explica": "marca un requisito como listo"
         },
         {
           "archivo": "js/main.js",
@@ -2641,7 +2929,8 @@
           "id": "costo-vig",
           "clase": "alerta",
           "atributos": "data-hu=HU-031",
-          "que_hace": "costo del trámite y su fuente"
+          "que_hace": "costo del trámite y su fuente",
+          "explica": "costo del trámite y su fuente"
         }
       ],
       "js": [
@@ -2651,7 +2940,8 @@
           "fragmento": "VISTAS.requisitos = function () {",
           "funcion": "VISTAS.requisitos",
           "api": "plantilla HTML (cadena)",
-          "que_hace": "arma la lista de requisitos del trámite"
+          "que_hace": "arma la lista de requisitos del trámite",
+          "explica": "arma la lista de requisitos del trámite"
         },
         {
           "archivo": "js/main.js",
@@ -2659,7 +2949,8 @@
           "fragmento": "function reqHtml(r) {",
           "funcion": "reqHtml",
           "api": "plantilla HTML (cadena)",
-          "que_hace": "pinta un requisito con su término del glosario"
+          "que_hace": "pinta un requisito con su término del glosario",
+          "explica": "pinta un requisito con su término del glosario"
         },
         {
           "archivo": "js/main.js",
@@ -2667,7 +2958,8 @@
           "fragmento": "if (t.matches(\"[data-req]\")) { var i = +t.getAttribute(\"data-req\"), k = S.req.indexOf(i); if (t.checked && k < 0) S.req.push(i); if (!t.checked && k >= 0) S.req.splice(k,",
           "funcion": "listener change de [data-req]",
           "api": "change + localStorage (vía guardar)",
-          "que_hace": "guarda en S.req los requisitos marcados"
+          "que_hace": "guarda en S.req los requisitos marcados",
+          "explica": "guarda en S.req los requisitos marcados"
         }
       ],
       "css": [
@@ -2676,7 +2968,8 @@
           "linea": 368,
           "fragmento": ".checklist label:has(input:checked) { background: var(--verde-bg); border-color: var(--verde); }",
           "selector": ".checklist label:has(input:checked)",
-          "que_hace": "fondo verde cuando la casilla está marcada"
+          "que_hace": "fondo verde cuando la casilla está marcada",
+          "explica": "fondo verde cuando la casilla está marcada"
         }
       ],
       "pruebas": [
@@ -2684,24 +2977,28 @@
           "id": "PA-91",
           "criterio": "CA-01",
           "accion": "Elegir un trámite y entrar a Requisitos",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Requisitos se informan antes de Identidad y Datos"
         },
         {
           "id": "PA-92",
           "criterio": "CA-02",
           "accion": "Leer los requisitos de DNI y antecedentes",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Requisitos en lenguaje simple con términos explicados"
         },
         {
           "id": "PA-93",
           "criterio": "CA-03",
           "accion": "En Requisitos tocar «Repetir»",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "«Repetir» lee de nuevo los requisitos"
         }
       ],
       "pruebas_heuristicas": [],
       "pregunta_probable": "¿Dónde se ven los requisitos antes de empezar?",
-      "respuesta_corta": "En el paso Requisitos, como una lista de casillas que la persona marca. Si son muchos, se muestran tres y hay un botón para ver todos. Lo marcado se guarda en el equipo, y si hay costo se indica con su fuente."
+      "respuesta_corta": "En el paso Requisitos, como una lista de casillas que la persona marca. Si son muchos, se muestran tres y hay un botón para ver todos. Lo marcado se guarda en el equipo, y si hay costo se indica con su fuente.",
+      "que_hace_hu": "Te muestra los requisitos antes de pedirte datos o identidad."
     },
     {
       "hu": "HU-032",
@@ -2724,7 +3021,8 @@
           "id": "card-continuar",
           "clase": "card continuar",
           "atributos": "hidden; data-hu=HU-032",
-          "que_hace": "tarjeta «Continúa donde quedaste» en #/inicio"
+          "que_hace": "tarjeta «Continúa donde quedaste» en #/inicio",
+          "explica": "tarjeta «Continúa donde quedaste» en #/inicio"
         },
         {
           "archivo": "pages/index.html",
@@ -2734,7 +3032,8 @@
           "id": "btn-atras",
           "clase": "btn btn-outline btn-atras",
           "atributos": "data-acc=atras; hidden; aria-label=Volver al paso anterior",
-          "que_hace": "vuelve al paso anterior sin perder lo respondido"
+          "que_hace": "vuelve al paso anterior sin perder lo respondido",
+          "explica": "vuelve al paso anterior sin perder lo respondido"
         },
         {
           "archivo": "js/main.js",
@@ -2744,7 +3043,8 @@
           "id": "",
           "clase": "alerta ok",
           "atributos": "data-hu=HU-032",
-          "que_hace": "«Retomaste donde quedaste»"
+          "que_hace": "«Retomaste donde quedaste»",
+          "explica": "«Retomaste donde quedaste»"
         }
       ],
       "js": [
@@ -2754,7 +3054,8 @@
           "fragmento": "function pintarContinuar() {",
           "funcion": "pintarContinuar",
           "api": "DOM (hidden)",
-          "que_hace": "muestra la tarjeta si hay avance y escribe el paso"
+          "que_hace": "muestra la tarjeta si hay avance y escribe el paso",
+          "explica": "muestra la tarjeta si hay avance y escribe el paso"
         },
         {
           "archivo": "js/main.js",
@@ -2762,7 +3063,8 @@
           "fragmento": "function atrasInterno() {",
           "funcion": "atrasInterno",
           "api": "estado + render",
-          "que_hace": "retrocede una pregunta o un paso"
+          "que_hace": "retrocede una pregunta o un paso",
+          "explica": "retrocede una pregunta o un paso"
         },
         {
           "archivo": "js/main.js",
@@ -2770,7 +3072,8 @@
           "fragmento": "function registrarPantalla() {",
           "funcion": "registrarPantalla",
           "api": "history.pushState / replaceState",
-          "que_hace": "cada paso queda en el historial del navegador"
+          "que_hace": "cada paso queda en el historial del navegador",
+          "explica": "cada paso queda en el historial del navegador"
         },
         {
           "archivo": "js/main.js",
@@ -2778,7 +3081,8 @@
           "fragmento": "window.addEventListener(\"popstate\", function (ev) {",
           "funcion": "listener popstate",
           "api": "history (Atrás del navegador)",
-          "que_hace": "el botón Atrás del navegador vuelve al paso anterior"
+          "que_hace": "el botón Atrás del navegador vuelve al paso anterior",
+          "explica": "el botón Atrás del navegador vuelve al paso anterior"
         },
         {
           "archivo": "js/main.js",
@@ -2786,7 +3090,8 @@
           "fragmento": "function pintarHistorial() {",
           "funcion": "pintarHistorial",
           "api": "DOM + localStorage (voztramite:historial:v1)",
-          "que_hace": "lista los trámites en curso y los preparados"
+          "que_hace": "lista los trámites en curso y los preparados",
+          "explica": "lista los trámites en curso y los preparados"
         }
       ],
       "css": [
@@ -2795,14 +3100,16 @@
           "linea": 240,
           "fragmento": ".continuar[hidden] { display: none; }",
           "selector": ".continuar",
-          "que_hace": "tarjeta de continuar"
+          "que_hace": "tarjeta de continuar",
+          "explica": "tarjeta de continuar"
         },
         {
           "archivo": "css/styles.css",
           "linea": 311,
           "fragmento": ".btn-atras[hidden], .pie-acc[hidden] { display: none; }",
           "selector": ".btn-atras",
-          "que_hace": "el botón Atrás aparece solo en los pasos donde se puede usar"
+          "que_hace": "el botón Atrás aparece solo en los pasos donde se puede usar",
+          "explica": "muestra el botón Atrás solo donde se puede usar"
         }
       ],
       "pruebas": [
@@ -2810,37 +3117,43 @@
           "id": "PA-94",
           "criterio": "CA-01",
           "accion": "Recargar la página a mitad del trámite (y abrir sin hash)",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Recargar a mitad conserva los pasos completados"
         },
         {
           "id": "PA-95",
           "criterio": "CA-02",
           "accion": "Fallar dos veces, «Salir y guardar mi avance» y continuar desde Inicio",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "«Continúa donde quedaste» vuelve a la misma pregunta"
         },
         {
           "id": "PA-96",
           "criterio": "CA-03",
           "accion": "Recargar en Identidad y leer el aviso",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Tras recargar avisa desde qué punto retoma"
         },
         {
           "id": "PA-97",
           "criterio": "CA-01",
           "accion": "Complementaria · «Empezar otro trámite» con confirmación y «Deshacer» (HE-04)",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "«Empezar otro trámite» pide confirmar y permite deshacer"
         },
         {
           "id": "PA-98",
           "criterio": "CA-02",
           "accion": "Complementaria · Historial: flujo completo y «Ver resumen»",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Historial muestra «En curso» y luego solicitud preparada"
         },
         {
           "id": "PA-99",
           "criterio": "CA-01",
           "accion": "Complementaria · modo prueba (?modo=prueba): código, SUS y CSV",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Modo prueba: código, SUS de 10 ítems y CSV"
         }
       ],
       "pruebas_heuristicas": [
@@ -2851,7 +3164,8 @@
         }
       ],
       "pregunta_probable": "Si la persona tuvo un problema y cerró la página, ¿cómo continúa?",
-      "respuesta_corta": "Al volver a la página, la tarjeta «Continúa donde quedaste» le lleva al mismo paso, porque el avance está guardado en este equipo. Dentro del trámite, Atrás vuelve a la pregunta anterior sin borrar lo respondido, y el historial del navegador también funciona."
+      "respuesta_corta": "Al volver a la página, la tarjeta «Continúa donde quedaste» le lleva al mismo paso, porque el avance está guardado en este equipo. Dentro del trámite, Atrás vuelve a la pregunta anterior sin borrar lo respondido, y el historial del navegador también funciona.",
+      "que_hace_hu": "Si recargas o sales, retomas desde el mismo paso sin repetir lo hecho."
     },
     {
       "hu": "HU-033",
@@ -2874,7 +3188,8 @@
           "id": "",
           "clase": "site-header",
           "atributos": "data-hu=HU-033",
-          "que_hace": "cabecera fija con título y chip de conexión"
+          "que_hace": "cabecera fija con título y chip de conexión",
+          "explica": "cabecera fija con título y chip de conexión"
         },
         {
           "archivo": "pages/index.html",
@@ -2884,7 +3199,8 @@
           "id": "",
           "clase": "side",
           "atributos": "aria-label=Navegación de VozTrámite",
-          "que_hace": "barra lateral (escritorio) con los enlaces de la app"
+          "que_hace": "barra lateral (escritorio) con los enlaces de la app",
+          "explica": "barra lateral (escritorio) con los enlaces de la app"
         },
         {
           "archivo": "pages/index.html",
@@ -2894,7 +3210,8 @@
           "id": "nav",
           "clase": "nav",
           "atributos": "aria-label=Principal",
-          "que_hace": "menú inferior en móvil y lateral en escritorio"
+          "que_hace": "menú inferior en móvil y lateral en escritorio",
+          "explica": "menú inferior en móvil y lateral en escritorio"
         },
         {
           "archivo": "pages/index.html",
@@ -2904,7 +3221,8 @@
           "id": "vista-inicio",
           "clase": "view",
           "atributos": "data-view=inicio; hidden según la ruta",
-          "que_hace": "una de las vistas de la misma página"
+          "que_hace": "una de las vistas de la misma página",
+          "explica": "una de las vistas de la misma página"
         }
       ],
       "js": [
@@ -2914,7 +3232,8 @@
           "fragmento": "var RUTAS = { inicio: \"Inicio\", tramite: \"Mi trámite\", historial: \"Historial\", conexion: \"Conexión\", glosario: \"Glosario\", ajustes: \"Ajustes\", perfil: \"Perfil\",",
           "funcion": "RUTAS (tabla de vistas)",
           "api": "objeto de datos",
-          "que_hace": "lista de rutas válidas y sus nombres"
+          "que_hace": "lista de rutas válidas y sus nombres",
+          "explica": "lista de rutas válidas y sus nombres"
         },
         {
           "archivo": "js/main.js",
@@ -2922,7 +3241,8 @@
           "fragmento": "function mostrarVista(id, inicial) {",
           "funcion": "mostrarVista",
           "api": "atributo hidden, aria-current, foco",
-          "que_hace": "muestra una vista, oculta las demás y mueve el foco al título"
+          "que_hace": "muestra una vista, oculta las demás y mueve el foco al título",
+          "explica": "muestra una vista, oculta las demás y mueve el foco"
         },
         {
           "archivo": "js/main.js",
@@ -2930,7 +3250,8 @@
           "fragmento": "try { history.replaceState(null, \"\", \"#/\" + id); } catch (e) { location.hash = \"#/\" + id; }",
           "funcion": "enrutar (normaliza la ruta)",
           "api": "history.replaceState",
-          "que_hace": "sin hash, deja #/inicio o retoma el trámite"
+          "que_hace": "sin hash, deja #/inicio o retoma el trámite",
+          "explica": "sin hash, deja #/inicio o retoma el trámite"
         },
         {
           "archivo": "js/main.js",
@@ -2938,7 +3259,8 @@
           "fragmento": "window.addEventListener(\"hashchange\", function () { enrutar(false); });",
           "funcion": "listener hashchange",
           "api": "hashchange",
-          "que_hace": "cada cambio de # llama a enrutar"
+          "que_hace": "cada cambio de # llama a enrutar",
+          "explica": "cada cambio de # llama a enrutar"
         }
       ],
       "css": [
@@ -2947,14 +3269,16 @@
           "linea": 145,
           "fragmento": ".site-header { position: sticky; top: 0; z-index: 50; display: flex; align-items: center; gap: 12px; min-height: var(--top-h); padding: 6px 16px;",
           "selector": ".site-header",
-          "que_hace": "cabecera pegada arriba al hacer scroll"
+          "que_hace": "cabecera pegada arriba al hacer scroll",
+          "explica": "cabecera pegada arriba al hacer scroll"
         },
         {
           "archivo": "css/styles.css",
           "linea": 159,
           "fragmento": ".view[hidden] { display: none; }",
           "selector": ".view[hidden]",
-          "que_hace": "oculta las vistas que no son la actual"
+          "que_hace": "oculta las vistas que no son la actual",
+          "explica": "oculta las vistas que no son la actual"
         }
       ],
       "pruebas": [
@@ -2962,30 +3286,35 @@
           "id": "PA-100",
           "criterio": "CA-01",
           "accion": "Revisar enlaces y hacer el flujo completo; cambiar de vista por hash, clic y «atrás»",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Sin enlaces externos; 12 vistas por hash"
         },
         {
           "id": "PA-101",
           "criterio": "CA-02",
           "accion": "Ver costo, vigencia y canal de los 4 trámites y de «Ayuda»",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Costo, vigencia y canal dentro de la app"
         },
         {
           "id": "PA-102",
           "criterio": "CA-03",
           "accion": "Mirar el indicador de avance en cada paso, en 1440 y 390 px",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "«Paso X de 6» y panel de avance siempre visibles"
         },
         {
           "id": "PA-103",
           "criterio": "CA-01",
           "accion": "Complementaria · vistas Ayuda, Privacidad, Accesibilidad y Acerca de en 1440 y 390 px",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Vistas de ayuda con título, foco y pie único"
         }
       ],
       "pruebas_heuristicas": [],
       "pregunta_probable": "¿Por qué no te manda a otra página cuando haces un trámite?",
-      "respuesta_corta": "Porque es una sola página con vistas. Cada sección tiene su propia dirección (#/tramite, #/inicio), y al cambiar de una a otra solo se muestra u oculta. No se recarga ni se sale del sitio, así que el avance no se pierde."
+      "respuesta_corta": "Porque es una sola página con vistas. Cada sección tiene su propia dirección (#/tramite, #/inicio), y al cambiar de una a otra solo se muestra u oculta. No se recarga ni se sale del sitio, así que el avance no se pierde.",
+      "que_hace_hu": "Todo el trámite pasa en una sola página, sin enlaces ni pestañas externas."
     },
     {
       "hu": "HU-034",
@@ -3007,7 +3336,8 @@
           "id": "ayuda-paso",
           "clase": "alerta",
           "atributos": "role=status; data-hu=HU-034",
-          "que_hace": "ayuda del paso actual con «Entendido»"
+          "que_hace": "ayuda del paso actual con «Entendido»",
+          "explica": "ayuda del paso actual con «Entendido»"
         },
         {
           "archivo": "js/main.js",
@@ -3017,7 +3347,8 @@
           "id": "que-sigue",
           "clase": "alerta",
           "atributos": "data-hu=HU-034",
-          "que_hace": "«Qué sigue» / «Qué llevar y qué hacer después» en la constancia"
+          "que_hace": "«Qué sigue» / «Qué llevar y qué hacer después» en la constancia",
+          "explica": "bloque «Qué sigue» con qué llevar y hacer después"
         },
         {
           "archivo": "js/main.js",
@@ -3027,7 +3358,8 @@
           "id": "",
           "clase": "alerta",
           "atributos": "data-hu=HU-034",
-          "que_hace": "bloque «Después: …» con el siguiente paso en cada pantalla"
+          "que_hace": "bloque «Después: …» con el siguiente paso en cada pantalla",
+          "explica": "bloque «Después: …» con el siguiente paso en cada pantalla"
         }
       ],
       "js": [
@@ -3037,7 +3369,8 @@
           "fragmento": "var SIGUIENTE = { tramite: \"revisar requisitos\", requisitos: \"verificar tu identidad\", identidad: \"responder tus datos\", datos: \"confirmar tus datos\", confirmacion: \"reci",
           "funcion": "SIGUIENTE (datos)",
           "api": "objeto de datos",
-          "que_hace": "texto del siguiente paso por cada pantalla"
+          "que_hace": "texto del siguiente paso por cada pantalla",
+          "explica": "texto del siguiente paso por cada pantalla"
         },
         {
           "archivo": "js/main.js",
@@ -3045,7 +3378,8 @@
           "fragmento": "function textoAyudaPaso() {",
           "funcion": "textoAyudaPaso",
           "api": "datos del paso",
-          "que_hace": "texto de ayuda del paso actual"
+          "que_hace": "texto de ayuda del paso actual",
+          "explica": "texto de ayuda del paso actual"
         },
         {
           "archivo": "js/main.js",
@@ -3053,7 +3387,8 @@
           "fragmento": "function abrirAyudaPaso() {",
           "funcion": "abrirAyudaPaso",
           "api": "DOM",
-          "que_hace": "muestra el bloque de ayuda del paso"
+          "que_hace": "muestra el bloque de ayuda del paso",
+          "explica": "muestra el bloque de ayuda del paso"
         }
       ],
       "css": [
@@ -3062,7 +3397,8 @@
           "linea": 381,
           "fragmento": ".alerta { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border: 2px solid var(--cobalto); background: var(--tinte); border-radius: var(--r-md); m",
           "selector": ".alerta",
-          "que_hace": "recuadro de aviso con borde y ícono, usado para «Después:»"
+          "que_hace": "recuadro de aviso con borde y ícono, usado para «Después:»",
+          "explica": "recuadro de aviso con borde y ícono, usado para «Después:»"
         }
       ],
       "pruebas": [
@@ -3070,24 +3406,28 @@
           "id": "PA-104",
           "criterio": "CA-01",
           "accion": "Terminar la pregunta de fecha",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Anuncia «Después: …» al terminar la pregunta"
         },
         {
           "id": "PA-105",
           "criterio": "CA-02",
           "accion": "Verificar la identidad y revisar dónde queda el foco",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Tras verificar, el foco va al botón Continuar"
         },
         {
           "id": "PA-106",
           "criterio": "CA-03",
           "accion": "Decir «¿qué debo hacer ahora?» en Datos",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "«¿Qué debo hacer ahora?» explica el paso"
         }
       ],
       "pruebas_heuristicas": [],
       "pregunta_probable": "¿Cómo sabe la persona qué hacer después de cada pantalla?",
-      "respuesta_corta": "Cada pantalla termina con un bloque que dice «Después:» y el siguiente paso, con palabras simples. Al final, la constancia tiene «Qué sigue» con lo que debe llevar y hacer. Así no tiene que adivinar."
+      "respuesta_corta": "Cada pantalla termina con un bloque que dice «Después:» y el siguiente paso, con palabras simples. Al final, la constancia tiene «Qué sigue» con lo que debe llevar y hacer. Así no tiene que adivinar.",
+      "que_hace_hu": "Te dice claramente cuál es el siguiente paso y pone el foco en el botón."
     },
     {
       "hu": "HU-037",
@@ -3110,7 +3450,8 @@
           "id": "",
           "clase": "alerta",
           "atributos": "data-hu=HU-037",
-          "que_hace": "aviso «Sin conexión» con el estado guardado"
+          "que_hace": "aviso «Sin conexión» con el estado guardado",
+          "explica": "aviso «Sin conexión» con el estado guardado"
         },
         {
           "archivo": "pages/index.html",
@@ -3120,7 +3461,8 @@
           "id": "conn-guardado",
           "clase": "",
           "atributos": "(lo llena pintarGuardado)",
-          "que_hace": "cuántas respuestas esperan la señal"
+          "que_hace": "cuántas respuestas esperan la señal",
+          "explica": "cuántas respuestas esperan la señal"
         }
       ],
       "js": [
@@ -3130,7 +3472,8 @@
           "fragmento": "function bannerRed() {",
           "funcion": "bannerRed",
           "api": "plantilla HTML (cadena)",
-          "que_hace": "arma el aviso de conexión según el nivel"
+          "que_hace": "arma el aviso de conexión según el nivel",
+          "explica": "arma el aviso de conexión según el nivel"
         },
         {
           "archivo": "js/main.js",
@@ -3138,7 +3481,8 @@
           "fragmento": "if (CONN.nivel === \"sin\") { S.cola.push({ paso: S.step, t: Date.now() }); toast(\"Guardado en este equipo. Seguimos cuando vuelva la señal.\"); }",
           "funcion": "procesar (encola si no hay señal)",
           "api": "estado (S.cola) + localStorage",
-          "que_hace": "guarda la respuesta en la cola cuando no hay señal"
+          "que_hace": "guarda la respuesta en la cola cuando no hay señal",
+          "explica": "guarda la respuesta en la cola cuando no hay señal"
         },
         {
           "archivo": "js/main.js",
@@ -3146,7 +3490,8 @@
           "fragmento": "function sincronizar() {",
           "funcion": "sincronizar",
           "api": "toast",
-          "que_hace": "avisa al volver la señal cuántas respuestas siguen guardadas"
+          "que_hace": "avisa al volver la señal cuántas respuestas siguen guardadas",
+          "explica": "avisa al volver la señal cuántas respuestas siguen guardadas"
         },
         {
           "archivo": "js/main.js",
@@ -3154,7 +3499,8 @@
           "fragmento": "window.addEventListener(\"offline\", function () { if (CONN.origen === \"auto\") setConn(\"sin\", \"auto\"); });",
           "funcion": "listener offline / online",
           "api": "eventos del navegador",
-          "que_hace": "cambia el nivel de señal al perder o recuperar la red"
+          "que_hace": "cambia el nivel de señal al perder o recuperar la red",
+          "explica": "cambia el nivel de señal al perder o recuperar red"
         }
       ],
       "css": [
@@ -3163,7 +3509,8 @@
           "linea": 381,
           "fragmento": ".alerta { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border: 2px solid var(--cobalto); background: var(--tinte); border-radius: var(--r-md); m",
           "selector": ".alerta",
-          "que_hace": "aviso de conexión con borde y color por nivel"
+          "que_hace": "aviso de conexión con borde y color por nivel",
+          "explica": "aviso de conexión con borde y color por nivel"
         }
       ],
       "pruebas": [
@@ -3171,24 +3518,28 @@
           "id": "PA-107",
           "criterio": "CA-01",
           "accion": "Sin señal, escribir una respuesta y mirar localStorage",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Sin señal, la respuesta queda en cola local"
         },
         {
           "id": "PA-108",
           "criterio": "CA-02",
           "accion": "Simular señal débil con la página abierta",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Señal débil muestra aviso de espera y avance seguro"
         },
         {
           "id": "PA-109",
           "criterio": "CA-03",
           "accion": "Responder sin señal y volver la señal sin tocar nada más",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Al volver la señal, la cola se vacía"
         }
       ],
       "pruebas_heuristicas": [],
       "pregunta_probable": "¿Qué pasa con tus respuestas si la señal se cae un momento?",
-      "respuesta_corta": "Si la app detecta que no hay señal, guarda la respuesta en una cola en este equipo y muestra que quedó guardada. Al volver la señal avisa cuántas respuestas siguen guardadas. En esta demostración nada se envía a un servidor."
+      "respuesta_corta": "Si la app detecta que no hay señal, guarda la respuesta en una cola en este equipo y muestra que quedó guardada. Al volver la señal avisa cuántas respuestas siguen guardadas. En esta demostración nada se envía a un servidor.",
+      "que_hace_hu": "Guarda tus respuestas si la señal es débil y avisa cuando todo sigue seguro."
     },
     {
       "hu": "HU-038",
@@ -3210,7 +3561,8 @@
           "id": "constancia",
           "clase": "constancia",
           "atributos": "data-hu=HU-038",
-          "que_hace": "constancia de orientación dibujada en la página"
+          "que_hace": "constancia de orientación dibujada en la página",
+          "explica": "constancia de orientación dibujada en la página"
         },
         {
           "archivo": "js/main.js",
@@ -3220,7 +3572,8 @@
           "id": "",
           "clase": "qr",
           "atributos": "data-hu=HU-038",
-          "que_hace": "código QR con el número de trámite"
+          "que_hace": "código QR con el número de trámite",
+          "explica": "código QR con el número de trámite"
         }
       ],
       "js": [
@@ -3230,7 +3583,8 @@
           "fragmento": "VISTAS.constancia = function () {",
           "funcion": "VISTAS.constancia",
           "api": "plantilla HTML (cadena)",
-          "que_hace": "arma la constancia en la vista del paso 6"
+          "que_hace": "arma la constancia en la vista del paso 6",
+          "explica": "arma la constancia en la vista del paso 6"
         },
         {
           "archivo": "js/main.js",
@@ -3238,7 +3592,8 @@
           "fragmento": "function qrSvg(texto) {",
           "funcion": "qrSvg",
           "api": "codificador QR propio (versión 2-L, Reed-Solomon)",
-          "que_hace": "dibuja el QR como SVG sin librerías externas"
+          "que_hace": "dibuja el QR como SVG sin librerías externas",
+          "explica": "dibuja el QR como SVG sin librerías externas"
         },
         {
           "archivo": "js/main.js",
@@ -3246,7 +3601,8 @@
           "fragmento": "function codigo() {",
           "funcion": "codigo",
           "api": "Date, Math.random, localStorage",
-          "que_hace": "crea el número de trámite VT-AAAA-NNNNNN"
+          "que_hace": "crea el número de trámite VT-AAAA-NNNNNN",
+          "explica": "crea el número de trámite VT-AAAA-NNNNNN"
         }
       ],
       "css": [
@@ -3255,14 +3611,16 @@
           "linea": 406,
           "fragmento": ".constancia { border: 2px solid var(--tinta); border-radius: var(--r-md); padding: 20px; margin-top: 16px; background: #fff; }",
           "selector": ".constancia",
-          "que_hace": "tarjeta de constancia con borde grueso"
+          "que_hace": "tarjeta de constancia con borde grueso",
+          "explica": "tarjeta de constancia con borde grueso"
         },
         {
           "archivo": "css/styles.css",
           "linea": 707,
           "fragmento": ".qr { margin: 14px 0 0; display: flex; align-items: center; gap: 12px; }",
           "selector": ".qr",
-          "que_hace": "disposición del QR junto al texto"
+          "que_hace": "disposición del QR junto al texto",
+          "explica": "disposición del QR junto al texto"
         }
       ],
       "pruebas": [
@@ -3270,24 +3628,28 @@
           "id": "PA-110",
           "criterio": "CA-01",
           "accion": "Generar la constancia",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Constancia en la misma página, sin descargas"
         },
         {
           "id": "PA-111",
           "criterio": "CA-02",
           "accion": "Revisar la constancia y leer el código QR con OpenCV",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Constancia con trámite, fecha, sede y QR legible"
         },
         {
           "id": "PA-112",
           "criterio": "CA-03",
           "accion": "En la constancia tocar «Escuchar resumen»",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "«Escuchar resumen» lee el resumen y el código"
         }
       ],
       "pruebas_heuristicas": [],
       "pregunta_probable": "¿Cómo se ve la constancia sin descargar nada?",
-      "respuesta_corta": "La constancia se dibuja dentro de la misma página, con el logo, el código, los datos y un código QR de orientación. No hay PDF ni descarga. El QR lo genera la propia app, sin librerías externas."
+      "respuesta_corta": "La constancia se dibuja dentro de la misma página, con el logo, el código, los datos y un código QR de orientación. No hay PDF ni descarga. El QR lo genera la propia app, sin librerías externas.",
+      "que_hace_hu": "Muestra la constancia en la misma página, con código y QR, sin descargas."
     },
     {
       "hu": "HU-039",
@@ -3311,7 +3673,8 @@
           "id": "t-teclado",
           "clase": "tool",
           "atributos": "aria-pressed; data-hu=HU-039",
-          "que_hace": "muestra u oculta el campo de texto"
+          "que_hace": "muestra u oculta el campo de texto",
+          "explica": "muestra u oculta el campo de texto"
         },
         {
           "archivo": "js/main.js",
@@ -3321,7 +3684,8 @@
           "id": "form-resp",
           "clase": "inline-form",
           "atributos": "novalidate; data-hu=HU-039",
-          "que_hace": "campo de respuesta escrita con botón Enviar"
+          "que_hace": "campo de respuesta escrita con botón Enviar",
+          "explica": "campo de respuesta escrita con botón Enviar"
         }
       ],
       "js": [
@@ -3331,7 +3695,8 @@
           "fragmento": "function parseCorreo(texto) {",
           "funcion": "parseCorreo",
           "api": "normalización de texto",
-          "que_hace": "convierte «arroba» en @ y «punto» en ."
+          "que_hace": "convierte «arroba» en @ y «punto» en .",
+          "explica": "convierte «arroba» en @ y «punto» en ."
         },
         {
           "archivo": "js/main.js",
@@ -3339,7 +3704,8 @@
           "fragmento": "function mostrarTeclado() { return S.teclado || !vozPosible() || CONN.nivel === \"sin\" || CONN.nivel === \"debil\"; }",
           "funcion": "mostrarTeclado",
           "api": "estado (teclado, señal)",
-          "que_hace": "muestra el teclado si está elegido, sin voz o sin señal"
+          "que_hace": "muestra el teclado si está elegido, sin voz o sin señal",
+          "explica": "muestra el teclado si no hay voz o señal"
         },
         {
           "archivo": "js/main.js",
@@ -3347,7 +3713,8 @@
           "fragmento": "function formRespuesta(etiqueta, ph, tipo, forzar) {",
           "funcion": "formRespuesta",
           "api": "plantilla HTML (cadena)",
-          "que_hace": "arma el formulario de respuesta escrita"
+          "que_hace": "arma el formulario de respuesta escrita",
+          "explica": "arma el formulario de respuesta escrita"
         },
         {
           "archivo": "js/main.js",
@@ -3355,7 +3722,8 @@
           "fragmento": "$(\"#t-teclado\").addEventListener(\"click\", function () { S.teclado = !S.teclado; guardar(); render(true, true); var r = $(\"#resp\"); if (r) r.focus(); });",
           "funcion": "listener de #t-teclado",
           "api": "click + localStorage",
-          "que_hace": "alterna el teclado y enfoca el campo"
+          "que_hace": "alterna el teclado y enfoca el campo",
+          "explica": "alterna el teclado y enfoca el campo"
         }
       ],
       "css": [
@@ -3364,7 +3732,8 @@
           "linea": 315,
           "fragmento": ".btn-enviar { margin-top: 34px; }",
           "selector": ".btn-enviar",
-          "que_hace": "botón Enviar del formulario de respuesta"
+          "que_hace": "botón Enviar del formulario de respuesta",
+          "explica": "botón Enviar del formulario de respuesta"
         }
       ],
       "pruebas": [
@@ -3372,36 +3741,42 @@
           "id": "PA-113",
           "criterio": "CA-01",
           "accion": "Dictar por voz los campos del DNI (fecha, agencia, celular), de antecedentes (2 opciones y correo) y de licencia (opción, fecha, sí/no)",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Todo tipo de campo acepta dictado"
         },
         {
           "id": "PA-114",
           "criterio": "CA-02",
           "accion": "Dictar con el campo de teclado visible y mirar el campo a medio dictado",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Dictado aparece en tiempo real en la casilla"
         },
         {
           "id": "PA-115",
           "criterio": "CA-03",
           "accion": "En Confirmación decir «corregir» y dictar otro celular",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Corregir un dato dictando, sin borrar texto"
         },
         {
           "id": "PA-116",
           "criterio": "CA-01",
           "accion": "Complementaria · dictar el correo «rosa punto quispe arroba gmail punto com»",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Correo dictado se interpreta como dirección válida"
         },
         {
           "id": "PA-117",
           "criterio": "CA-01",
           "accion": "Complementaria · antecedentes penales completo por teclado hasta la constancia",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Antecedentes penales completo por teclado hasta constancia"
         }
       ],
       "pruebas_heuristicas": [],
       "pregunta_probable": "¿Cómo se escribe un correo sin usar el teclado del celular?",
-      "respuesta_corta": "Se dicta. Al decir «arroba» y «punto», la app los convierte en @ y en punto, y el correo queda listo para confirmar. Si prefiere escribir, el botón Teclado muestra el campo; y si no hay voz o no hay señal, el teclado aparece solo."
+      "respuesta_corta": "Se dicta. Al decir «arroba» y «punto», la app los convierte en @ y en punto, y el correo queda listo para confirmar. Si prefiere escribir, el botón Teclado muestra el campo; y si no hay voz o no hay señal, el teclado aparece solo.",
+      "que_hace_hu": "Te deja dictar por voz cualquier dato en lugar de escribirlo."
     },
     {
       "hu": "HU-042",
@@ -3423,7 +3798,8 @@
           "id": "",
           "clase": "pregunta",
           "atributos": "data-hu=HU-042",
-          "que_hace": "la única pregunta de la pantalla"
+          "que_hace": "la única pregunta de la pantalla",
+          "explica": "la única pregunta de la pantalla"
         }
       ],
       "js": [
@@ -3433,7 +3809,8 @@
           "fragmento": "VISTAS.datos = function () {",
           "funcion": "VISTAS.datos",
           "api": "plantilla HTML (cadena)",
-          "que_hace": "muestra una sola pregunta de datos por pantalla"
+          "que_hace": "muestra una sola pregunta de datos por pantalla",
+          "explica": "muestra una sola pregunta de datos por pantalla"
         },
         {
           "archivo": "js/main.js",
@@ -3441,7 +3818,8 @@
           "fragmento": "function clavePantalla() { return [S.step, S.idFase, S.idIdx, S.datoIdx, S.corrigiendo, modoDuda, S.propuesta, S.variante].join(\"|\"); }",
           "funcion": "clavePantalla",
           "api": "estado",
-          "que_hace": "identifica la pantalla actual para no repetirla"
+          "que_hace": "identifica la pantalla actual para no repetirla",
+          "explica": "identifica la pantalla actual para no repetirla"
         },
         {
           "archivo": "js/main.js",
@@ -3449,7 +3827,8 @@
           "fragmento": "VT.PREGUNTAS_DATOS = [",
           "funcion": "VT.PREGUNTAS_DATOS (datos)",
           "api": "arreglo de datos",
-          "que_hace": "preguntas de datos del trámite, una por una"
+          "que_hace": "preguntas de datos del trámite, una por una",
+          "explica": "preguntas de datos del trámite, una por una"
         },
         {
           "archivo": "js/main.js",
@@ -3457,7 +3836,8 @@
           "fragmento": "function guardarDato(q, r) {",
           "funcion": "guardarDato",
           "api": "localStorage (vía guardar)",
-          "que_hace": "guarda el dato y pasa a la siguiente pregunta"
+          "que_hace": "guarda el dato y pasa a la siguiente pregunta",
+          "explica": "guarda el dato y pasa a la siguiente pregunta"
         }
       ],
       "css": [
@@ -3466,7 +3846,8 @@
           "linea": 340,
           "fragmento": ".conv-body .pregunta { font-size: var(--fs-h2); font-weight: 700; letter-spacing: -.02em; margin-bottom: 6px; }",
           "selector": ".conv-body .pregunta",
-          "que_hace": "pregunta en tamaño grande, sola en la pantalla"
+          "que_hace": "pregunta en tamaño grande, sola en la pantalla",
+          "explica": "pregunta en tamaño grande, sola en la pantalla"
         }
       ],
       "pruebas": [
@@ -3474,24 +3855,28 @@
           "id": "PA-118",
           "criterio": "CA-01",
           "accion": "Contar preguntas visibles en Identidad y Datos",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Una sola pregunta visible por pantalla"
         },
         {
           "id": "PA-119",
           "criterio": "CA-02",
           "accion": "En Datos responder algo inválido; luego válido",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "No avanza hasta que el dato sea válido"
         },
         {
           "id": "PA-120",
           "criterio": "CA-03",
           "accion": "Mirar «Paso X de 6» en los 6 pasos",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "«Paso X de 6» en todas las pantallas"
         }
       ],
       "pruebas_heuristicas": [],
       "pregunta_probable": "¿Por qué el asistente solo pregunta una cosa a la vez?",
-      "respuesta_corta": "Porque muchas plataformas piden varios datos juntos y la persona se abruma. Aquí cada pantalla tiene una sola pregunta, con su ejemplo y lectura en voz alta; cuando la responde, pasa a la siguiente."
+      "respuesta_corta": "Porque muchas plataformas piden varios datos juntos y la persona se abruma. Aquí cada pantalla tiene una sola pregunta, con su ejemplo y lectura en voz alta; cuando la responde, pasa a la siguiente.",
+      "que_hace_hu": "Te pide un solo dato o acción por pantalla."
     },
     {
       "hu": "HU-047",
@@ -3514,7 +3899,8 @@
           "id": "sw-simple",
           "clase": "(dentro de label.switch)",
           "atributos": "data-hu=HU-047 en el label",
-          "que_hace": "activa el modo simple"
+          "que_hace": "activa el modo simple",
+          "explica": "activa el modo simple"
         },
         {
           "archivo": "js/main.js",
@@ -3524,7 +3910,8 @@
           "id": "aviso-paciencia",
           "clase": "alerta ok",
           "atributos": "role=status; data-hu=HU-047",
-          "que_hace": "aviso de paciencia tras inactividad"
+          "que_hace": "aviso de paciencia tras inactividad",
+          "explica": "aviso de paciencia tras inactividad"
         }
       ],
       "js": [
@@ -3534,7 +3921,8 @@
           "fragmento": "function avisarPaciencia() {",
           "funcion": "avisarPaciencia",
           "api": "speechSynthesis (hablar)",
-          "que_hace": "muestra y dice «Tómate tu tiempo»"
+          "que_hace": "muestra y dice «Tómate tu tiempo»",
+          "explica": "muestra y dice «Tómate tu tiempo»"
         },
         {
           "archivo": "js/main.js",
@@ -3542,7 +3930,8 @@
           "fragmento": "function armarInact() { clearTimeout(tInact); tInact = setTimeout(avisarPaciencia, INACT_MS); }",
           "funcion": "armarInact",
           "api": "setTimeout",
-          "que_hace": "reinicia el temporizador de inactividad con cada toque"
+          "que_hace": "reinicia el temporizador de inactividad con cada toque",
+          "explica": "reinicia el temporizador de inactividad con cada toque"
         },
         {
           "archivo": "js/main.js",
@@ -3550,7 +3939,8 @@
           "fragmento": "var INACT_MS = (global.VT_CONFIG && global.VT_CONFIG.inactividadMs) || 45000, tInact = null;",
           "funcion": "INACT_MS",
           "api": "VT_CONFIG.inactividadMs",
-          "que_hace": "tiempo de inactividad (45 s por defecto)"
+          "que_hace": "tiempo de inactividad (45 s por defecto)",
+          "explica": "tiempo de inactividad (45 s por defecto)"
         },
         {
           "archivo": "js/main.js",
@@ -3558,7 +3948,8 @@
           "fragmento": "$(\"#sw-simple\").addEventListener(\"change\", function (e) { S.simple = e.target.checked; aplicarPrefs(); guardar(); });",
           "funcion": "listener de #sw-simple",
           "api": "change",
-          "que_hace": "guarda S.simple y aplica las preferencias"
+          "que_hace": "guarda S.simple y aplica las preferencias",
+          "explica": "guarda S.simple y aplica las preferencias"
         }
       ],
       "css": [
@@ -3567,14 +3958,16 @@
           "linea": 535,
           "fragmento": "html[data-simple=\"1\"] .app > aside { display: none; }",
           "selector": "html[data-simple=\"1\"] .app",
-          "que_hace": "oculta la barra lateral del trámite y deja una columna"
+          "que_hace": "oculta la barra lateral del trámite y deja una columna",
+          "explica": "oculta la barra lateral del trámite y deja una columna"
         },
         {
           "archivo": "css/styles.css",
           "linea": 538,
           "fragmento": "html[data-simple=\"1\"] body { font-size: 1.25rem; }",
           "selector": "html[data-simple=\"1\"] body",
-          "que_hace": "letra base de 1.25 rem"
+          "que_hace": "letra base de 1.25 rem",
+          "explica": "letra base de 1.25 rem"
         }
       ],
       "pruebas": [
@@ -3582,25 +3975,29 @@
           "id": "PA-121",
           "criterio": "CA-01",
           "accion": "Medir botones, el botón HABLAR, el contraste y las etiquetas en el asistente",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Botones grandes (48/64 px) y contraste AA"
         },
         {
           "id": "PA-122",
           "criterio": "CA-02",
           "accion": "Hacer por voz las acciones críticas: elegir, continuar, empezar, confirmar, corregir y generar",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Acciones críticas se hacen también por voz"
         },
         {
           "id": "PA-123",
           "criterio": "CA-03",
           "accion": "Quedarse sin tocar nada en Identidad (umbral de inactividad de 0,9 s en la prueba)",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Tras inactividad dice «Tómate tu tiempo»"
         },
         {
           "id": "PA-124",
           "criterio": "CA-01",
           "accion": "Complementaria · modo simple (una columna) y layout en móvil y desktop",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Modo simple y diseño correcto en móvil"
         }
       ],
       "pruebas_heuristicas": [
@@ -3611,7 +4008,8 @@
         }
       ],
       "pregunta_probable": "¿Qué cambia cuando se activa el Modo simple?",
-      "respuesta_corta": "Se ve una sola columna, con letra más grande, sin la barra de progreso lateral. Los botones de privacidad y conexión quedan visibles debajo del contenido. Si la persona se queda quieta mucho tiempo, la app le dice que se tome su tiempo y que sus datos están guardados."
+      "respuesta_corta": "Se ve una sola columna, con letra más grande, sin la barra de progreso lateral. Los botones de privacidad y conexión quedan visibles debajo del contenido. Si la persona se queda quieta mucho tiempo, la app le dice que se tome su tiempo y que sus datos están guardados.",
+      "que_hace_hu": "Usa botones grandes, buen contraste, comandos por voz y avisos sonoros."
     },
     {
       "hu": "HU-048",
@@ -3633,7 +4031,8 @@
           "id": "",
           "clase": "alerta",
           "atributos": "data-hu=HU-048",
-          "que_hace": "explica que los datos se leen en voz alta"
+          "que_hace": "explica que los datos se leen en voz alta",
+          "explica": "explica que los datos se leen en voz alta"
         },
         {
           "archivo": "pages/index.html",
@@ -3643,7 +4042,8 @@
           "id": "t-repetir",
           "clase": "tool",
           "atributos": "data-hu=HU-006; aria-label",
-          "que_hace": "vuelve a escuchar los datos"
+          "que_hace": "vuelve a escuchar los datos",
+          "explica": "vuelve a escuchar los datos"
         }
       ],
       "js": [
@@ -3653,7 +4053,8 @@
           "fragmento": "function resumenNarrado() { return DAT().map(function (q) { var v = S.datos[q.id] || {}; return q.etiqueta + \": \" + (S.privado && q.privado ? \"dato oculto\" : A.leerValor(",
           "funcion": "resumenNarrado",
           "api": "texto para voz",
-          "que_hace": "arma el resumen hablado de todos los datos (oculta los privados si Privado está activo)"
+          "que_hace": "arma el resumen hablado de todos los datos (oculta los privados si Privado está activo)",
+          "explica": "arma el resumen hablado de todos los datos"
         },
         {
           "archivo": "js/main.js",
@@ -3661,7 +4062,8 @@
           "fragmento": "VISTAS.confirmacion.hablar = function () {",
           "funcion": "VISTAS.confirmacion.hablar",
           "api": "speechSynthesis (vía hablar)",
-          "que_hace": "lee el resumen de confirmación"
+          "que_hace": "lee el resumen de confirmación",
+          "explica": "lee el resumen de confirmación"
         },
         {
           "archivo": "js/main.js",
@@ -3669,7 +4071,8 @@
           "fragmento": "function senalSonora() {",
           "funcion": "senalSonora",
           "api": "AudioContext (oscilador de 880 Hz)",
-          "que_hace": "tono corto al emitir la constancia, si la voz está encendida"
+          "que_hace": "tono corto al emitir la constancia, si la voz está encendida",
+          "explica": "emite un tono corto al generar la constancia"
         },
         {
           "archivo": "js/main.js",
@@ -3677,7 +4080,8 @@
           "fragmento": "function emitir() {",
           "funcion": "emitir",
           "api": "codigo + registrarHistorial + irA",
-          "que_hace": "emite la constancia y suena la señal"
+          "que_hace": "emite la constancia y suena la señal",
+          "explica": "emite la constancia y suena la señal"
         }
       ],
       "css": [
@@ -3686,7 +4090,8 @@
           "linea": 401,
           "fragmento": ".resumen li.ok { background: var(--verde-bg); border-color: var(--verde); }",
           "selector": ".resumen li.ok",
-          "que_hace": "dato confirmado en verde"
+          "que_hace": "dato confirmado en verde",
+          "explica": "dato confirmado en verde"
         }
       ],
       "pruebas": [
@@ -3694,24 +4099,28 @@
           "id": "PA-125",
           "criterio": "CA-01",
           "accion": "En Confirmación confirmar uno a uno y revisar lo que el asistente dijo",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Cada dato se repite en voz alta"
         },
         {
           "id": "PA-126",
           "criterio": "CA-02",
           "accion": "Confirmar los 3 datos y oír el cierre",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Resumen global hablado antes de generar constancia"
         },
         {
           "id": "PA-127",
           "criterio": "CA-03",
           "accion": "Generar la constancia",
-          "estado": "Cumple"
+          "estado": "Cumple",
+          "explica": "Al generar constancia suena tono y lee el mensaje"
         }
       ],
       "pruebas_heuristicas": [],
       "pregunta_probable": "¿Cómo confirma en voz alta la persona lo que va a enviar?",
-      "respuesta_corta": "En el paso Confirmación, el asistente lee cada dato y la persona puede decir «sí» o «corregir». Si quiere volver a oírlo, usa Repetir. Al emitir la constancia suena un tono corto, para avisar que quedó preparada."
+      "respuesta_corta": "En el paso Confirmación, el asistente lee cada dato y la persona puede decir «sí» o «corregir». Si quiere volver a oírlo, usa Repetir. Al emitir la constancia suena un tono corto, para avisar que quedó preparada.",
+      "que_hace_hu": "Te repite cada dato y el resumen final en voz alta antes de generar la constancia."
     }
   ],
   "tecnico_general": {
