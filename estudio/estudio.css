@@ -43,3 +43,77 @@
 
 .est-ex{display:block;color:#9aa7c7;opacity:.85;font-size:10.5px;line-height:1.3;margin:0 0 2px 2px}
 .est-que{background:#16204a;border-left:3px solid var(--est-acc);border-radius:4px;padding:4px 7px;margin:3px 0 5px;font-size:12px;line-height:1.35}
+
+/* ---------- Modo examen ---------- */
+.est-seg{display:flex;margin:8px 10px 0;padding:2px;background:#0a1020;border:1px solid #2a3558;border-radius:8px;gap:2px}
+.est-seg button{flex:1;background:transparent;color:var(--est-mut);border:0;border-radius:6px;padding:5px 8px;cursor:pointer;font:600 12px system-ui,sans-serif;transition:background .15s,color .15s}
+.est-seg button.on{background:var(--est-cobalto);color:#fff}
+.est-seg kbd{font:600 10px system-ui;opacity:.7;border:1px solid currentColor;border-radius:3px;padding:0 3px;margin-left:3px}
+.est-welcome{margin:8px 10px 0;padding:8px 10px;background:#16204a;border:1px solid #2a3558;border-radius:8px;font-size:11.5px;line-height:1.5;color:var(--est-tx)}
+.est-welcome button,.est-ghost{margin-top:6px;background:transparent;color:var(--est-mut);border:1px solid #2a3558;border-radius:6px;padding:3px 8px;cursor:pointer;font:600 11px system-ui}
+.est-welcome button:hover,.est-ghost:hover{color:var(--est-tx);border-color:var(--est-cobalto)}
+.est-xbox{display:none;padding-top:8px}
+.est-exam .est-xbox{display:block}
+.est-exam .est-tabs,.est-exam .est-sw,.est-exam .est-q,.est-exam .est-list{display:none!important}
+.est-xstat{color:var(--est-mut);margin-bottom:8px}
+.est-xstat b{color:var(--est-tx)}
+.est-rand{width:100%;background:var(--est-cobalto);color:#fff;border:0;border-radius:8px;padding:8px 10px;cursor:pointer;font:700 13px system-ui;transition:filter .15s}
+.est-rand:hover{filter:brightness(1.12)}
+.est-xmsg{min-height:16px;margin:6px 0 4px;color:var(--est-mut);font-size:11.5px}
+.est-xrow{display:flex;gap:8px;align-items:center;margin-top:10px}
+.est-xrow .est-ghost{margin:0;display:inline-flex;gap:4px;align-items:center}
+.est-help{color:var(--est-mut);font-size:10.5px;margin:10px 0 0}
+
+/* contorno discreto al pasar el cursor */
+.est-xo{position:fixed;z-index:2147483100;pointer-events:none;display:none;border:1.5px solid rgba(23,64,209,.55);border-radius:5px;transition:left .12s,top .12s,width .12s,height .12s}
+.est-xo.strong{border-color:rgba(23,64,209,.85);border-width:2px}
+.est-blink{position:fixed;z-index:2147483100;pointer-events:none;border:2px solid rgba(23,64,209,.9);border-radius:6px;animation:est-bl .5s ease-in-out 3 both}
+@keyframes est-bl{0%,100%{opacity:0}50%{opacity:1;box-shadow:0 0 0 5px rgba(23,64,209,.18)}}
+
+/* marcador */
+.est-mark{position:fixed;right:12px;bottom:12px;z-index:2147483300;display:none;align-items:center;gap:6px;background:rgba(15,22,41,.78);color:var(--est-tx);border:1px solid rgba(23,64,209,.6);border-radius:999px;padding:3px 4px 3px 11px;font:600 11px system-ui,sans-serif;opacity:.65;transition:opacity .15s,right .18s;backdrop-filter:blur(4px)}
+.est-mark:hover{opacity:1}
+.est-mark button{background:transparent;color:var(--est-mut);border:0;border-radius:50%;width:18px;height:18px;line-height:16px;cursor:pointer;font-size:14px;padding:0}
+.est-mark.pulse{animation:est-pu .2s ease-out}
+@keyframes est-pu{0%{transform:scale(1.12);opacity:1}100%{transform:scale(1)}}
+
+/* tarjeta */
+.est-card{position:fixed;z-index:2147483500;width:min(340px,calc(100vw - 20px));max-height:calc(100vh - 20px);overflow:auto;background:var(--est-bg);color:var(--est-tx);border:1px solid #2a3558;border-radius:12px;padding:10px 12px 12px;font:12px/1.45 system-ui,"Segoe UI",sans-serif;box-shadow:0 12px 32px rgba(0,0,0,.32);opacity:0;transform:translateY(4px);transition:opacity .16s ease,transform .16s ease}
+.est-card *{box-sizing:border-box}
+.est-card.in{opacity:1;transform:none}
+.est-ch{display:flex;justify-content:space-between;align-items:center;color:var(--est-mut);font-size:10px;text-transform:uppercase;letter-spacing:.7px}
+.est-ch button{background:transparent;color:var(--est-mut);border:0;font-size:18px;line-height:1;cursor:pointer;padding:0 2px}
+.est-ch button:hover{color:var(--est-tx)}
+.est-cq{font-size:15px;font-weight:700;margin:4px 0 8px}
+.est-cx{margin:0 0 8px;padding:0 0 0 16px;color:var(--est-mut)}
+.est-ca{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.est-more-q{background:transparent;border:0;color:var(--est-mut);cursor:pointer;font:11px system-ui;padding:0;text-decoration:underline}
+.est-show,.est-yes,.est-no{border:1px solid #2a3558;border-radius:8px;padding:6px 12px;cursor:pointer;font:600 12px system-ui;color:#fff;background:var(--est-cobalto);border-color:var(--est-cobalto);transition:filter .15s}
+.est-show{margin-left:auto}
+.est-show:hover,.est-yes:hover{filter:brightness(1.12)}
+.est-no{background:transparent;color:var(--est-mut);border-color:#2a3558}
+.est-no:hover{color:var(--est-tx);border-color:var(--est-mut)}
+.est-ans{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .2s ease,opacity .2s ease}
+.est-card.open .est-ans{grid-template-rows:1fr;opacity:1;margin-top:8px}
+.est-ans-in{overflow:hidden;min-height:0}
+.est-ans-hu{border-top:1px solid #2a3558;padding-top:8px;margin-top:8px}
+.est-ans-hu:first-child{border-top:0;margin-top:0;padding-top:0}
+.est-ans-t{font-weight:700;margin-bottom:4px}
+.est-card .hu{display:inline-block;background:var(--est-cobalto);color:#fff;border-radius:5px;padding:0 6px;font-weight:700;margin-right:4px}
+.est-card code{font:11px/1.4 Consolas,"Courier New",monospace;color:#bfe0ff;background:#0a1020;border-radius:4px;padding:0 4px;word-break:break-all}
+.est-card .row{margin:2px 0}
+.est-cb{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
+
+@media (max-width:767px){
+  .est-card{left:0!important;right:0;top:auto!important;bottom:0;width:100%;max-height:75vh;border-radius:14px 14px 0 0;border-width:1px 0 0;transform:translateY(100%);padding-bottom:max(12px,env(safe-area-inset-bottom))}
+  .est-card.in{transform:none}
+  .est-mark{bottom:70px}
+}
+@media (prefers-reduced-motion:reduce){
+  .est-card,.est-ans,.est-xo,.est-mark,.est-seg button,.est-rand,.est-show,.est-yes,.est-no{transition:none!important}
+  .est-card{transform:none!important}
+  .est-blink{animation:none;opacity:1}
+  .est-mark.pulse{animation:none}
+}
+@media (min-width:768px){.est-panel.open~.est-mark{right:432px}}
+@media (max-width:767px){.est-panel.open~.est-mark{display:none!important}}

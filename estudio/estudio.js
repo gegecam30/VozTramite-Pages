@@ -10,7 +10,7 @@
   var tip = mk("div", "est-tip"), ov = mk("div", "est-ov"), panel = mk("aside", "est-panel"), fab = mk("button", "est-fab", "📚 Modo estudio");
   tip.setAttribute("role", "tooltip"); fab.type = "button"; fab.setAttribute("aria-expanded", "false");
   document.body.appendChild(ov); document.body.appendChild(tip); document.body.appendChild(panel); document.body.appendChild(fab);
-  var inEst = function (t) { return t && t.closest && t.closest(".est-tip,.est-panel,.est-fab,.est-lbl,.est-band"); };
+  var inEst = function (t) { return t && t.closest && t.closest(".est-tip,.est-panel,.est-fab,.est-lbl,.est-band,.est-card,.est-mark,.est-xo,.est-blink"); };
 
   /* ---------- tooltip ---------- */
   function elDesc(el) {
@@ -51,7 +51,7 @@
     }
     return s + "</div>";
   }
-  var cur = null, pinned = false, frozen = false, hideT = null;
+  var exam = false, cur = null, pinned = false, frozen = false, hideT = null;
   function build(el) {
     var ids = (el.getAttribute("data-hu") || "").split(/\s+/).filter(Boolean);
     var html = '<div class="hd"><span style="flex:1;color:#9aa7c7">Elemento: <code class="est-real">&lt;' + esc(elDesc(el)) + '&gt;</code></span><button class="est-pin" type="button" title="Fijar (Alt)">📌</button></div>';
@@ -79,6 +79,7 @@
     tip.style.display = "none"; ov.style.display = "none"; cur = null; pinned = false; frozen = false; tip.classList.remove("pin");
   }
   document.addEventListener("mouseover", function (ev) {
+    if (exam) return;
     if (inEst(ev.target)) { if (ev.target.closest(".est-tip")) { clearTimeout(hideT); frozen = true; } return; }
     frozen = false;
     if (pinned) return;
@@ -89,7 +90,7 @@
     place(ev.clientX, ev.clientY);
   }, true);
   document.addEventListener("mousemove", function (ev) {
-    if (pinned || frozen || !cur || inEst(ev.target)) return;
+    if (exam || pinned || frozen || !cur || inEst(ev.target)) return;
     place(ev.clientX, ev.clientY);
   }, true);
   document.addEventListener("mouseout", function (ev) {
@@ -97,11 +98,11 @@
   }, true);
   function pin() { if (!cur) return; pinned = true; tip.classList.add("pin"); }
   document.addEventListener("keydown", function (ev) {
-    if (ev.key === "Alt") { if (cur) { pin(); ev.preventDefault(); } }
+    if (ev.key === "Alt") { if (!exam && cur) { pin(); ev.preventDefault(); } }
     else if (ev.key === "Escape" && (pinned || tip.style.display === "block")) { hideTip(true); }
   }, true);
   tip.addEventListener("click", function (ev) { if (ev.target.closest(".est-pin")) { ev.stopPropagation(); if (pinned) hideTip(true); else pin(); } });
-  document.addEventListener("click", function (ev) { if (ev.altKey && huEl(ev.target) && !inEst(ev.target)) { ev.preventDefault(); ev.stopPropagation(); cur = huEl(ev.target); build(cur); tip.style.display = "block"; showOv(cur); place(ev.clientX, ev.clientY); pin(); } }, true);
+  document.addEventListener("click", function (ev) { if (!exam && ev.altKey && huEl(ev.target) && !inEst(ev.target)) { ev.preventDefault(); ev.stopPropagation(); cur = huEl(ev.target); build(cur); tip.style.display = "block"; showOv(cur); place(ev.clientX, ev.clientY); pin(); } }, true);
   addEventListener("scroll", function () { if (cur && !pinned) { hideTip(); } }, true);
 
   /* ---------- panel ---------- */
@@ -182,7 +183,7 @@
   document.body.appendChild(lblLayer);
   function paintLabels() {
     raf = 0; lblLayer.innerHTML = "";
-    if (!allOn) return;
+    if (!allOn || exam) return;
     var n = 0;
     [].forEach.call(document.querySelectorAll("[data-hu]"), function (e) {
       var r = e.getBoundingClientRect();
@@ -192,9 +193,196 @@
       l.style.left = Math.max(0, r.left) + "px"; l.style.top = Math.max(24, r.top - 8) + "px"; lblLayer.appendChild(l); n++;
     });
   }
-  function sched() { if (allOn && !raf) raf = requestAnimationFrame(paintLabels); }
+  function sched() { if (allOn && !exam && !raf) raf = requestAnimationFrame(paintLabels); }
   panel.querySelector("#est-all").addEventListener("change", function (ev) { allOn = ev.target.checked; paintLabels(); });
   addEventListener("scroll", sched, true); addEventListener("resize", sched); addEventListener("hashchange", function () { setTimeout(sched, 150); });
   new MutationObserver(function (m) { if (allOn && m.some(function (x) { return !lblLayer.contains(x.target) && !tip.contains(x.target) && !panel.contains(x.target); })) sched(); })
     .observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden", "class", "open"] });
+
+  /* ---------- MODO EXAMEN ---------- */
+  var KEYX = "estudio:examen:v1", KEYW = "estudio:bienvenida:v1";
+  var card = null, cardEl = null, store = { ok: [], ko: [], a: 0, t: 0, mh: 0 };
+  try { var raw = JSON.parse(localStorage.getItem(KEYX) || "null"); if (raw && typeof raw === "object") store = { ok: raw.ok || [], ko: raw.ko || [], a: raw.a | 0, t: raw.t | 0, mh: raw.mh ? 1 : 0 }; } catch (e) {}
+  function save() { try { localStorage.setItem(KEYX, JSON.stringify(store)); } catch (e) {} }
+  var xo = mk("div", "est-xo"), mark = mk("div", "est-mark"), seg = mk("div", "est-seg"), xbox = mk("div", "est-xbox"), welcome = mk("div", "est-welcome");
+  xo.setAttribute("aria-hidden", "true");
+  document.body.appendChild(xo); document.body.appendChild(mark);
+  seg.setAttribute("role", "group"); seg.setAttribute("aria-label", "Modo");
+  seg.innerHTML = '<button type="button" data-m="estudio" class="on" aria-pressed="true">Estudio</button><button type="button" data-m="examen" aria-pressed="false">Examen <kbd>E</kbd></button>';
+  var ph = panel.querySelector(".est-ph");
+  ph.parentNode.insertBefore(seg, ph.nextSibling);
+  seg.parentNode.insertBefore(welcome, seg.nextSibling);
+  panel.querySelector(".est-body").insertBefore(xbox, panel.querySelector(".est-list"));
+  var bandEl = document.querySelector(".est-band"), bandTxt = bandEl ? bandEl.textContent : "";
+
+  function done(id) { return store.ok.indexOf(id) >= 0; }
+  function addTo(arr, id) { if (arr.indexOf(id) < 0) arr.push(id); }
+  function delFrom(arr, id) { var i = arr.indexOf(id); if (i >= 0) arr.splice(i, 1); }
+  function record(ids, good) {
+    ids.forEach(function (id) { if (good) { addTo(store.ok, id); delFrom(store.ko, id); } else { addTo(store.ko, id); delFrom(store.ok, id); } });
+    store.t++; if (good) store.a++; save(); paintMark(); paintXbox();
+  }
+  function paintMark() {
+    mark.style.display = exam && !store.mh ? "flex" : "none";
+    mark.innerHTML = '<span>Examen · ' + store.a + "/" + store.t + ' ✓</span><button type="button" aria-label="Ocultar marcador" data-x="hide">×</button>';
+  }
+  function paintXbox() {
+    var ko = store.ko.filter(function (id) { return HU[id]; });
+    var s = '<div class="est-xstat"><b>' + store.ok.length + "</b> de " + D.hu.length + " HU dominadas · <b>" + ko.length + "</b> por repasar</div>";
+    s += '<button type="button" class="est-rand" data-q="rand">🎲 Pregunta al azar</button><div class="est-xmsg" aria-live="polite"></div>';
+    s += '<div class="est-k">Repasar</div>';
+    s += ko.length ? ko.map(function (id) { return '<button type="button" class="est-item" data-hu-i="' + id + '"><b>' + id + "</b> " + esc(HU[id].titulo) + "</button>"; }).join("") : '<div class="est-more">Nada por repasar todavía.</div>';
+    s += '<div class="est-xrow"><button type="button" class="est-ghost" data-q="reset">Reiniciar progreso</button><label class="est-ghost"><input type="checkbox" data-q="mh"' + (store.mh ? "" : " checked") + "> Marcador</label></div>";
+    s += '<p class="est-help">Alt + clic usa la app con normalidad. La tecla E alterna Estudio y Examen.</p>';
+    xbox.innerHTML = s;
+  }
+  function setMode(m) {
+    var on = m === "examen"; if (on === exam) return;
+    exam = on; closeCard(); hideTip(true); xo.style.display = "none";
+    document.documentElement.classList.toggle("est-exam", exam);
+    [].forEach.call(seg.querySelectorAll("button"), function (b) { var a = b.getAttribute("data-m") === m; b.classList.toggle("on", a); b.setAttribute("aria-pressed", a); });
+    if (bandEl) bandEl.textContent = exam ? "Modo examen · VozTrámite v1.1.2 · haz clic en una parte de la app" : bandTxt;
+    var cb = panel.querySelector("#est-all"); if (cb) cb.disabled = exam;
+    clearHl(); paintLabels(); paintMark(); paintXbox();
+    if (exam) ficha.innerHTML = ""; else setTab(tab);
+  }
+  seg.addEventListener("click", function (ev) { var b = ev.target.closest("button"); if (b) setMode(b.getAttribute("data-m")); });
+  mark.addEventListener("click", function (ev) { if (ev.target.closest('[data-x="hide"]')) { store.mh = 1; save(); paintMark(); paintXbox(); } });
+  xbox.addEventListener("change", function (ev) { if (ev.target.getAttribute("data-q") === "mh") { store.mh = ev.target.checked ? 0 : 1; save(); paintMark(); } });
+  xbox.addEventListener("click", function (ev) {
+    var b = ev.target.closest("button"); if (!b) return;
+    var x = b.getAttribute("data-q");
+    if (x === "rand") randomQ();
+    else if (x === "reset") { if (confirm("¿Reiniciar el progreso del examen?")) { store = { ok: [], ko: [], a: 0, t: 0, mh: store.mh }; save(); paintMark(); paintXbox(); } }
+  });
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key === "Escape" && card) { closeCard(); ev.stopPropagation(); return; }
+    if ((ev.key === "e" || ev.key === "E") && !ev.ctrlKey && !ev.metaKey && !ev.altKey && !ev.repeat) {
+      var t = ev.target, tn = t && t.tagName;
+      if (tn === "INPUT" || tn === "TEXTAREA" || tn === "SELECT" || (t && t.isContentEditable)) return;
+      setMode(exam ? "estudio" : "examen");
+    }
+  }, true);
+
+  /* contorno al pasar el cursor */
+  function outline(el, strong) {
+    var r = el.getBoundingClientRect();
+    if (!r.width && !r.height) { xo.style.display = "none"; return; }
+    xo.classList.toggle("strong", !!strong);
+    xo.style.cssText = "display:block;left:" + (r.left - 2) + "px;top:" + (r.top - 2) + "px;width:" + (r.width + 4) + "px;height:" + (r.height + 4) + "px";
+  }
+  document.addEventListener("mouseover", function (ev) {
+    if (!exam || card || inEst(ev.target)) return;
+    var el = huEl(ev.target);
+    if (el) outline(el); else xo.style.display = "none";
+  }, true);
+  addEventListener("scroll", function () { if (exam && !card) xo.style.display = "none"; }, true);
+
+  /* tarjeta */
+  function pickHtml(h, el) {
+    var l = h.html || []; for (var i = 0; i < l.length; i++) if (matchEl(l[i], el)) return l[i];
+    return l[0];
+  }
+  function answerHTML(ids, el) {
+    return ids.map(function (id) {
+      var h = HU[id]; if (!h) return '<div class="est-ans-hu"><span class="hu">' + esc(id) + "</span> sin ficha</div>";
+      var e = pickHtml(h, el), j = (h.js || [])[0], s = '<div class="est-ans-hu"><div class="est-ans-t"><span class="hu">' + h.hu + "</span> " + esc(h.titulo) + "</div>";
+      s += '<div class="row"><b>Qué hace:</b> ' + esc(h.que_hace_hu) + "</div>";
+      if (e) s += '<div class="est-k">HTML</div><div class="row"><code>&lt;' + esc(((e.elemento || "").split(" ")[0].split(".")[0]) + (e.id ? "#" + e.id : (e.clase ? "." + e.clase.split(/\s+/)[0] : ""))) + "&gt;</code>" + ex(e) + "</div>";
+      if (j) s += '<div class="est-k">JS</div><div class="row"><code>' + fn(j.funcion) + "</code>" + ex(j) + "</div>";
+      s += '<div class="est-k">Figma</div><div class="row"><b>' + esc((h.pantallas_figma || []).join(", ")) + "</b></div></div>";
+      return s;
+    }).join("");
+  }
+  function openCard(el, ev) {
+    closeCard();
+    var ids = (el.getAttribute("data-hu") || "").split(/\s+/).filter(Boolean);
+    var host = el.closest("dialog[open]") || document.body;
+    var c = mk("div", "est-card"); card = c;
+    c.setAttribute("role", "dialog"); c.setAttribute("aria-label", "Pregunta de examen");
+    c.innerHTML = '<div class="est-ch"><span>Examen</span><button type="button" data-c="close" aria-label="Cerrar">×</button></div>' +
+      '<div class="est-cq">¿Qué HU es esta parte?</div>' +
+      '<ul class="est-cx" hidden><li>¿Qué etiqueta HTML?</li><li>¿Qué función JS?</li></ul>' +
+      '<div class="est-ca"><button type="button" class="est-more-q" data-c="more">Más preguntas</button><button type="button" class="est-show" data-c="show">Ver respuesta</button></div>' +
+      '<div class="est-ans"><div class="est-ans-in"><div class="est-ans-body">' + answerHTML(ids, el) + "</div>" +
+      '<div class="est-cb"><button type="button" class="est-no" data-c="no">✗ No la sabía</button><button type="button" class="est-yes" data-c="yes">✓ La sabía</button></div></div></div>';
+    host.appendChild(c); cardEl = el; c._ids = ids;
+    outline(el, true);
+    placeCard(el, ev);
+    void c.offsetHeight; c.classList.add("in");
+    c.addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      var k = b.getAttribute("data-c");
+      if (k === "close") closeCard();
+      else if (k === "more") { c.querySelector(".est-cx").hidden = false; b.style.display = "none"; }
+      else if (k === "show") {
+        c.querySelector(".est-cx").hidden = false; var mq = c.querySelector(".est-more-q"); if (mq) mq.style.display = "none";
+        b.style.display = "none";
+        var an = c.querySelector(".est-ans"); an.style.transition = "none"; c.classList.add("open"); var fh = c.offsetHeight; c.classList.remove("open"); void c.offsetHeight; an.style.transition = "";
+        placeCard(cardEl, null, fh); void c.offsetHeight; c.classList.add("open");
+      }
+      else if (k === "yes" || k === "no") { record(c._ids, k === "yes"); closeCard(); mark.classList.remove("pulse"); void mark.offsetWidth; mark.classList.add("pulse"); }
+    });
+  }
+  function placeCard(el, ev, hh) {
+    if (!card) return;
+    if (innerWidth < 768) { card.style.left = card.style.top = ""; return; }
+    var r = el.getBoundingClientRect(), w = card.offsetWidth, h = hh || card.offsetHeight, m = 10, vw = innerWidth, vh = innerHeight;
+    var l = r.left + r.width / 2 - w / 2, t = r.bottom + 10;
+    if (t + h > vh - m) t = r.top - h - 10;
+    if (t < m) t = Math.max(m, Math.min(vh - h - m, r.top + 10));
+    if (ev && r.width > vw * 0.6 && r.height > vh * 0.5) { l = ev.clientX - w / 2; t = ev.clientY + 12; if (t + h > vh - m) t = ev.clientY - h - 12; }
+    l = Math.max(m, Math.min(vw - w - m, l)); t = Math.max(m, Math.min(vh - h - m, t));
+    card.style.left = l + "px"; card.style.top = t + "px";
+  }
+  function closeCard() {
+    if (!card) return;
+    var c = card; card = null; cardEl = null; c.classList.remove("in");
+    setTimeout(function () { if (c.parentNode) c.parentNode.removeChild(c); }, 180);
+    xo.classList.remove("strong"); xo.style.display = "none";
+  }
+  /* clic: bloquea la app solo en modo examen (sin Alt) */
+  document.addEventListener("click", function (ev) {
+    if (!exam || ev.altKey || inEst(ev.target)) return;
+    var el = huEl(ev.target);
+    if (card) { ev.preventDefault(); ev.stopPropagation(); ev.stopImmediatePropagation(); closeCard(); if (!el) return; }
+    if (!el) return;
+    ev.preventDefault(); ev.stopPropagation(); ev.stopImmediatePropagation();
+    openCard(el, ev);
+  }, true);
+  addEventListener("resize", function () { if (card && cardEl) { placeCard(cardEl); outline(cardEl, true); } });
+
+  /* pregunta al azar */
+  function randomQ(tries) {
+    tries = tries || 0;
+    var msg = xbox.querySelector(".est-xmsg");
+    var pool = D.hu.filter(function (h) { return !done(h.hu); });
+    if (!pool.length) { if (msg) msg.textContent = "¡Dominaste todas las HU! Reinicia para volver a empezar."; return; }
+    var h = pool[Math.floor(Math.random() * pool.length)];
+    var m = /#\/([a-z]+)/.exec(h.donde_en_la_app || "");
+    if (m && location.hash.indexOf("#/" + m[1]) !== 0) location.hash = "#/" + m[1];
+    closeCard();
+    setTimeout(function () {
+      var els = [].slice.call(document.querySelectorAll('[data-hu~="' + h.hu + '"]')).filter(function (e) { var r = e.getBoundingClientRect(); return r.width > 4 && r.height > 4 && getComputedStyle(e).visibility !== "hidden" && !e.closest("[hidden]") && !inEst(e); });
+      if (!els.length) { if (tries < 8) randomQ(tries + 1); else if (msg) msg.textContent = "No encontré un elemento visible; prueba otra vez."; return; }
+      var v = els[0]; v.scrollIntoView({ block: "center", behavior: "auto" });
+      setTimeout(function () {
+        var r = v.getBoundingClientRect(), b = mk("div", "est-blink");
+        b.style.cssText = "left:" + (r.left - 3) + "px;top:" + (r.top - 3) + "px;width:" + (r.width + 6) + "px;height:" + (r.height + 6) + "px";
+        document.body.appendChild(b); setTimeout(function () { if (b.parentNode) b.parentNode.removeChild(b); }, 1900);
+        var mm = xbox.querySelector(".est-xmsg"); if (mm) mm.textContent = "¿Qué HU es la parte que parpadea? Haz clic en ella.";
+      }, 120);
+    }, 450);
+  }
+
+  /* bienvenida */
+  function paintWelcome() {
+    var seen = false; try { seen = localStorage.getItem(KEYW) === "1"; } catch (e) {}
+    if (seen) { welcome.style.display = "none"; return; }
+    welcome.style.display = "";
+    welcome.innerHTML = "<div><b>Cómo usar esto</b><br>Estudio: pasa el cursor por la app y lee qué HU es y dónde está en el código.<br>Examen: pulsa E, haz clic en una parte y adivina su HU antes de ver la respuesta.<br>Alt + clic usa la app con normalidad.</div>" + '<button type="button">Entendido</button>';
+  }
+  welcome.addEventListener("click", function (ev) { if (ev.target.closest("button")) { try { localStorage.setItem(KEYW, "1"); } catch (e) {} welcome.style.display = "none"; } });
+  fab.addEventListener("click", function () { if (panel.classList.contains("open")) paintWelcome(); });
+  paintWelcome(); paintMark(); paintXbox();
 })();
