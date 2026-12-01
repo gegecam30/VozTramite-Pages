@@ -25,6 +25,8 @@
 .est-panel.open{display:flex}
 .est-ph{padding:8px 10px;border-bottom:1px solid #2a3558;display:flex;gap:6px;align-items:center}
 .est-ph b{flex:1;font-size:14px}
+.est-guia{color:#cfd8ff;font:600 12px system-ui,sans-serif;text-decoration:underline;text-underline-offset:2px;white-space:nowrap;padding:4px 2px}
+.est-guia:hover,.est-guia:focus-visible{color:#fff}
 .est-ph button,.est-tabs button{background:var(--est-bg2);color:var(--est-tx);border:1px solid #2a3558;border-radius:6px;padding:4px 8px;cursor:pointer;font:600 12px system-ui}
 .est-tabs{display:flex;gap:6px;padding:6px 10px}
 .est-tabs button.on{background:var(--est-cobalto);border-color:#fff}

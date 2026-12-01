@@ -107,7 +107,7 @@
 
   /* ---------- panel ---------- */
   var tab = "hu", sel = null;
-  panel.innerHTML = '<div class="est-ph"><b>📚 Modo estudio</b><button type="button" data-x="close" aria-label="Cerrar panel">✕</button></div>' +
+  panel.innerHTML = '<div class="est-ph"><b>📚 Modo estudio</b><a class="est-guia" href="guia.html" target="_blank" rel="noopener">📄 Guía de defensa</a><button type="button" data-x="close" aria-label="Cerrar panel">✕</button></div>' +
     '<div class="est-tabs"><button type="button" data-t="hu" class="on">Historias (33)</button><button type="button" data-t="tec">Técnico</button></div>' +
     '<label class="est-sw"><input type="checkbox" id="est-all"> Mostrar todas las HU</label>' +
     '<input class="est-q" type="search" placeholder="Buscar: 025, voz, glosario…" aria-label="Buscar HU">' +

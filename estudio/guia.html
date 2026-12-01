@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guía de defensa VozTrámite</title>
+  <style>
+    @font-face{font-family:"Instrument Sans";font-weight:400;src:url("../assets/fonts/instrument-sans-latin-400-normal.woff2") format("woff2");font-display:swap}
+    @font-face{font-family:"Instrument Sans";font-weight:600;src:url("../assets/fonts/instrument-sans-latin-600-normal.woff2") format("woff2");font-display:swap}
+    @font-face{font-family:"Instrument Sans";font-weight:700;src:url("../assets/fonts/instrument-sans-latin-700-normal.woff2") format("woff2");font-display:swap}
+    :root{--tinta:#0B1220;--cobalto:#1740D1;--cobalto-osc:#10309F;--tinte:#E3E9FF;--gris:#4A5370;--linea:#C9D1EA;--fondo:#FFFFFF;--codebg:#0B1220;--codefg:#E6ECFF;--ok:#0B6B3A;--warn:#8A5A00}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:16px}
+    body{margin:0;font:16px/1.55 "Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tinta);background:var(--fondo)}
+    code{font:0.88em/1.4 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;background:var(--tinte);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+    code.ref{background:#fff;border:1px solid var(--linea);color:var(--cobalto-osc);font-weight:600;white-space:nowrap}
+    .d{display:block;color:var(--gris);font-size:.82em;line-height:1.3;margin-top:2px}
+    .mut{color:var(--gris);font-size:.9em}
+    a{color:var(--cobalto)}
+    .layout{display:block}
+    .toc{display:none}
+    main{padding:20px 16px 64px;max-width:960px}
+    @media (min-width:1000px){
+      .toc{display:block;position:fixed;left:0;top:0;bottom:0;width:260px;padding:22px 16px;overflow:auto;background:var(--tinte);border-right:1px solid var(--linea)}
+      main{margin-left:260px;padding:32px 40px 80px}
+    }
+    .toc .brand{font-weight:700;font-size:1.05rem;color:var(--cobalto);margin:0 0 2px}
+    .toc .sub{font-size:.8rem;color:var(--gris);margin:0 0 14px}
+    .toc ol{list-style:none;margin:0;padding:0;counter-reset:n}
+    .toc li{counter-increment:n}
+    .toc a{display:block;padding:6px 8px;border-radius:6px;text-decoration:none;color:var(--tinta);font-size:.9rem;font-weight:600}
+    .toc a::before{content:counter(n) ". ";color:var(--cobalto)}
+    .toc a:hover,.toc a:focus-visible{background:#fff;outline:none;box-shadow:inset 3px 0 0 var(--cobalto)}
+    .toc .imp{margin-top:14px}
+    .toc .imp a{font-weight:400;font-size:.82rem;color:var(--gris)}
+    .toc .imp a::before{content:""}
+    .toc .imp button{margin-top:8px;width:100%;padding:8px;border:1px solid var(--cobalto);background:#fff;color:var(--cobalto);border-radius:8px;font:600 .85rem inherit;cursor:pointer}
+    .portada{border-bottom:3px solid var(--cobalto);padding-bottom:18px;margin-bottom:8px}
+    .portada .k{color:var(--cobalto);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.78rem}
+    h1{font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.1;margin:6px 0 8px}
+    h2{font-size:1.55rem;line-height:1.2;margin:0 0 6px;padding-top:6px}
+    h2 .n{display:inline-block;min-width:1.9em;height:1.9em;line-height:1.9em;text-align:center;background:var(--cobalto);color:#fff;border-radius:50%;font-size:.7em;margin-right:8px;vertical-align:.1em}
+    h3{font-size:1.1rem;margin:0}
+    .sec{padding-top:28px;margin-top:8px}
+    .lead{color:var(--gris);margin:0 0 14px}
+    .cajas{display:grid;gap:12px;grid-template-columns:1fr}
+    @media (min-width:700px){.cajas.dos{grid-template-columns:1fr 1fr}}
+    .caja{border:1px solid var(--linea);border-radius:12px;padding:12px 14px;background:#fff}
+    .caja h3{margin-bottom:6px;color:var(--cobalto-osc)}
+    .caja ul,.caja ol{margin:4px 0 0;padding-left:20px}
+    kbd{font:600 .8em ui-monospace,Consolas,monospace;background:#fff;border:1px solid var(--linea);border-bottom-width:2px;border-radius:5px;padding:1px 6px;white-space:nowrap}
+    .plantilla{background:var(--tinte);border-left:5px solid var(--cobalto);border-radius:0 12px 12px 0;padding:12px 16px;margin:12px 0;font-size:1.02rem}
+    .plantilla b{color:var(--cobalto-osc)}
+    .ficha{border:1px solid var(--linea);border-radius:14px;margin:16px 0;overflow:hidden;background:#fff;break-inside:avoid}
+    .ficha header{display:flex;gap:10px;align-items:center;background:var(--cobalto);color:#fff;padding:10px 14px}
+    .ficha header h3{color:#fff}
+    .hid{flex:none;white-space:nowrap;background:#fff;color:var(--cobalto);font-weight:700;border-radius:999px;padding:2px 10px;font-size:.9rem}
+    .ficha dl{display:grid;grid-template-columns:90px 1fr;gap:6px 12px;margin:0;padding:12px 14px}
+    .ficha dt{font-weight:700;color:var(--cobalto-osc);font-size:.85rem;text-transform:uppercase;letter-spacing:.03em}
+    .ficha dd{margin:0}
+    .ficha dd .d{display:inline;margin-left:8px}
+    .gesto{margin:0;padding:8px 14px;background:var(--tinte);font-size:.93rem}
+    .qa{padding:10px 14px 14px}
+    .q{font-weight:700;margin:0 0 4px}
+    .a{margin:0;border-left:3px solid var(--cobalto);padding-left:10px}
+    @media (max-width:560px){.ficha dl{grid-template-columns:1fr;gap:2px}.ficha dt{margin-top:6px}}
+    table{border-collapse:collapse;width:100%;font-size:.9rem}
+    th{background:var(--tinta);color:#fff;text-align:left;padding:7px 8px;font-size:.8rem;position:sticky;top:0}
+    td{border-bottom:1px solid var(--linea);padding:6px 8px;vertical-align:top}
+    tr:nth-child(even) td{background:#F6F8FF}
+    .nw{white-space:nowrap}
+    .scroll{overflow-x:auto;border:1px solid var(--linea);border-radius:10px}
+    .scroll table{min-width:900px}
+    .hl{margin:0;padding-left:18px}
+    .hl li{margin:2px 0}
+    .cnt{display:inline-block;margin-top:4px;background:var(--tinte);color:var(--cobalto-osc);font-weight:700;border-radius:999px;padding:0 8px;font-size:.78rem}
+    .tq{border:1px solid var(--linea);border-radius:12px;margin:14px 0;padding:12px 14px;break-inside:avoid;background:#fff}
+    .tq h3{display:flex;gap:10px;align-items:baseline}
+    .tq h3 .nq{flex:none;color:#fff;background:var(--cobalto);border-radius:6px;padding:0 8px;font-size:.85rem}
+    .tq p{margin:8px 0}
+    .donde{font-size:.9rem;color:var(--gris)}
+    pre.code{margin:8px 0;padding:10px 12px;background:var(--codebg);color:var(--codefg);border-radius:8px;font:12.5px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-x:auto}
+    pre.code .l{display:block;white-space:pre}
+    pre.code .l i{font-style:normal;color:#8FA2E8;display:inline-block;min-width:11.5em;padding-right:.8em;user-select:none}
+    pre.code .gap{display:block;color:#5C6BA6;line-height:1.1}
+    .nums{display:grid;gap:12px;grid-template-columns:repeat(2,1fr)}
+    @media (min-width:700px){.nums{grid-template-columns:repeat(5,1fr)}}
+    .num{border:1px solid var(--linea);border-radius:12px;padding:12px;text-align:center;background:#fff}
+    .num b{display:block;font-size:2rem;line-height:1.1;color:var(--cobalto)}
+    .num span{font-size:.85rem;color:var(--gris)}
+    .lim{margin-top:14px;border-left:5px solid #B7791F;background:#FFF7E6;padding:10px 14px;border-radius:0 10px 10px 0}
+    pre.tpl{margin:8px 0;padding:12px 14px;background:var(--codebg);color:var(--codefg);border-radius:8px;font:12.5px/1.45 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-x:auto;white-space:pre}
+    ol.pasos{padding-left:22px}
+    ol.pasos li{margin:6px 0}
+    .pie{margin-top:40px;color:var(--gris);font-size:.82rem;border-top:1px solid var(--linea);padding-top:10px}
+    @media print{
+      @page{size:A4;margin:14mm}
+      body{font-size:10pt;line-height:1.4;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+      .toc,.noprint{display:none!important}
+      main{margin:0;padding:0;max-width:none}
+      .sec{break-before:page;padding-top:0;margin-top:0}
+      #s1{break-before:auto;padding-top:10px}
+      .portada{break-after:avoid}
+      h2{font-size:17pt;break-after:avoid}
+      .scroll{overflow:visible;border:0}
+      .scroll table{min-width:0}
+      table{font-size:7.6pt}
+      th{position:static}
+      td,th{padding:3px 4px}
+      tr{break-inside:avoid}
+      thead{display:table-header-group}
+      pre.code,pre.tpl{font-size:7.8pt;white-space:pre-wrap;overflow:visible;padding:6px 8px}
+      pre.code .l i{min-width:9em}
+      .ficha,.tq{margin:8px 0}
+      code.ref{white-space:normal}
+      .nums{grid-template-columns:repeat(5,1fr)}
+      .cajas.dos{grid-template-columns:1fr 1fr}
+      .ficha dl{grid-template-columns:78px 1fr;padding:8px 10px}
+      .ficha dl,.qa,.gesto{font-size:9pt}
+      a{color:inherit;text-decoration:none}
+    }
+  </style>
+</head>
+<body>
+<div class="layout">
+<nav class="toc" aria-label="Índice de la guía">
+  <p class="brand">VozTrámite</p><p class="sub">Guía de defensa · app v1.1.2</p>
+  <ol>
+    <li><a href="#s1">Responder en 30 segundos</a></li>
+    <li><a href="#s2">Las 6 HU que todos saben</a></li>
+    <li><a href="#s3">Tus HU por integrante</a></li>
+    <li><a href="#s4">Las 33 HU en una tabla</a></li>
+    <li><a href="#s5">Preguntas técnicas del código</a></li>
+    <li><a href="#s6">Mini-glosario HTML/CSS/JS</a></li>
+    <li><a href="#s7">Validación en 5 números</a></li>
+    <li><a href="#s8">Examen: boceto a HTML/CSS</a></li>
+    <li><a href="#s9">Simulacro de 15 minutos</a></li>
+  </ol>
+  <div class="imp"><a href="index.html">← Volver al modo estudio</a>
+  <button type="button" onclick="window.print()">Imprimir / guardar PDF</button></div>
+</nav>
+<main>
+<header class="portada">
+  <div class="k">HCI for UX Design · TB2 · Sustentación oral</div>
+  <h1>Guía de defensa de VozTrámite</h1>
+  <p class="lead">Las «fijas de fijas»: qué responder, dónde mostrarlo y con qué etiqueta o función está hecho. Todo verificado contra <code>pages/index.html</code>, <code>js/main.js</code> y <code>css/styles.css</code> de la app v1.1.2.</p>
+</header>
+
+<section class="sec" id="s1">
+  <h2><span class="n">1</span>Cómo responder cualquier pregunta en 30 segundos</h2>
+  <div class="cajas dos">
+    <div class="caja"><h3>Gestos en VS Code</h3><ul>
+      <li><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd> y escribe <code>HU-025</code>: lista todas las líneas con ese <code>data-hu</code> en index.html y main.js.</li>
+      <li><kbd>Ctrl</kbd>+<kbd>P</kbd> y escribe <code>main.js</code> o <code>index.html</code>: abre el archivo.</li>
+      <li><kbd>Ctrl</kbd>+<kbd>G</kbd> y el número de línea: salta a la línea citada en esta guía.</li>
+      <li><kbd>Ctrl</kbd>+<kbd>F</kbd> dentro del archivo para buscar una función, por ejemplo <code>function speak</code>.</li>
+    </ul></div>
+    <div class="caja"><h3>Dónde viven las HU</h3><ul>
+      <li><b>index.html</b>: las partes fijas (menú, cabecera, ajustes, glosario, diálogos, tarjetas laterales). Se busca la etiqueta con <code>data-hu</code>.</li>
+      <li><b>main.js</b>: las partes que se generan dentro del trámite (los 6 pasos: identidad, datos, confirmación, constancia…). Son plantillas de texto en <code>VISTAS.xxx</code> con su propio <code>data-hu</code>.</li>
+      <li><b>styles.css</b>: solo el aspecto (colores en <code>:root</code>, responsive en <code>@media</code>).</li>
+    </ul></div>
+  </div>
+  <div class="plantilla"><b>Plantilla de respuesta (ejemplo con la HU-025):</b><br>
+  «La <b>HU-025</b> es <i>Orientación durante el trámite</i> y sirve para que la persona sepa en qué paso está y qué sigue. En la app está en <b>#/tramite, columna «Tu avance»</b>. En el código es este elemento <code>&lt;ol class="progreso" id="progreso"&gt;</code> dentro de la tarjeta con <code>data-hu="HU-025"</code> (<code class="ref">index.html:157</code>, <code class="ref">index.html:159</code>) y lo llena la función <b>pintarProgreso()</b> de main.js (<code class="ref">main.js:1135</code>).»</div>
+  <div class="cajas dos">
+    <div class="caja"><h3>Orden para contestar</h3><ol><li>Nombre y para qué sirve (una frase).</li><li>Dónde se ve en la app (ruta o paso). Abre la app y muéstralo.</li><li>Etiqueta HTML con <code>data-hu</code>.</li><li>Función JS que lo hace.</li><li>Si piden el diseño: pantalla Figma (M = móvil, D = desktop).</li></ol></div>
+    <div class="caja"><h3>Carpetas de <code>docs/</code></h3><ul>
+      <li><code>trazabilidad-hu.md</code>: la cadena HU → Arquitectura → User Flow → Wireframe → Mockup → Landing → Prueba.</li>
+      <li><code>historias-usuario.json</code>: las HU con su descripción y criterios (CA).</li>
+      <li><code>fuentes-tramites.md</code>: de dónde salen requisitos y costos de los 4 trámites.</li>
+      <li><code>pruebas/</code>: <code>acceptance.py</code> (Playwright), <code>resultados.json</code> y <code>resultados.md</code> (146 de 146).</li>
+      <li>Fuera de docs: <code>assets/</code> (fuentes, íconos, maquetas), <code>css/</code>, <code>js/</code>, <code>pages/</code>.</li>
+    </ul></div>
+  </div>
+  <p class="mut">Figma: archivo «Wireframes-Mockups». Wireframes móvil M01–M17 y desktop D01–D09 (nodos 2043-4323 y 2043-4746); mockups móvil y desktop (nodos 2035-1853 y 2035-1854). No usar la sección «Archivo v1 · reemplazado». Pasos del trámite: 1 Trámite, 2 Requisitos, 3 Identidad, 4 Datos, 5 Confirmación, 6 Constancia (<code class="ref">main.js:989</code>).</p>
+</section>
+
+<section class="sec" id="s2">
+  <h2><span class="n">2</span>Las 6 HU que todos deben saber</h2>
+  <p class="lead">HU-006, 010, 012, 025, 028 y 038. Para cada una: qué hace, dónde se ve, Figma, el elemento HTML y la función JS, y la pregunta probable.</p>
+
+<article class="ficha" id="f-HU-006">
+  <header><span class="hid">HU-006</span><h3>Lectura de instrucciones en audio</h3></header>
+  <dl>
+    <dt>Qué hace</dt><dd>Lee la instrucción del paso en audio; el mismo botón la detiene. <span class="mut">Historia: «Escuchar las instrucciones y preguntas en audios cortos, para entender qué hacer en cada paso.»</span></dd>
+    <dt>Dónde se ve</dt><dd>#/tramite, en cualquier paso. Toca «Ayuda» → «Repetir» (menú de herramientas). Si ya suena, el mismo botón dice «Detener». La instrucción también se lee al abrir cada paso si la voz está encendida.</dd>
+    <dt>Figma</dt><dd><b>M09 · D04</b> <span class="mut">(M = móvil, D = desktop; archivo «Wireframes-Mockups»)</span></dd>
+    <dt>HTML</dt><dd><code class="ref">index.html:195</code><span class="d">button#t-repetir</span></dd>
+    <dt>JS</dt><dd><code class="ref">main.js:2080</code><span class="d">listener de #t-repetir</span> <span class="mut">si ya habla, lo detiene; si no, lee la instrucción con forzar=true</span></dd>
+    <dt>Pruebas</dt><dd>PA-18–PA-20 · rama de arquitectura 3.0 Núcleo conversacional</dd>
+  </dl>
+  <p class="gesto">Gesto: Ctrl+P → index.html → Ctrl+G → 195 (y main.js → 2080). Di: «es un button con id t-repetir; al hacer clic habla o detiene según A.hablando()».</p>
+  <div class="qa"><p class="q">P: ¿Cómo escucha la persona la instrucción si le cuesta leer?</p><p class="a">R: Con el botón Repetir del menú de herramientas. Usa speechSynthesis y lee la instrucción del paso actual. Si ya está sonando, el mismo botón la detiene. La instrucción también se lee al abrir cada paso, cuando la voz del asistente está encendida.</p></div>
+</article>
+<article class="ficha" id="f-HU-010">
+  <header><span class="hid">HU-010</span><h3>Asistencia por voz para evitar la escritura manual</h3></header>
+  <dl>
+    <dt>Qué hace</dt><dd>Responder hablando con el botón grande «Hablar». <span class="mut">Historia: «Responder con la voz, para completar los datos del trámite sin escribir en el celular.»</span></dd>
+    <dt>Dónde se ve</dt><dd>#/tramite, cualquier pregunta: botón grande «Hablar» (abajo). Lo que escucha aparece en «Lo que escuché». En #/ajustes se elige la voz del asistente (selector «Voz del asistente»).</dd>
+    <dt>Figma</dt><dd><b>M02 · D01</b> <span class="mut">(M = móvil, D = desktop; archivo «Wireframes-Mockups»)</span></dd>
+    <dt>HTML</dt><dd><code class="ref">index.html:188</code><span class="d">button#btn-hablar</span></dd>
+    <dt>JS</dt><dd><code class="ref">main.js:1954</code><span class="d">alternarEscucha</span> <span class="mut">al tocar Hablar empieza o termina la escucha y llama a procesar()</span></dd>
+    <dt>Pruebas</dt><dd>PA-28–PA-31 · rama de arquitectura 1.0 Inicio y bienvenida</dd>
+  </dl>
+  <p class="gesto">Gesto: Ctrl+P → index.html → Ctrl+G → 188 (y main.js → 1954). Di: «es el button#btn-hablar con aria-pressed; alternarEscucha() abre A.listen(), que usa SpeechRecognition».</p>
+  <div class="qa"><p class="q">P: ¿Cómo responde alguien sin escribir nada?</p><p class="a">R: Con el botón grande Hablar. La app usa el reconocimiento de voz del navegador, muestra en «Lo que escuché» lo que va entendiendo y, al terminar, interpreta la respuesta. Si no hay micrófono, red o reconocimiento, aparece un aviso con la causa y se puede usar el teclado.</p></div>
+</article>
+<article class="ficha" id="f-HU-012">
+  <header><span class="hid">HU-012</span><h3>Autenticación por preguntas biográficas</h3></header>
+  <dl>
+    <dt>Qué hace</dt><dd>Dos preguntas biográficas de demostración, en orden aleatorio. <span class="mut">Historia: «Comprobar mi identidad respondiendo preguntas personales por voz, sin lector de tarjeta ni apps.»</span></dd>
+    <dt>Dónde se ve</dt><dd>#/tramite, paso 3 (Identidad), después de la explicación. Son dos preguntas de demostración en orden aleatorio (nombre de la madre y distrito de nacimiento).</dd>
+    <dt>Figma</dt><dd><b>M06 · D03</b> <span class="mut">(M = móvil, D = desktop; archivo «Wireframes-Mockups»)</span></dd>
+    <dt>HTML</dt><dd><code class="ref">main.js:1415</code><span class="d">h2.pregunta</span></dd>
+    <dt>JS</dt><dd><code class="ref">main.js:476</code><span class="d">parsePregunta</span> <span class="mut">compara la respuesta dicha con las aceptadas</span></dd>
+    <dt>Pruebas</dt><dd>PA-36–PA-38 · rama de arquitectura 2.0 Identificación y seguridad</dd>
+  </dl>
+  <p class="gesto">Gesto: Ctrl+Shift+F «HU-012» → main.js:1415. Está en main.js porque la pregunta se genera por plantilla: cada pregunta viene de VT.PREGUNTAS_ID (main.js:35).</p>
+  <div class="qa"><p class="q">P: ¿Cómo se comprueba la identidad sin lector de DNI electrónico?</p><p class="a">R: Con dos preguntas biográficas de demostración: el nombre de la madre y el distrito de nacimiento. El orden se sortea cada vez. Los datos son ficticios y la app no consulta a ninguna entidad; es una simulación.</p></div>
+</article>
+<article class="ficha" id="f-HU-025">
+  <header><span class="hid">HU-025</span><h3>Orientación durante el trámite</h3></header>
+  <dl>
+    <dt>Qué hace</dt><dd>Panel «Tu avance» con 6 pasos y ayuda «¿Qué hago aquí?». <span class="mut">Historia: «Instrucciones claras paso a paso, para saber qué hacer en cada momento y completarlo sola.»</span></dd>
+    <dt>Dónde se ve</dt><dd>#/tramite: panel izquierdo «Tu avance» con los 6 pasos y encabezado «Paso X de 6». En el menú de herramientas, «¿Qué hago aquí?» abre la ayuda del paso.</dd>
+    <dt>Figma</dt><dd><b>M09 · D04</b> <span class="mut">(M = móvil, D = desktop; archivo «Wireframes-Mockups»)</span></dd>
+    <dt>HTML</dt><dd><code class="ref">index.html:157</code><span class="d">div.card data-hu</span> · <code class="ref">index.html:159</code> <span class="d">ol#progreso</span> · <code class="ref">index.html:197</code> <span class="d">button#t-ayuda</span></dd>
+    <dt>JS</dt><dd><code class="ref">main.js:1135</code><span class="d">pintarProgreso</span> <span class="mut">marca el paso actual y el porcentaje de la barra</span></dd>
+    <dt>Pruebas</dt><dd>PA-66–PA-69 · rama de arquitectura 3.0 Núcleo conversacional</dd>
+  </dl>
+  <p class="gesto">Gesto: Ctrl+Shift+F «HU-025» (hay 4 coincidencias: la tarjeta, el panel, el botón «¿Qué hago aquí?» y un aviso de paso). La lista se llena desde pintarProgreso().</p>
+  <div class="qa"><p class="q">P: ¿Cómo sabe la persona en qué paso está y qué sigue?</p><p class="a">R: Con el panel «Tu avance», que muestra los seis pasos y marca el actual con aria-current, y con el encabezado «Paso X de 6». Si necesita más ayuda, «¿Qué hago aquí?» explica el paso en palabras sencillas.</p></div>
+</article>
+<article class="ficha" id="f-HU-028">
+  <header><span class="hid">HU-028</span><h3>Confirmación de información ingresada</h3></header>
+  <dl>
+    <dt>Qué hace</dt><dd>Cada dato con Confirmar o Corregir antes de la constancia. <span class="mut">Historia: «Que el sistema confirme cada dato antes de continuar, para evitar errores en el trámite.»</span></dd>
+    <dt>Dónde se ve</dt><dd>#/tramite, paso 5 (Confirmación): lista de datos con «Confirmar» o «Corregir» en cada uno. Solo después se llega a la constancia.</dd>
+    <dt>Figma</dt><dd><b>M10 · D05</b> <span class="mut">(M = móvil, D = desktop; archivo «Wireframes-Mockups»)</span></dd>
+    <dt>HTML</dt><dd><code class="ref">main.js:1495</code><span class="d">ul.resumen</span></dd>
+    <dt>JS</dt><dd><code class="ref">main.js:1934</code><span class="d">confirmarDato</span> <span class="mut">marca S.conf[id] y guarda</span></dd>
+    <dt>Pruebas</dt><dd>PA-77–PA-79 · rama de arquitectura 4.0 Confirmación y cierre</dd>
+  </dl>
+  <p class="gesto">Gesto: Ctrl+Shift+F «HU-028» → main.js:1495. Cada <li> trae dos botones con data-conf y data-corr; el clic lo recibe el listener global (main.js:2009 y 2010).</p>
+  <div class="qa"><p class="q">P: ¿Cómo se confirma lo que se ingresó antes de crear la constancia?</p><p class="a">R: En el paso Confirmación cada dato aparece en una fila con dos botones: «Confirmar» o «Corregir». Solo cuando están todos confirmados se genera la constancia. Si algo está mal, se vuelve a preguntar ese dato solo.</p></div>
+</article>
+<article class="ficha" id="f-HU-038">
+  <header><span class="hid">HU-038</span><h3>Visualización integrada de constancias sin descargas complejas</h3></header>
+  <dl>
+    <dt>Qué hace</dt><dd>Constancia en la misma página con código y QR. <span class="mut">Historia: «Ver mi constancia dentro de la misma página, sin descargar archivos pesados.»</span></dd>
+    <dt>Dónde se ve</dt><dd>#/tramite → paso 6 (Constancia): la constancia aparece en la misma pantalla, con código, datos y un código QR. Se puede imprimir desde el navegador.</dd>
+    <dt>Figma</dt><dd><b>M11 · D06</b> <span class="mut">(M = móvil, D = desktop; archivo «Wireframes-Mockups»)</span></dd>
+    <dt>HTML</dt><dd><code class="ref">main.js:1535</code><span class="d">div.constancia#constancia</span></dd>
+    <dt>JS</dt><dd><code class="ref">main.js:1528</code><span class="d">VISTAS.constancia</span> <span class="mut">arma la constancia en la vista del paso 6</span></dd>
+    <dt>Pruebas</dt><dd>PA-110–PA-112 · rama de arquitectura 4.0 Confirmación y cierre</dd>
+  </dl>
+  <p class="gesto">Gesto: Ctrl+Shift+F «HU-038» → main.js:1535 y 1544. No hay librería: qrSvg() calcula la matriz del QR y devuelve un &lt;svg&gt;.</p>
+  <div class="qa"><p class="q">P: ¿Cómo se ve la constancia sin descargar nada?</p><p class="a">R: La constancia se dibuja dentro de la misma página, con el logo, el código, los datos y un código QR de orientación. No hay PDF ni descarga. El QR lo genera la propia app, sin librerías externas.</p></div>
+</article>
+</section>
+
+<section class="sec" id="s3">
+  <h2><span class="n">3</span>Tus HU por integrante</h2>
+  <p class="lead">Asignación deducida de las actividades del reporte de participación (TB2) y de los títulos de las HU. Cada HU aparece una sola vez. Aun así, cualquiera puede recibir cualquier pregunta: estudien también las ajenas.</p>
+  <div class="scroll"><table><thead><tr><th>Integrante y rol</th><th>HU que le tocan y qué hace cada una</th></tr></thead><tbody>
+<tr><td class="nw"><b>Gengis Gabriel Cam Pizarro</b><br><span class="d">Voz, IA y núcleo conversacional (Web Speech API, práctica y «Hablo despacio», confirmación de datos)</span><br><span class="cnt">9 HU</span></td><td><ul class="hl"><li><b>HU-001</b> Práctica guiada de voz en el primer uso <span class="d">Práctica opcional de 15 s del micrófono; lo dicho no se guarda</span></li><li><b>HU-002</b> Dictado tolerante a pausas <span class="d">Dictar la fecha por partes y esperar hasta 6 s de silencio</span></li><li><b>HU-006</b> Lectura de instrucciones en audio <span class="d">Lee la instrucción del paso en audio; el mismo botón la detiene</span></li><li><b>HU-010</b> Asistencia por voz para evitar la escritura manual <span class="d">Responder hablando con el botón grande «Hablar»</span></li><li><b>HU-027</b> Guía por voz durante el trámite <span class="d">Lee cada pregunta y muestra «Ejemplo para decir»</span></li><li><b>HU-028</b> Confirmación de información ingresada <span class="d">Cada dato con Confirmar o Corregir antes de la constancia</span></li><li><b>HU-030</b> Recuperación ante errores <span class="d">«No te entendí», «Tengo una duda» y «Usar IA»</span></li><li><b>HU-039</b> Sustitución de escritura en pantalla por dictado guiado <span class="d">Dictar o escribir (botón Teclado); «arroba» y «punto»</span></li><li><b>HU-048</b> Validación auditiva y confirmación progresiva de avance seguro <span class="d">Lee los datos en voz alta y suena un tono al emitir</span></li></ul></td></tr>
+<tr><td class="nw"><b>Manuel Elías Herrera Chávez</b><br><span class="d">Privacidad, modo simple y guía de estilos «Onda» (interfaz minimalista, botones de 48–64 px)</span><br><span class="cnt">3 HU</span></td><td><ul class="hl"><li><b>HU-016</b> Privacidad y constancia del trámite <span class="d">Modo Privado, resumen de qué se guarda y constancia</span></li><li><b>HU-042</b> Guía atómica de paso único <span class="d">Una sola pregunta o acción por pantalla</span></li><li><b>HU-047</b> Modo de interacción accesible para personas no familiarizadas con lo digital <span class="d">Modo simple (una columna) y aviso de paciencia a los 45 s</span></li></ul></td></tr>
+<tr><td class="nw"><b>Mateo Alexander Mancilla Cruz</b><br><span class="d">Conectividad, guardado local, constancia, historial y «Atrás»</span><br><span class="cnt">6 HU</span></td><td><ul class="hl"><li><b>HU-008</b> Diagnóstico rápido del estado de la conexión <span class="d">Mide la señal (ms y kbps) y la clasifica</span></li><li><b>HU-009</b> Modo de baja conectividad para optimización de recursos <span class="d">Modo ligero: sin animaciones ni imágenes pesadas</span></li><li><b>HU-011</b> Recuperación y almacenamiento local ante cortes de señal <span class="d">Guarda el avance en el equipo para sobrevivir a cortes de señal</span></li><li><b>HU-032</b> Continuación después de una dificultad <span class="d">Continuar donde quedaste y botón Atrás sin perder lo respondido</span></li><li><b>HU-037</b> Tolerancia y retención de datos ante latencia de conexión <span class="d">Sin señal: guarda respuestas en cola y avisa</span></li><li><b>HU-038</b> Visualización integrada de constancias sin descargas complejas <span class="d">Constancia en la misma página con código y QR</span></li></ul></td></tr>
+<tr><td class="nw"><b>Ryusei Murakami Tamashiro</b><br><span class="d">Identidad simulada, modo prueba y las 146 pruebas</span><br><span class="cnt">6 HU</span></td><td><ul class="hl"><li><b>HU-003</b> Aviso previo en la verificación de identidad simulada <span class="d">Aviso fijo: la verificación es una demostración y los intentos no bloquean</span></li><li><b>HU-012</b> Autenticación por preguntas biográficas <span class="d">Dos preguntas biográficas de demostración, en orden aleatorio</span></li><li><b>HU-013</b> Autenticación guiada paso a paso <span class="d">Encabezado «Pregunta N de 2» que guía la identidad paso a paso</span></li><li><b>HU-014</b> Recuperación ante errores de autenticación <span class="d">Si falla: intentos restantes y opción de repetir o escribir</span></li><li><b>HU-017</b> Guía para la validación de identidad <span class="d">Explica por qué se pregunta y cuántas preguntas serán</span></li><li><b>HU-021</b> Confirmación de identidad validada <span class="d">Aviso verde «Identidad verificada» y qué sigue</span></li></ul></td></tr>
+<tr><td class="nw"><b>Ryan Nicolas Nima Muro</b><br><span class="d">Estructura responsive, requisitos y glosario contextual</span><br><span class="cnt">5 HU</span></td><td><ul class="hl"><li><b>HU-023</b> Explicación de términos técnicos <span class="d">Glosario con buscador y tarjeta de definición</span></li><li><b>HU-025</b> Orientación durante el trámite <span class="d">Panel «Tu avance» con 6 pasos y ayuda «¿Qué hago aquí?»</span></li><li><b>HU-031</b> Consulta previa de requisitos <span class="d">Lista marcable de requisitos y costo con su fuente</span></li><li><b>HU-033</b> Flujo continuo sin redirecciones externas <span class="d">Todo en una sola página: el menú cambia la vista sin recargar</span></li><li><b>HU-034</b> Indicación clara del siguiente paso a seguir <span class="d">Bloque «Después: …» con el siguiente paso</span></li></ul></td></tr>
+<tr><td class="nw"><b>Jesús Huere Cruz</b><br><span class="d">Contenido de los 4 trámites en lenguaje ciudadano (requisitos y costos) y términos</span><br><span class="cnt">4 HU</span></td><td><ul class="hl"><li><b>HU-015</b> Traducción de lenguaje administrativo <span class="d">Convierte «quiero sacar mi DNI» en el trámite oficial</span></li><li><b>HU-018</b> Explicación del uso del DNI electrónico <span class="d">Explica el DNI electrónico y que aquí no hace falta</span></li><li><b>HU-026</b> Información en lenguaje sencillo <span class="d">Respuestas en burbuja grande, lenguaje simple y «¿Te sirvió?»</span></li><li><b>HU-029</b> Realización autónoma del trámite <span class="d">Recorre un trámite completo de 6 pasos sin ayuda</span></li></ul></td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" id="s4">
+  <h2><span class="n">4</span>Las 33 HU en una tabla</h2>
+  <p class="lead">Figma: M = móvil, D = desktop. «HTML» puede ser index.html (parte fija) o main.js (plantilla generada).</p>
+  <div class="scroll"><table><thead><tr><th>HU</th><th>Qué hace</th><th>Dónde se ve</th><th>Figma</th><th>HTML principal</th><th>Función JS principal</th></tr></thead><tbody>
+<tr id="t-HU-001"><td class="nw"><b>HU-001</b></td><td>Práctica opcional de 15 s del micrófono; lo dicho no se guarda</td><td>#/tramite la 1.ª vez: diálogo «Antes de empezar»</td><td class="nw">M01 · D01</td><td><code class="ref">index.html:652</code><span class="d">dialog#dlg-inicio</span></td><td><code class="ref">main.js:2623</code><span class="d">practicar</span></td></tr>
+<tr id="t-HU-002"><td class="nw"><b>HU-002</b></td><td>Dictar la fecha por partes y esperar hasta 6 s de silencio</td><td>#/ajustes «Hablo despacio»; paso 4 Datos</td><td class="nw">M09 · D04</td><td><code class="ref">index.html:362</code><span class="d">label.switch &gt; input#sw-despacio</span></td><td><code class="ref">main.js:1887</code><span class="d">manejaParte</span></td></tr>
+<tr id="t-HU-003"><td class="nw"><b>HU-003</b></td><td>Aviso fijo: la verificación es una demostración y los intentos no bloquean</td><td>Paso 3 Identidad</td><td class="nw">M05 · D03</td><td><code class="ref">main.js:1362</code><span class="d">div#aviso-simulado</span></td><td><code class="ref">main.js:1361</code><span class="d">bloqueSimulacion</span></td></tr>
+<tr id="t-HU-006"><td class="nw"><b>HU-006</b></td><td>Lee la instrucción del paso en audio; el mismo botón la detiene</td><td>Menú «Ayuda» → Repetir</td><td class="nw">M09 · D04</td><td><code class="ref">index.html:195</code><span class="d">button#t-repetir</span></td><td><code class="ref">main.js:2080</code><span class="d">listener de #t-repetir</span></td></tr>
+<tr id="t-HU-008"><td class="nw"><b>HU-008</b></td><td>Mide la señal (ms y kbps) y la clasifica</td><td>#/conexion «Medir mi conexión»</td><td class="nw">M12 · D07</td><td><code class="ref">index.html:249</code><span class="d">button#btn-diag</span></td><td><code class="ref">main.js:2174</code><span class="d">medirConexion</span></td></tr>
+<tr id="t-HU-009"><td class="nw"><b>HU-009</b></td><td>Modo ligero: sin animaciones ni imágenes pesadas</td><td>#/conexion; aviso en #/tramite</td><td class="nw">M13 · D07</td><td><code class="ref">index.html:254</code><span class="d">label.switch &gt; input#sw-ligero</span></td><td><code class="ref">main.js:2159</code><span class="d">setLigero</span></td></tr>
+<tr id="t-HU-010"><td class="nw"><b>HU-010</b></td><td>Responder hablando con el botón grande «Hablar»</td><td>#/tramite, botón Hablar</td><td class="nw">M02 · D01</td><td><code class="ref">index.html:188</code><span class="d">button#btn-hablar</span></td><td><code class="ref">main.js:1954</code><span class="d">alternarEscucha</span></td></tr>
+<tr id="t-HU-011"><td class="nw"><b>HU-011</b></td><td>Guarda el avance en el equipo para sobrevivir a cortes de señal</td><td>#/conexion «Avance guardado»</td><td class="nw">M14 · D08</td><td><code class="ref">index.html:265</code><span class="d">div.card#conn-guardado-card</span></td><td><code class="ref">main.js:1008</code><span class="d">guardar</span></td></tr>
+<tr id="t-HU-012"><td class="nw"><b>HU-012</b></td><td>Dos preguntas biográficas de demostración, en orden aleatorio</td><td>Paso 3 Identidad</td><td class="nw">M06 · D03</td><td><code class="ref">main.js:1415</code><span class="d">h2.pregunta</span></td><td><code class="ref">main.js:476</code><span class="d">parsePregunta</span></td></tr>
+<tr id="t-HU-013"><td class="nw"><b>HU-013</b></td><td>Encabezado «Pregunta N de 2» que guía la identidad paso a paso</td><td>Paso 3 Identidad</td><td class="nw">M05 · D03</td><td><code class="ref">main.js:1414</code><span class="d">p.eyebrow</span></td><td><code class="ref">main.js:1390</code><span class="d">VISTAS.identidad</span></td></tr>
+<tr id="t-HU-014"><td class="nw"><b>HU-014</b></td><td>Si falla: intentos restantes y opción de repetir o escribir</td><td>Paso 3 Identidad (respuesta mala)</td><td class="nw">M08 · D03</td><td><code class="ref">main.js:1418</code><span class="d">div.alerta.err</span></td><td><code class="ref">main.js:476</code><span class="d">parsePregunta</span></td></tr>
+<tr id="t-HU-015"><td class="nw"><b>HU-015</b></td><td>Convierte «quiero sacar mi DNI» en el trámite oficial</td><td>#/inicio tarjetas; paso 1</td><td class="nw">M02 · M03 · D01 · D02</td><td><code class="ref">index.html:129</code><span class="d">ul#lista-tramites</span></td><td><code class="ref">main.js:415</code><span class="d">interpretarTramite</span></td></tr>
+<tr id="t-HU-016"><td class="nw"><b>HU-016</b></td><td>Modo Privado, resumen de qué se guarda y constancia</td><td>Cabecera de #/tramite «Privado»; #/privacidad</td><td class="nw">M01 · M11 · D01</td><td><code class="ref">index.html:172</code><span class="d">label.switch &gt; input#sw-privado</span></td><td><code class="ref">main.js:1132</code><span class="d">enmascarar</span></td></tr>
+<tr id="t-HU-017"><td class="nw"><b>HU-017</b></td><td>Explica por qué se pregunta y cuántas preguntas serán</td><td>Paso 3, pantalla previa</td><td class="nw">M05 · M06 · D03</td><td><code class="ref">main.js:1381</code><span class="d">h2.pregunta</span></td><td><code class="ref">main.js:1366</code><span class="d">vistaIdentidadInfo</span></td></tr>
+<tr id="t-HU-018"><td class="nw"><b>HU-018</b></td><td>Explica el DNI electrónico y que aquí no hace falta</td><td>Paso 3 «¿Tengo DNI electrónico?»</td><td class="nw">M05 · D03</td><td><code class="ref">main.js:1398</code><span class="d">button.term</span></td><td><code class="ref">main.js:1187</code><span class="d">terminoInfo</span></td></tr>
+<tr id="t-HU-021"><td class="nw"><b>HU-021</b></td><td>Aviso verde «Identidad verificada» y qué sigue</td><td>Paso 3 Identidad</td><td class="nw">M07 · D03</td><td><code class="ref">main.js:1406</code><span class="d">div.alerta.ok</span></td><td><code class="ref">main.js:1390</code><span class="d">VISTAS.identidad</span></td></tr>
+<tr id="t-HU-023"><td class="nw"><b>HU-023</b></td><td>Glosario con buscador y tarjeta de definición</td><td>#/glosario; palabras subrayadas</td><td class="nw">M04 · D02</td><td><code class="ref">index.html:281</code><span class="d">input type=search#glos-q</span></td><td><code class="ref">main.js:2200</code><span class="d">pintarGlosario</span></td></tr>
+<tr id="t-HU-025"><td class="nw"><b>HU-025</b></td><td>Panel «Tu avance» con 6 pasos y ayuda «¿Qué hago aquí?»</td><td>#/tramite, columna izquierda</td><td class="nw">M09 · D04</td><td><code class="ref">index.html:157</code><span class="d">div.card data-hu</span></td><td><code class="ref">main.js:1135</code><span class="d">pintarProgreso</span></td></tr>
+<tr id="t-HU-026"><td class="nw"><b>HU-026</b></td><td>Respuestas en burbuja grande, lenguaje simple y «¿Te sirvió?»</td><td>Pasos 1 y 2</td><td class="nw">M03 · D02</td><td><code class="ref">main.js:1226</code><span class="d">div.burbuja#burbuja</span></td><td><code class="ref">main.js:1222</code><span class="d">bloqueRespuesta</span></td></tr>
+<tr id="t-HU-027"><td class="nw"><b>HU-027</b></td><td>Lee cada pregunta y muestra «Ejemplo para decir»</td><td>#/tramite; #/ajustes «Voz»</td><td class="nw">M09 · D04</td><td><code class="ref">index.html:211</code><span class="d">div.card#ejemplo-card</span></td><td><code class="ref">main.js:1105</code><span class="d">hablar</span></td></tr>
+<tr id="t-HU-028"><td class="nw"><b>HU-028</b></td><td>Cada dato con Confirmar o Corregir antes de la constancia</td><td>Paso 5 Confirmación</td><td class="nw">M10 · D05</td><td><code class="ref">main.js:1495</code><span class="d">ul.resumen</span></td><td><code class="ref">main.js:1934</code><span class="d">confirmarDato</span></td></tr>
+<tr id="t-HU-029"><td class="nw"><b>HU-029</b></td><td>Recorre un trámite completo de 6 pasos sin ayuda</td><td>#/inicio «Empezar»</td><td class="nw">M11 · D06</td><td><code class="ref">index.html:129</code><span class="d">ul#lista-tramites</span></td><td><code class="ref">main.js:1812</code><span class="d">elegirDirecto</span></td></tr>
+<tr id="t-HU-030"><td class="nw"><b>HU-030</b></td><td>«No te entendí», «Tengo una duda» y «Usar IA»</td><td>Menú Ayuda; #/ajustes</td><td class="nw">M08 · D03</td><td><code class="ref">index.html:196</code><span class="d">button#t-duda</span></td><td><code class="ref">main.js:1575</code><span class="d">preguntarLibre</span></td></tr>
+<tr id="t-HU-031"><td class="nw"><b>HU-031</b></td><td>Lista marcable de requisitos y costo con su fuente</td><td>Paso 2 Requisitos</td><td class="nw">M03 · D02</td><td><code class="ref">main.js:1341</code><span class="d">ul.checklist</span></td><td><code class="ref">main.js:1335</code><span class="d">VISTAS.requisitos</span></td></tr>
+<tr id="t-HU-032"><td class="nw"><b>HU-032</b></td><td>Continuar donde quedaste y botón Atrás sin perder lo respondido</td><td>#/inicio; botón Atrás</td><td class="nw">M15 · M16 · D08</td><td><code class="ref">index.html:122</code><span class="d">div.card.continuar#card-continuar</span></td><td><code class="ref">main.js:1682</code><span class="d">atrasInterno</span></td></tr>
+<tr id="t-HU-033"><td class="nw"><b>HU-033</b></td><td>Todo en una sola página: el menú cambia la vista sin recargar</td><td>Menú lateral e inferior</td><td class="nw">M09 · M11 · D04</td><td><code class="ref">index.html:81</code><span class="d">nav#nav</span></td><td><code class="ref">main.js:2680</code><span class="d">mostrarVista</span></td></tr>
+<tr id="t-HU-034"><td class="nw"><b>HU-034</b></td><td>Bloque «Después: …» con el siguiente paso</td><td>Cada pantalla del trámite</td><td class="nw">M09 · D04</td><td><code class="ref">main.js:1351</code><span class="d">div.alerta</span></td><td><code class="ref">main.js:993</code><span class="d">SIGUIENTE</span></td></tr>
+<tr id="t-HU-037"><td class="nw"><b>HU-037</b></td><td>Sin señal: guarda respuestas en cola y avisa</td><td>Banner en #/tramite; #/conexion</td><td class="nw">M14 · M15 · D08</td><td><code class="ref">main.js:1082</code><span class="d">div.alerta.err</span></td><td><code class="ref">main.js:1080</code><span class="d">bannerRed</span></td></tr>
+<tr id="t-HU-038"><td class="nw"><b>HU-038</b></td><td>Constancia en la misma página con código y QR</td><td>Paso 6 Constancia</td><td class="nw">M11 · D06</td><td><code class="ref">main.js:1535</code><span class="d">div.constancia#constancia</span></td><td><code class="ref">main.js:1528</code><span class="d">VISTAS.constancia</span></td></tr>
+<tr id="t-HU-039"><td class="nw"><b>HU-039</b></td><td>Dictar o escribir (botón Teclado); «arroba» y «punto»</td><td>#/tramite, botón Teclado</td><td class="nw">M02 · M09 · D01 · D04</td><td><code class="ref">index.html:190</code><span class="d">button#t-teclado</span></td><td><code class="ref">main.js:1196</code><span class="d">formRespuesta</span></td></tr>
+<tr id="t-HU-042"><td class="nw"><b>HU-042</b></td><td>Una sola pregunta o acción por pantalla</td><td>Paso 4 Datos</td><td class="nw">M09 · D04</td><td><code class="ref">main.js:1460</code><span class="d">h2.pregunta</span></td><td><code class="ref">main.js:1455</code><span class="d">VISTAS.datos</span></td></tr>
+<tr id="t-HU-047"><td class="nw"><b>HU-047</b></td><td>Modo simple (una columna) y aviso de paciencia a los 45 s</td><td>#/ajustes «Modo simple»</td><td class="nw">M01 · M17 · D09</td><td><code class="ref">index.html:360</code><span class="d">label.switch &gt; input#sw-simple</span></td><td><code class="ref">main.js:2663</code><span class="d">avisarPaciencia</span></td></tr>
+<tr id="t-HU-048"><td class="nw"><b>HU-048</b></td><td>Lee los datos en voz alta y suena un tono al emitir</td><td>Paso 5 Confirmación</td><td class="nw">M10 · D05</td><td><code class="ref">main.js:1502</code><span class="d">div.alerta</span></td><td><code class="ref">main.js:1942</code><span class="d">senalSonora</span></td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" id="s5">
+  <h2><span class="n">5</span>Preguntas técnicas del código</h2>
+  <p class="lead">20 preguntas con respuesta corta, fragmento real (con archivo:línea) y dónde mostrarlo.</p>
+<div class="tq"><h3><span class="nq">P1</span>¿Cómo cambian las vistas sin recargar la página?</h3><p>Es un router propio por hash, sin librerías. Cada vista es una <code>&lt;section class="view" data-view="…" hidden&gt;</code> de index.html. Al cambiar <code>location.hash</code> se dispara <code>hashchange</code>, <code>enrutar()</code> lee la ruta con <code>rutaDeHash()</code> y <code>mostrarVista()</code> pone <code>hidden</code> a todas menos a la actual, marca <code>aria-current="page"</code> en el menú, cambia el título y mueve el foco.</p><pre class="code"><span class="l"><i>index.html:151</i>    &lt;section class=&quot;view&quot; data-view=&quot;tramite&quot; id=&quot;vista-tramite&quot; aria-labelledby=&quot;h-asist&quot; hidden&gt;</span><span class="gap">…</span><span class="l"><i>main.js:2679</i> function rutaDeHash() { var m = /^#\/([a-z]+)/.exec(location.hash); return m &amp;&amp; RUTAS[m[1]] ? m[1] : null; }</span><span class="gap">…</span><span class="l"><i>main.js:2685</i>  $$(&quot;[data-view]&quot;).forEach(function (v) { v.hidden = v.getAttribute(&quot;data-view&quot;) !== id; });</span><span class="gap">…</span><span class="l"><i>main.js:2717</i> window.addEventListener(&quot;hashchange&quot;, function () { enrutar(false); });</span></pre><p class="donde">Mostrar: main.js <code class="ref">main.js:2680</code> y <code class="ref">main.js:2708</code>; HU-033.</p></div>
+<div class="tq"><h3><span class="nq">P2</span>¿Cómo funciona el botón Hablar (SpeechRecognition)?</h3><p>El navegador expone <code>SpeechRecognition</code> (o <code>webkitSpeechRecognition</code> en Chrome). <code>listen()</code> devuelve una Promise: rechaza si no hay soporte, si se abrió como <code>file://</code> o si no hay red; si todo está bien, <code>pedirPermiso()</code> usa getUserMedia y se crea el reconocedor con idioma <code>es-PE</code> y resultados parciales (lo que se ve en «Lo que escuché»). El botón es <code>alternarEscucha()</code>.</p><pre class="code"><span class="l"><i>main.js:594</i> var SR = global.SpeechRecognition || global.webkitSpeechRecognition;</span><span class="gap">…</span><span class="l"><i>main.js:733</i>   if (enArchivo) { reject({ codigo: &quot;archivo&quot; }); return; }</span><span class="l"><i>main.js:734</i>   if (!SR) { reject({ codigo: &quot;no-soportado&quot; }); return; }</span><span class="l"><i>main.js:735</i>   if (navigator.onLine === false) { reject({ codigo: &quot;sin-red&quot; }); return; }</span><span class="gap">…</span><span class="l"><i>main.js:749</i>    r.lang = lang; r.interimResults = true; r.continuous = lento; r.maxAlternatives = 1;</span></pre><p class="donde">Mostrar: <code class="ref">main.js:730</code>, <code class="ref">main.js:1954</code> y el listener <code class="ref">main.js:2079</code>; HU-010.</p></div>
+<div class="tq"><h3><span class="nq">P3</span>¿Cómo funciona Repetir (speechSynthesis)?</h3><p><code>speak()</code> cancela lo que esté sonando, crea un <code>SpeechSynthesisUtterance</code>, le pone voz española y velocidad (<code>rate</code> 0.92, o 0.75 si el usuario elige «lenta»), y devuelve una Promise que se resuelve al terminar. El botón Repetir llama a <code>speak(...,{forzar:true})</code>; si ya está hablando, lo detiene, y <code>A.alHablar</code> cambia el texto a «Detener».</p><pre class="code"><span class="l"><i>main.js:668</i>    global.speechSynthesis.cancel();</span><span class="l"><i>main.js:669</i>    var u = new SpeechSynthesisUtterance(texto);</span><span class="l"><i>main.js:670</i>    var v = vozActual(); if (v) { try { u.voice = v; } catch (e) { /* voz no válida */ } u.lang = v.lang; } else { u.lang = &quot;es-P …</span><span class="l"><i>main.js:671</i>    u.rate = rate;</span><span class="gap">…</span><span class="l"><i>main.js:677</i>    global.speechSynthesis.speak(u);</span><span class="gap">…</span><span class="l"><i>main.js:2082</i>  if (A.hablando()) { A.cancelSpeech(); return; }   // HU-006 CA-03: el mismo botón detiene el audio</span><span class="l"><i>main.js:2083</i>  var v = VISTAS[S.step].hablar; A.speak(typeof v === &quot;function&quot; ? v() : v, { forzar: true });</span></pre><p class="donde">Mostrar: <code class="ref">main.js:663</code> y el listener <code class="ref">main.js:2080</code>; HU-006.</p></div>
+<div class="tq"><h3><span class="nq">P4</span>¿Dónde se guarda el avance? ¿Con qué claves?</h3><p>En <code>localStorage</code> del navegador, nada va a un servidor. El estado completo <code>S</code> se guarda con <code>JSON.stringify</code> tras cada cambio y se recupera al abrir; cada acceso va en <code>try/catch</code> por si el almacenamiento está bloqueado. Claves: <code>voztramite:landing:v1</code> (avance y preferencias), <code>:perfil:v1</code>, <code>:historial:v1</code>, <code>:ia:v1</code>, <code>:voz:v1</code>, <code>:practica:v1</code>, <code>:opiniones:v1</code> y <code>:pruebas:v1</code>. «Borrar mis datos» (Perfil) las quita casi todas.</p><pre class="code"><span class="l"><i>main.js:996</i> var KEY = &quot;voztramite:landing:v1&quot;;</span><span class="gap">…</span><span class="l"><i>main.js:1007</i> try { S = Object.assign(inicial(), JSON.parse(localStorage.getItem(KEY) || &quot;{}&quot;)); } catch (e) { S = inicial(); }</span><span class="l"><i>main.js:1008</i> function guardar() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* almacenamiento lleno o bloqueado */ …</span><span class="gap">…</span><span class="l"><i>main.js:1011</i> var KEY_P = &quot;voztramite:perfil:v1&quot;, KEY_H = &quot;voztramite:historial:v1&quot;;</span></pre><p class="donde">Mostrar: DevTools → Application → Local Storage; código en <code class="ref">main.js:996</code> y <code class="ref">main.js:2261</code>; HU-011.</p></div>
+<div class="tq"><h3><span class="nq">P5</span>¿Cómo se hace un despliegue o colapso (desplegable)?</h3><p>Hay tres formas reales. (1) HTML puro: <code>&lt;details&gt;/&lt;summary&gt;</code> («Privacidad y conexión»; también cada término del glosario, generado en main.js:2202), sin JS. (2) El menú «Ayuda» del asistente: un <code>button</code> con <code>aria-expanded</code> y <code>aria-controls</code>, y el JS cambia <code>classList</code> («abierto») y el atributo. (3) Mostrar u ocultar con el atributo <code>hidden</code>.</p><pre class="code"><span class="l"><i>index.html:179</i>    &lt;details class=&quot;esencial&quot; id=&quot;esencial&quot; data-hu=&quot;HU-016&quot;&gt;</span><span class="l"><i>index.html:180</i>    &lt;summary&gt;&lt;svg aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#i-lock&quot;/&gt;&lt;/svg&gt;&lt;span&gt;Privacidad y conexión&lt;/span&gt;&lt;/summary&gt;</span><span class="gap">…</span><span class="l"><i>index.html:191</i>    &lt;button class=&quot;tool-menu&quot; id=&quot;t-menu&quot; type=&quot;button&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;menu-ayuda&quot;&gt;&lt;svg aria-hidden=&quot;true&quot;&gt; …</span><span class="gap">…</span><span class="l"><i>main.js:2100</i>  menuAyuda.classList.add(&quot;abierto&quot;); fondoMenu.hidden = false; btnMenu.setAttribute(&quot;aria-expanded&quot;, &quot;true&quot;);</span><span class="gap">…</span><span class="l"><i>main.js:2112</i> btnMenu.addEventListener(&quot;click&quot;, function () { if (menuAbierto()) cerrarMenu(true); else abrirMenu(); });</span></pre><p class="donde">Mostrar: <code class="ref">index.html:179</code> (detalle nativo), <code class="ref">main.js:2099</code> (aria-expanded + classList) y <code class="ref">main.js:2202</code> (glosario).</p></div>
+<div class="tq"><h3><span class="nq">P6</span>¿Cómo se selecciona una opción (un trámite, una agencia)?</h3><p>Las opciones son <code>&lt;button&gt;</code> generados en main.js con un atributo <code>data-*</code> (<code>data-tramite</code>, <code>data-agencia</code>, <code>data-opcion</code>…). Hay un solo listener de <code>click</code> en <code>document</code> (delegación): con <code>ev.target.closest(...)</code> encuentra el elemento, mira qué <code>data-</code> tiene y llama a la función. Los botones de acción usan <code>data-acc="atras"</code> y una tabla de funciones.</p><pre class="code"><span class="l"><i>main.js:1992</i> document.addEventListener(&quot;click&quot;, function (ev) {</span><span class="gap">…</span><span class="l"><i>main.js:1997</i>  if (el.hasAttribute(&quot;data-tramite&quot;)) { elegirDirecto(VT.TRAMITES.filter(function (t) { return t.id === el.getAttribute(&quot;data- …</span><span class="gap">…</span><span class="l"><i>main.js:2008</i>  if (el.hasAttribute(&quot;data-agencia&quot;)) { MANEJA.datos(el.getAttribute(&quot;data-agencia&quot;)); return; }</span><span class="gap">…</span><span class="l"><i>main.js:2017</i>  var a = el.getAttribute(&quot;data-acc&quot;);</span></pre><p class="donde">Mostrar: <code class="ref">main.js:1992</code>; el botón de agencia se genera en <code class="ref">main.js:1473</code>; HU-015 y HU-029.</p></div>
+<div class="tq"><h3><span class="nq">P7</span>¿Cómo se valida una fecha o un celular?</h3><p>Cada tipo de pregunta tiene su parser que devuelve <code>{valor, leido}</code> o <code>null</code>. <code>validarFecha()</code> crea un <code>Date</code> y comprueba que no cambie (día inexistente), que el año sea ≥ 1900 y que no sea futura. <code>parseCelular()</code> convierte «nueve uno…» a dígitos y exige 9 números que empiecen con 9 (expresión regular). <code>parsePregunta()</code> elige el parser según <code>q.tipo</code>.</p><pre class="code"><span class="l"><i>main.js:356</i> function validarFecha(d, m, y) {</span><span class="l"><i>main.js:357</i>  var hoy = new Date(), f = new Date(y, m - 1, d);</span><span class="gap">…</span><span class="l"><i>main.js:360</i>  if (f &gt; hoy) return { ok: false, causa: &quot;futura&quot;, msg: MSG_FECHA.futura };</span><span class="gap">…</span><span class="l"><i>main.js:377</i> function parseCelular(texto) {</span><span class="l"><i>main.js:378</i>  var s = norm(texto).split(&quot; &quot;).map(function (w) { return w in DIG ? DIG[w] : w; }).join(&quot;&quot;);</span><span class="l"><i>main.js:379</i>  var digs = s.replace(/\D/g, &quot;&quot;);</span><span class="l"><i>main.js:380</i>  if (/^9\d{8}$/.test(digs)) return { valor: digs, leido: digs.split(&quot;&quot;).join(&quot; &quot;) };</span><span class="l"><i>main.js:381</i>  return null;</span></pre><p class="donde">Mostrar: <code class="ref">main.js:356</code>, <code class="ref">main.js:377</code> y <code class="ref">main.js:476</code>; HU-002, HU-039.</p></div>
+<div class="tq"><h3><span class="nq">P8</span>¿Cómo funciona el diálogo «Antes de empezar»?</h3><p>Es un elemento nativo <code>&lt;dialog&gt;</code> (index.html). <code>abrirDlg()</code> llama a <code>dialog.showModal()</code>, que lo vuelve modal, atrapa el foco y cierra con Esc sin librerías; si el navegador no lo soporta, pone el atributo <code>open</code>. <code>ofrecerInicio()</code> lo abre solo en la primera visita a #/tramite (sin avance guardado y con la clave <code>voztramite:practica:v1</code> vacía).</p><pre class="code"><span class="l"><i>index.html:652</i> &lt;dialog class=&quot;dlg&quot; id=&quot;dlg-inicio&quot; aria-labelledby=&quot;dlg-inicio-t&quot; data-hu=&quot;HU-001&quot;&gt;</span><span class="gap">…</span><span class="l"><i>main.js:2255</i> function abrirDlg(d) { if (d.showModal) d.showModal(); else d.setAttribute(&quot;open&quot;, &quot;&quot;); }</span><span class="gap">…</span><span class="l"><i>main.js:2622</i> function abrirInicio() { pracRes(&quot;&quot;); pracFin(); $(&quot;#prac-ir span&quot;).textContent = &quot;Practicar ahora&quot;; abrirDlg($(&quot;#dlg-inicio&quot; …</span><span class="gap">…</span><span class="l"><i>main.js:2656</i>  if (leer(KEY_PRAC, null) || PR.on() || /[?&amp;]modo=prueba(&amp;|$)/.test(location.search) || hayAvance() || $(&quot;#dlg-inicio&quot;).open)  …</span></pre><p class="donde">Mostrar: <code class="ref">index.html:652</code>, <code class="ref">main.js:2255</code> y <code class="ref">main.js:2655</code>; HU-001.</p></div>
+<div class="tq"><h3><span class="nq">P9</span>¿Cómo funciona el modo privado?</h3><p>Un interruptor <code>&lt;input type="checkbox" id="sw-privado"&gt;</code> dentro de un <code>&lt;label for="sw-privado"&gt;</code> guarda <code>S.privado</code> y vuelve a pintar. Toda plantilla que muestra un dato personal pasa por <code>enmascarar()</code>, que devuelve «••••••» si el modo está activo. Es solo visual: el dato sigue en localStorage hasta «Borrar mis datos».</p><pre class="code"><span class="l"><i>index.html:172</i>    &lt;label class=&quot;switch switch-min&quot; for=&quot;sw-privado&quot; data-hu=&quot;HU-016&quot; title=&quot;Oculta tus datos en pantalla&quot;&gt;&lt;span&gt;Privado&lt;/span&gt;&lt; …</span><span class="gap">…</span><span class="l"><i>main.js:1132</i> function enmascarar(v) { return S.privado ? &#x27;&lt;span class=&quot;privado-mask&quot; aria-label=&quot;dato oculto&quot;&gt;••••••&lt;/span&gt;&#x27; : esc(v); }</span><span class="gap">…</span><span class="l"><i>main.js:2157</i> $(&quot;#sw-privado&quot;).addEventListener(&quot;change&quot;, function (e) { S.privado = e.target.checked; guardar(); render(true, true); });</span></pre><p class="donde">Mostrar: <code class="ref">index.html:172</code>, <code class="ref">main.js:1132</code> y <code class="ref">main.js:2157</code>; HU-016.</p></div>
+<div class="tq"><h3><span class="nq">P10</span>¿Cómo funcionan el modo ligero y la señal?</h3><p><code>nivelAuto()</code> estima la señal con <code>navigator.onLine</code> y <code>navigator.connection</code> (effectiveType, saveData); <code>medirConexion()</code> descarga una imagen pequeña con <code>fetch</code> y clasifica por ms y kbps. Si hay mala señal se ofrece «Activar modo ligero»: <code>setLigero()</code> guarda <code>S.ligero</code> y <code>aplicarPrefs()</code> pone <code>data-ligero="1"</code> en &lt;html&gt;, y el CSS apaga transiciones y animaciones. Sin señal, las respuestas se guardan en la cola <code>S.cola</code>.</p><pre class="code"><span class="l"><i>main.js:1028</i>  if (navigator.onLine === false) return &quot;sin&quot;;</span><span class="gap">…</span><span class="l"><i>main.js:1032</i>   if (c.effectiveType === &quot;slow-2g&quot; || c.effectiveType === &quot;2g&quot;) return &quot;debil&quot;;</span><span class="l"><i>main.js:1033</i>   if (c.effectiveType === &quot;3g&quot;) return &quot;regular&quot;;</span><span class="gap">…</span><span class="l"><i>main.js:2159</i> function setLigero(v) { S.ligero = !!v; aplicarPrefs(); guardar(); }</span><span class="gap">…</span><span class="l"><i>main.js:2163</i>  h.setAttribute(&quot;data-simple&quot;, S.simple ? &quot;1&quot; : &quot;0&quot;); h.setAttribute(&quot;data-ligero&quot;, S.ligero ? &quot;1&quot; : &quot;0&quot;);</span><span class="gap">…</span><span class="l"><i>styles.css:533</i>html[data-ligero=&quot;1&quot;] * { transition: none !important; }</span></pre><p class="donde">Mostrar: <code class="ref">main.js:2174</code>, <code class="ref">styles.css:533</code> y la cola en <code class="ref">main.js:1742</code>; HU-008, 009, 037.</p></div>
+<div class="tq"><h3><span class="nq">P11</span>¿Cómo se generan la constancia y el código QR?</h3><p>La constancia es la sección del paso 6, dibujada con una plantilla en <code>VISTAS.constancia</code> (no hay PDF ni descarga; se puede imprimir con <code>window.print()</code>). <code>codigo()</code> crea una sola vez «VT-AAAA-NNNNNN» y <code>emitir()</code> la registra en el historial. El QR lo dibuja <code>qrSvg()</code>: codificador propio versión 2 (25×25 módulos, nivel L, hasta 32 bytes) con Reed-Solomon sobre GF(256), devuelto como &lt;svg&gt;.</p><pre class="code"><span class="l"><i>main.js:1515</i>  if (!S.codigo) { S.codigo = &quot;VT-&quot; + new Date().getFullYear() + &quot;-&quot; + String(Math.floor(Math.random() * 900000) + 100000); S.e …</span><span class="gap">…</span><span class="l"><i>main.js:1243</i> function qrSvg(texto) {</span><span class="l"><i>main.js:1244</i>  var N = 25, DAT_CW = 34, EC_CW = 10, m = [], fn = [], i, j;</span><span class="gap">…</span><span class="l"><i>main.js:1247</i>  var bytes = unescape(encodeURIComponent(String(texto))).split(&quot;&quot;).map(function (c) { return c.charCodeAt(0); }).slice(0, 32);</span><span class="gap">…</span><span class="l"><i>main.js:1939</i>  irA(&quot;constancia&quot;); senalSonora();</span></pre><p class="donde">Mostrar: <code class="ref">main.js:1528</code>, <code class="ref">main.js:1243</code> y <code class="ref">main.js:1936</code>; HU-038.</p></div>
+<div class="tq"><h3><span class="nq">P12</span>¿Cómo es responsive? (768, 1100, sticky, flex y grid)</h3><p>Diseño «móvil primero»: sin media query hay barra inferior fija (<code>.nav</code>, <code>display:flex</code>). Desde <code>min-width:768px</code> la barra pasa a lateral de iconos de 72 px y desde <code>1100px</code> a lateral completa de 248 px; el asistente se ordena con <code>display:grid</code> y <code>grid-template-columns</code>, y la conversación y las ayudas usan <code>position:sticky</code>. Las medidas viven en variables en :root.</p><pre class="code"><span class="l"><i>styles.css:125</i>:root { --side-w: 248px; --rail-w: 72px; --top-h: 60px; --tab-h: 68px; }</span><span class="gap">…</span><span class="l"><i>styles.css:178</i>@media (min-width: 768px) {</span><span class="l"><i>styles.css:179</i> .main-col { margin-left: var(--rail-w); padding-bottom: 0; }</span><span class="gap">…</span><span class="l"><i>styles.css:211</i>@media (min-width: 1100px) {</span><span class="l"><i>styles.css:212</i> .main-col { margin-left: var(--side-w); }</span><span class="gap">…</span><span class="l"><i>styles.css:258</i>.app { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; }</span><span class="gap">…</span><span class="l"><i>styles.css:274</i> .app &gt; .conv { position: sticky; top: 76px; height: calc(100vh - 168px); height: calc(100dvh - 168px); min-height: 520px; }</span></pre><p class="donde">Mostrar: DevTools con el modo dispositivo; <code class="ref">styles.css:125</code>, <code class="ref">styles.css:178</code> y <code class="ref">styles.css:211</code>; HU-033, PA-132 a 137.</p></div>
+<div class="tq"><h3><span class="nq">P13</span>¿Qué hiciste de accesibilidad? (skip link, aria-live, foco, 48 px, contraste)</h3><p>Primer elemento: enlace «Ir al asistente» (skip link) que aparece al enfocarlo. Una región <code>aria-live="polite"</code> (<code>#live</code>) anuncia cada cambio de vista; <code>aria-current</code> marca el menú y el paso actual; <code>:focus-visible</code> dibuja un contorno de 3 px; <code>--touch:48px</code> fija el tamaño mínimo de los botones; los colores son tokens con contraste AA (tinta sobre blanco 18.72:1).</p><pre class="code"><span class="l"><i>index.html:24</i> &lt;a class=&quot;skip-link&quot; href=&quot;#/tramite&quot; id=&quot;skip-asistente&quot;&gt;Ir al asistente&lt;/a&gt;</span><span class="gap">…</span><span class="l"><i>index.html:744</i> &lt;div class=&quot;sr-only&quot; id=&quot;live&quot; aria-live=&quot;polite&quot; role=&quot;status&quot;&gt;&lt;/div&gt;</span><span class="gap">…</span><span class="l"><i>styles.css:42</i> --touch: 48px;</span><span class="gap">…</span><span class="l"><i>styles.css:85</i>:focus-visible { outline: 3px solid var(--cobalto); outline-offset: 2px; border-radius: 6px; }</span><span class="gap">…</span><span class="l"><i>styles.css:140</i>.nav a[aria-current=&quot;page&quot;] { color: var(--cobalto); box-shadow: inset 0 3px 0 var(--cobalto); background: var(--tinte); }</span></pre><p class="donde">Mostrar: Tab al abrir la página, <code class="ref">index.html:24</code>, <code class="ref">index.html:744</code>, <code class="ref">styles.css:85</code>; PA-128 a 131.</p></div>
+<div class="tq"><h3><span class="nq">P14</span>¿Cómo funciona la IA? ¿Qué se envía?</h3><p><code>llamarIA()</code> hace un <code>fetch</code> POST JSON a un Cloudflare Worker (<code>iaEndpoint</code>, en la configuración), con límite de 6 s (<code>AbortController</code>). Solo se envía la frase (máx. 500 caracteres) y <code>{paso, tramiteId}</code>, y solo al elegir el trámite o en «Tengo una duda»; nunca identidad, datos ni confirmación, y <code>preguntar()</code> no envía si hay 6 o más dígitos o una @. Si no hay red, falla o el interruptor «Usar IA» está apagado, se usa el análisis local (<code>interpretarTramite</code>, <code>respuestaLocal</code>). El Worker no está en este repositorio.</p><pre class="code"><span class="l"><i>main.js:17</i> iaEndpoint: &quot;https://voztramite-ia.gegecam29.workers.dev&quot;,</span><span class="gap">…</span><span class="l"><i>main.js:521</i>  if (!iaActiva() || navigator.onLine === false) return Promise.resolve(null);</span><span class="l"><i>main.js:522</i>  if (!(paso === &quot;tramite&quot; || libre === true)) return Promise.resolve(null);</span><span class="gap">…</span><span class="l"><i>main.js:525</i>  return fetch(API.endpoint, {</span><span class="gap">…</span><span class="l"><i>main.js:527</i>   body: JSON.stringify({ texto: String(texto || &quot;&quot;).slice(0, 500), contexto: { paso: paso || null, tramiteId: (contexto &amp;&amp; cont …</span><span class="gap">…</span><span class="l"><i>main.js:550</i>  var personal = /\d{6,}|@/.test(String(texto || &quot;&quot;).replace(/\s+/g, &quot;&quot;));</span><span class="l"><i>main.js:551</i>  var p = personal ? Promise.resolve(null) : llamarIA(texto, contexto, true);</span></pre><p class="donde">Mostrar: <code class="ref">main.js:519</code>, <code class="ref">main.js:547</code> y <code class="ref">main.js:17</code>; HU-015, HU-030, PA-87/88.</p></div>
+<div class="tq"><h3><span class="nq">P15</span>¿Para qué sirve ?v=1.1.2 y qué es la caché?</h3><p>El navegador guarda en caché el CSS y el JS. Si cambia el archivo pero la URL es la misma, algunos usuarios seguirían viendo la versión vieja. Al escribir <code>styles.css?v=1.1.2</code> la URL cambia con cada versión y fuerza la descarga nueva. El sitio es estático, sin build, publicado con GitHub Pages desde la rama main; el index.html de la raíz solo redirige a pages/index.html.</p><pre class="code"><span class="l"><i>index.html:21</i> &lt;link rel=&quot;stylesheet&quot; href=&quot;../css/styles.css?v=1.1.2&quot; /&gt;</span><span class="gap">…</span><span class="l"><i>index.html:746</i> &lt;script src=&quot;../js/main.js?v=1.1.2&quot;&gt;&lt;/script&gt;</span><span class="gap">…</span><span class="l"><i>index.html:14</i> &lt;script&gt;location.replace(&quot;pages/index.html&quot;);&lt;/script&gt;</span></pre><p class="donde">Mostrar: <code class="ref">index.html:21</code>, <code class="ref">index.html:746</code> y <code class="ref">index.html (raíz):14</code>. La voz no funciona con file://: usa un servidor o la URL publicada.</p></div>
+<div class="tq"><h3><span class="nq">P16</span>¿Cómo se probó? (Playwright y las 146 pruebas)</h3><p><code>docs/pruebas/acceptance.py</code> usa Playwright con la API síncrona de Python: abre la app (por defecto <code>http://localhost:8123/pages/index.html</code>), bloquea el Worker real, simula un <code>SpeechRecognition</code> falso y recorre cada criterio de aceptación. Escribe <code>resultados.json</code> y <code>resultados.md</code>. Resultado: 146 filas PA-01 a PA-146, las 146 «Cumple». Comando: <code>py docs/pruebas/acceptance.py</code>.</p><pre class="code"><span class="l"><i>acceptance.py:16</i>from playwright.sync_api import sync_playwright</span><span class="gap">…</span><span class="l"><i>acceptance.py:18</i>URL = sys.argv[1] if len(sys.argv) &gt; 1 else &quot;http://localhost:8123/pages/index.html&quot;</span><span class="gap">…</span><span class="l"><i>acceptance.py:98</i>  ctx.route(&quot;**/voztramite-ia.gegecam29.workers.dev/**&quot;, lambda r: r.abort())   # por defecto el Worker real está bloqueado</span><span class="gap">…</span><span class="l"><i>acceptance.py:1244</i>  json.dump({&quot;version&quot;: &quot;1.1&quot;, &quot;url&quot;: URL, &quot;total&quot;: n, &quot;cumplen&quot;: ok, &quot;filas&quot;: out}, open(os.path.join(AQUI, &quot;resultados.json&quot;) …</span></pre><p class="donde">Mostrar: <code class="ref">acceptance.py:16</code> y docs/pruebas/resultados.md (146 de 146); Ryusei.</p></div>
+<div class="tq"><h3><span class="nq">P17</span>¿Cómo hace «Hablo despacio» para esperar mis pausas?</h3><p>Cuando <code>S.despacio</code> está activo, <code>listen()</code> pasa <code>lento:true</code>: el reconocedor funciona en modo <code>continuous</code> y el corte lo decide un temporizador propio (<code>armar()</code>) que espera 6 s de silencio tras hablar y 15 s al empezar. Así la persona puede dictar la fecha por partes sin que se corte.</p><pre class="code"><span class="l"><i>main.js:600</i> var SILENCIO_LENTO = 6000, INICIO_LENTO = 15000;</span><span class="gap">…</span><span class="l"><i>main.js:748</i>    var lento = !!opts.lento, maxMs = opts.maxMs || (lento ? 40000 : 10000), ts = null;</span><span class="l"><i>main.js:749</i>    r.lang = lang; r.interimResults = true; r.continuous = lento; r.maxAlternatives = 1;</span><span class="gap">…</span><span class="l"><i>main.js:751</i>    function armar(ms) { if (!lento) return; clearTimeout(ts); ts = setTimeout(function () { try { r.stop(); } catch (e) { /* nad …</span></pre><p class="donde">Mostrar: <code class="ref">main.js:600</code> y <code class="ref">main.js:748</code>; HU-002.</p></div>
+<div class="tq"><h3><span class="nq">P18</span>¿Cómo funciona el modo simple y el aviso «Tómate tu tiempo»?</h3><p>Modo simple: <code>aplicarPrefs()</code> pone <code>data-simple="1"</code> en &lt;html&gt; y el CSS cambia la rejilla a una columna y oculta las ayudas laterales. El aviso de paciencia es un temporizador (<code>setTimeout</code>) de 45 s que se reinicia con cada <code>pointerdown</code>, <code>keydown</code>, <code>input</code> o <code>touchstart</code>; al vencer inserta una alerta con <code>role="status"</code> y la dice en voz alta.</p><pre class="code"><span class="l"><i>styles.css:534</i>html[data-simple=&quot;1&quot;] .app { grid-template-columns: minmax(0, 1fr); max-width: 760px; margin-inline: auto; }</span><span class="l"><i>styles.css:535</i>html[data-simple=&quot;1&quot;] .app &gt; aside { display: none; }</span><span class="gap">…</span><span class="l"><i>main.js:2661</i> var INACT_MS = (global.VT_CONFIG &amp;&amp; global.VT_CONFIG.inactividadMs) || 45000, tInact = null;</span><span class="l"><i>main.js:2662</i> function armarInact() { clearTimeout(tInact); tInact = setTimeout(avisarPaciencia, INACT_MS); }</span><span class="gap">…</span><span class="l"><i>main.js:2670</i> [&quot;pointerdown&quot;, &quot;keydown&quot;, &quot;input&quot;, &quot;touchstart&quot;].forEach(function (e) {</span><span class="l"><i>main.js:2671</i>  document.addEventListener(e, function () { var a = $(&quot;#aviso-paciencia&quot;); if (a) a.remove(); armarInact(); }, true);</span></pre><p class="donde">Mostrar: <code class="ref">styles.css:534</code> y <code class="ref">main.js:2663</code>; HU-047.</p></div>
+<div class="tq"><h3><span class="nq">P19</span>¿Cómo se genera el HTML de cada paso del trámite?</h3><p>Cada paso es una función dentro del objeto <code>VISTAS</code> que devuelve una cadena de HTML (plantilla con <code>+</code>). <code>render()</code> toma <code>VISTAS[S.step]</code>, la ejecuta y la inserta con <code>innerHTML</code> en <code>#conv-body</code>; después lee la instrucción en voz alta. Por eso las HU de esos pasos están en main.js y no en index.html. Los textos del usuario pasan por <code>esc()</code> para evitar inyección de HTML.</p><pre class="code"><span class="l"><i>main.js:1285</i> var VISTAS = {};</span><span class="gap">…</span><span class="l"><i>main.js:1635</i>  var v = VISTAS[S.step];</span><span class="l"><i>main.js:1636</i>  $(&quot;#conv-body&quot;).innerHTML = prefijoPantalla() + (modoDuda ? vistaDuda() : v());</span><span class="gap">…</span><span class="l"><i>main.js:1661</i>  if (!sinVoz &amp;&amp; !modoDuda) { var h = v.hablar; hablar(typeof h === &quot;function&quot; ? h() : h); }</span></pre><p class="donde">Mostrar: <code class="ref">main.js:1632</code> y <code class="ref">main.js:1285</code>. Pasos: PASOS en <code class="ref">main.js:989</code>.</p></div>
+<div class="tq"><h3><span class="nq">P20</span>¿Cómo se explican los términos difíciles (glosario)?</h3><p>Los datos están en <code>VT.GLOSARIO</code>. En un texto, el término se marca como <code>[[DNI electrónico]]</code> y <code>conTerminos()</code> lo convierte en un <code>&lt;button class="term" data-term="…"&gt;</code>; el listener global ve <code>data-term</code> y <code>terminoInfo()</code> muestra la definición con ejemplo y «Entendido». En #/glosario, <code>pintarGlosario()</code> filtra con el buscador en cada <code>input</code>.</p><pre class="code"><span class="l"><i>main.js:1184</i> function conTerminos(html) {</span><span class="l"><i>main.js:1185</i>  return html.replace(/\[\[(.+?)\]\]/g, function (_, t) { return &#x27;&lt;button class=&quot;term&quot; data-term=&quot;&#x27; + esc(t) + &#x27;&quot;&gt;&#x27; + esc(t) +  …</span><span class="gap">…</span><span class="l"><i>main.js:2012</i>  if (el.hasAttribute(&quot;data-term&quot;)) {</span><span class="l"><i>main.js:2013</i>   var slot = $(&quot;#slot-termino&quot;); if (slot) { slot.innerHTML = terminoInfo(el.getAttribute(&quot;data-term&quot;)); var info = $(&quot;#info-te …</span><span class="gap">…</span><span class="l"><i>main.js:2205</i> $(&quot;#glos-q&quot;).addEventListener(&quot;input&quot;, function (e) { pintarGlosario(e.target.value); });</span></pre><p class="donde">Mostrar: <code class="ref">main.js:1184</code>, <code class="ref">main.js:1187</code> y <code class="ref">main.js:2200</code>; HU-018, HU-023.</p></div>
+
+</section>
+
+<section class="sec" id="s6">
+  <h2><span class="n">6</span>Mini-glosario de HTML, CSS y JS del proyecto</h2>
+  <p class="lead">21 términos que el profesor puede preguntar, con una línea y dónde aparecen.</p>
+  <div class="scroll"><table><thead><tr><th>Término</th><th>Qué es (1 línea)</th><th>Dónde aparece</th></tr></thead><tbody>
+<tr><td><code>data-*</code></td><td>Atributo propio para guardar datos en una etiqueta; el JS lo lee con getAttribute.</td><td><code class="ref">index.html:195</code> <code class="ref">main.js:1993</code></td></tr>
+<tr><td><code>aria-*</code></td><td>Atributos que describen estado y rol a lectores de pantalla (aria-live, -current, -expanded, -pressed).</td><td><code class="ref">index.html:744</code> <code class="ref">index.html:191</code></td></tr>
+<tr><td><code>role</code></td><td>Dice qué es un elemento para la tecnología de apoyo (status, dialog, group).</td><td><code class="ref">index.html:744</code></td></tr>
+<tr><td><code>button frente a a</code></td><td>button ejecuta una acción en la página; a navega (aquí, a otra vista con #/).</td><td><code class="ref">index.html:188</code> <code class="ref">index.html:82</code></td></tr>
+<tr><td><code>label for</code></td><td>Asocia texto a un control; tocar el texto activa el interruptor.</td><td><code class="ref">index.html:172</code></td></tr>
+<tr><td><code>section + aria-labelledby</code></td><td>Bloque con tema propio, nombrado por su título para lectores de pantalla.</td><td><code class="ref">index.html:151</code> <code class="ref">index.html:660</code></td></tr>
+<tr><td><code>dialog / showModal</code></td><td>Ventana modal nativa; atrapa el foco y cierra con Esc.</td><td><code class="ref">index.html:652</code> <code class="ref">main.js:2255</code></td></tr>
+<tr><td><code>details / summary</code></td><td>Desplegable nativo sin JS.</td><td><code class="ref">index.html:179</code> <code class="ref">index.html:180</code></td></tr>
+<tr><td><code>input checkbox como switch</code></td><td>Casilla estilizada como interruptor dentro de un label.</td><td><code class="ref">index.html:360</code></td></tr>
+<tr><td><code>@media</code></td><td>Reglas CSS que solo valen en cierto ancho (min-width 768 y 1100).</td><td><code class="ref">styles.css:178</code> <code class="ref">styles.css:211</code></td></tr>
+<tr><td><code>flex / grid</code></td><td>flex alinea en una dimensión (barra inferior); grid ordena en columnas (el asistente).</td><td><code class="ref">styles.css:133</code> <code class="ref">styles.css:258</code></td></tr>
+<tr><td><code>position: sticky</code></td><td>El elemento se queda pegado al borde al hacer scroll (cabecera, conversación).</td><td><code class="ref">styles.css:145</code></td></tr>
+<tr><td><code>var(--…)</code></td><td>Variable CSS (token): una vez en :root, usada en todo el diseño.</td><td><code class="ref">styles.css:16</code> <code class="ref">styles.css:21</code></td></tr>
+<tr><td><code>:focus-visible</code></td><td>Estilo del foco por teclado (contorno cobalto de 3 px).</td><td><code class="ref">styles.css:85</code></td></tr>
+<tr><td><code>addEventListener</code></td><td>Engancha una función a un evento; aquí un solo click global (delegación).</td><td><code class="ref">main.js:1992</code></td></tr>
+<tr><td><code>classList / hidden</code></td><td>Cambian clases y el atributo hidden para mostrar u ocultar.</td><td><code class="ref">main.js:2100</code> <code class="ref">main.js:2685</code></td></tr>
+<tr><td><code>localStorage</code></td><td>Almacén clave-valor del navegador; guarda texto, por eso JSON.stringify/parse.</td><td><code class="ref">main.js:1007</code> <code class="ref">main.js:1008</code></td></tr>
+<tr><td><code>hashchange / location.hash</code></td><td>Evento al cambiar el # de la URL; es el motor del router.</td><td><code class="ref">main.js:2679</code> <code class="ref">main.js:2717</code></td></tr>
+<tr><td><code>fetch / Promise</code></td><td>fetch pide datos por red; una Promise representa un resultado futuro (then/catch).</td><td><code class="ref">main.js:525</code> <code class="ref">main.js:664</code></td></tr>
+<tr><td><code>innerHTML + plantilla</code></td><td>Inserta un string de HTML; así se dibujan los pasos del trámite.</td><td><code class="ref">main.js:1636</code></td></tr>
+<tr><td><code>try / catch</code></td><td>Evita que un error (por ejemplo, almacenamiento bloqueado) rompa la app.</td><td><code class="ref">main.js:1008</code></td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" id="s7">
+  <h2><span class="n">7</span>Validación en 5 números</h2>
+  <p class="lead">Cifras del informe TB2 (cap. de validación, Tablas 43, 44 y 46, y conclusiones). 30 participantes, 10 por segmento.</p>
+  <div class="nums">
+    <div class="num"><b>77.0</b><span>SUS promedio (S1 72.5 · S2 80.5 · S3 78.0). Referencia: 68</span></div>
+    <div class="num"><b>26/30</b><span>completó sin ayuda con VozTrámite, frente a 11/30 con el formulario</span></div>
+    <div class="num"><b>215 s</b><span>tiempo medio, frente a 450 s con el formulario</span></div>
+    <div class="num"><b>0.13</b><span>errores finales por participante, frente a 2.30</span></div>
+    <div class="num"><b>146</b><span>pruebas de aceptación automatizadas; las 146 cumplen</span></div>
+  </div>
+  <div class="lim"><b>Limitación honesta (decirla tú antes de que pregunten):</b> la verificación de identidad es simulada; la app prepara la solicitud y no la presenta ante ninguna entidad. La constancia es solo de orientación.</div>
+  <p class="mut">Si piden detalle: 26/30 es el 86.7 % frente al 36.7 % del formulario. El segmento con menos puntaje fue el de adultos mayores (72.5), sobre todo en la autenticación simulada y el primer uso del micrófono; por eso se creó la práctica guiada (HU-001).</p>
+</section>
+
+<section class="sec" id="s8">
+  <h2><span class="n">8</span>Examen final: boceto a HTML/CSS</h2>
+  <div class="cajas dos">
+    <div class="caja"><h3>5 consejos</h3><ol class="pasos">
+      <li><b>Mira el boceto y nombra las zonas</b> antes de escribir: cabecera, menú, contenido, pie. Cada zona es una etiqueta (<code>header</code>, <code>nav</code>, <code>main</code>, <code>section</code>, <code>footer</code>).</li>
+      <li><b>Primero el HTML sin estilos</b>, con títulos <code>h1/h2</code> y botones <code>button</code>; luego el CSS.</li>
+      <li><b>Colores en variables</b> en <code>:root</code> y úsalos con <code>var(--…)</code>.</li>
+      <li><b>flex para una fila, grid para columnas</b>; móvil primero y una sola <code>@media (min-width:768px)</code>.</li>
+      <li><b>Accesible desde el inicio</b>: <code>lang="es"</code>, <code>alt</code> en imágenes, <code>label</code> en campos, botones de al menos 48 px.</li>
+    </ol></div>
+    <div class="caja"><h3>Cómo estudiar el boceto</h3><ul>
+      <li>Abre un wireframe de Figma (por ejemplo M09 o D04) y arma su HTML en 15 minutos.</li>
+      <li>Compáralo con el real en index.html: ¿qué etiquetas cambiarías?</li>
+      <li>Practica poner un botón que muestre u oculte un bloque (<code>hidden</code>) y un <code>details</code>.</li>
+    </ul></div>
+  </div>
+<pre class="tpl">&lt;!doctype html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;Mi página&lt;/title&gt;
+  &lt;style&gt;
+    :root { --tinta:#0B1220; --cobalto:#1740D1; --tinte:#E3E9FF; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: var(--tinta); }
+    header, footer { background: var(--cobalto); color: #fff; padding: 16px; }
+    nav { display: flex; gap: 12px; }
+    nav a { color: #fff; }
+    main { padding: 16px; display: grid; gap: 16px; }
+    section { background: var(--tinte); padding: 16px; border-radius: 12px; }
+    button { min-height: 48px; padding: 0 20px; border: 0; border-radius: 8px; background: var(--cobalto); color: #fff; }
+    @media (min-width: 768px) { main { grid-template-columns: 1fr 1fr; } }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header&gt;&lt;h1&gt;Mi página&lt;/h1&gt;&lt;nav&gt;&lt;a href="#uno"&gt;Uno&lt;/a&gt;&lt;a href="#dos"&gt;Dos&lt;/a&gt;&lt;/nav&gt;&lt;/header&gt;
+  &lt;main&gt;
+    &lt;section id="uno"&gt;&lt;h2&gt;Uno&lt;/h2&gt;&lt;p&gt;Texto.&lt;/p&gt;&lt;button type="button"&gt;Acción&lt;/button&gt;&lt;/section&gt;
+    &lt;section id="dos"&gt;&lt;h2&gt;Dos&lt;/h2&gt;&lt;details&gt;&lt;summary&gt;Más&lt;/summary&gt;&lt;p&gt;Detalle.&lt;/p&gt;&lt;/details&gt;&lt;/section&gt;
+  &lt;/main&gt;
+  &lt;footer&gt;&lt;p&gt;© VozTrámite&lt;/p&gt;&lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+</section>
+
+<section class="sec" id="s9">
+  <h2><span class="n">9</span>Simulacro de 15 minutos (en parejas)</h2>
+  <ol class="pasos">
+    <li><b>Min 0–2. Preparar.</b> Abran la app publicada, VS Code con la carpeta del proyecto, y esta guía. Una persona es A (responde) y la otra B (profesor).</li>
+    <li><b>Min 2–7. Ronda 1: «muéstrame la HU-xxx».</b> B elige una HU al azar de la sección 4. A usa la plantilla: nombre, dónde se ve (en la app), Figma, HTML (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd>) y función JS. Meta: 1 minuto por HU, 4 o 5 HU.</li>
+    <li><b>Min 7–11. Ronda 2: «¿con qué etiqueta o función?».</b> B pregunta por un botón o despliegue («¿cómo hiciste el botón Hablar?», «¿cómo se abre el menú Ayuda?»). A responde con las preguntas técnicas de la sección 5 y abre el archivo con <kbd>Ctrl</kbd>+<kbd>P</kbd> y <kbd>Ctrl</kbd>+<kbd>G</kbd>.</li>
+    <li><b>Min 11–13. Ronda 3: un cambio en vivo.</b> B pide algo pequeño (cambiar un color en <code>:root</code>, ocultar un bloque con <code>hidden</code>). A lo hace y lo muestra en el navegador.</li>
+    <li><b>Min 13–15. Cierre.</b> Dicen en voz alta los 5 números de la sección 7 y la limitación. Anotan las preguntas que fallaron y cambian de roles en el siguiente simulacro.</li>
+  </ol>
+  <p class="mut">Regla: si no recuerdas la línea, di el archivo y la función («está en main.js, en la función speak»). Una respuesta honesta y ordenada rinde más que una cifra inventada.</p>
+  <p class="pie">Fuentes: mapa_hu.json (33 HU), index.html, main.js, styles.css, docs/pruebas/resultados.json, docs/trazabilidad-hu.md, Informe TB2 y reporte de participación TB2. Citas de línea verificadas contra la app v1.1.2.</p>
+</section>
+</main>
+</div>
+</body>
+</html>
